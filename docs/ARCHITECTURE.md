@@ -1,5 +1,7 @@
 # Architecture
 
+How Tribal Knowledge (tk.jcady.org) is put together, as of December 25, 2026. Diagrams are Mermaid and render on GitHub. The section marked **Proposed** describes work that is not built.
+
 ## Goals
 
 1. Work with no signal once loaded (trail, race course, remote spot).
@@ -10,9 +12,10 @@
 
 ## How it's put together
 
-- **Static site.** No server, no database, no build step. HTML, CSS, and JavaScript served as files.
+- **Static site.** No server code and no database. HTML, CSS, and JavaScript served as files. The only build step is `build-site.mjs`, which copies the public files and writes the security headers.
 - **Data is code.** `data/*.js` defines `OUTCOMES`, `NODES`, and `DECISION_TREES`. The app renders them directly. Any tree can route into any node or outcome, so one question can be reached from several starting points without duplication.
-- **One engine.** `app.js` renders the hub, category, question, and outcome screens from the data.
+- **One engine.** `app.js` renders the hub, category, question, outcome, and glossary screens from the data.
+- **Sport picker.** Visitors choose a sport on the hub. Ultra, road, and trail running are live; the other sports in `data/sports.js` are listed as coming. A tree, outcome, or glossary term with a `sports` list shows only for those sports, and one without it shows for all.
 - **Contribution page.** `contribute.js` reads the same data files, so the public logic view can't drift from what the app shows.
 
 ## Data model
@@ -24,14 +27,24 @@ DECISION_TREES  →  root node  →  NODES (question, options)  →  node or OUT
 ```
 
 - Ids are the stable keys. Renaming an id breaks links from other pages.
-- `PHYSICAL_IDS` (in `data/physical.js`) records which ids the physical file defines. The contribute page uses it to point each item at its home file.
+- Each content file records the ids it defines (`PHYSICAL_IDS`, `GEAR_IDS`, `TRAIN_IDS`, `SPORT_IDS`). The contribute page uses these to point each item at its home file.
+
+| File | What it holds |
+|---|---|
+| `data/physical.js` | Physical and medical content. Loads first and defines `OUTCOMES`, `NODES`, and `DECISION_TREES` |
+| `data/mental.js`, `data/gear.js`, `data/training.js` | The other three categories, added to the same three objects |
+| `data/sports-content.js` | Content for road and trail running |
+| `data/sports.js` | The sports list and the rule for which content fits which sport |
+| `data/glossary.js` | Glossary terms, marked as fact or community usage |
+
+How content is chosen, sourced, and reviewed is in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## Offline and updates
 
 - `sw.js` precaches the app shell and the data files on install.
-- Data files (`/data/`) use **network-first**. When online, users get the latest content. When offline, they get the last cached copy.
-- Everything else uses **cache-first**.
-- `CACHE_VERSION` is bumped when shell files change, so old caches are cleared.
+- The app's own files (pages, scripts, styles, content) use **network-first**. If the network doesn't answer within 3 seconds, or there is no signal, users get the last cached copy.
+- Google Fonts use **cache-first**.
+- `CACHE_VERSION` is bumped when shell files change, so old caches are cleared. A new content file must also be added to `SHELL_ASSETS`, or it isn't there offline.
 - The install is a PWA (`manifest.json`). iPhone: Share, then Add to Home Screen. Android: install prompt or the APK (see ANDROID.md).
 
 ## Diagrams
@@ -46,8 +59,8 @@ flowchart LR
     HTML["index.html, contribute.html"]
     APP["app.js (engine)"]
     CON["contribute.js"]
-    DATA["data/*.js (OUTCOMES, NODES, DECISION_TREES)"]
-    THEME["theme.js + localStorage 'tk-theme'"]
+    DATA["data/*.js (content, sports, glossary)"]
+    THEME["localStorage: 'tk-theme', 'tk-sport'"]
     SW["sw.js (service worker)"]
     CACHE[("Cache Storage")]
   end
@@ -69,10 +82,10 @@ flowchart LR
 ```mermaid
 classDiagram
   class Category { id; name; tone; desc; ready; intro; direct }
-  class DecisionTree { id; category; title; blurb; root }
+  class DecisionTree { id; category; title; blurb; root; sports? }
   class Node { id; text; opts[] }
   class Option { label; next }
-  class Outcome { id; severity; title; body; action; prerace?; source }
+  class Outcome { id; severity; band?; title; body; steps?; action; prerace?; sports?; source }
   class Source { title; host; url }
   Category "1" --> "*" DecisionTree
   DecisionTree --> Node : root
@@ -112,6 +125,8 @@ sequenceDiagram
 stateDiagram-v2
   [*] --> Hub
   Hub --> Category: pick category
+  Hub --> Glossary
+  Glossary --> Hub: back
   Category --> Question: pick tree
   Category --> Outcome: direct outcome
   Question --> Question: answer
@@ -215,6 +230,12 @@ classDiagram
 
 Why it works: free, no server code to run, custom headers, pull requests are the review step, and the contribution flow already sends people to GitHub.
 
+**Build.** `node build-site.mjs` needs no packages. It publishes only the app's own files (`docs/`, `scripts/`, and `fdroid/` stay off the site) and stops if a page links to a file that isn't published. The site then stays on its last good version. Only `main` is deployed. The content check below is **not** part of the build, so run it before merging.
+
+**Undo a change.** Revert the commit on `main` and bump `CACHE_VERSION`. The site is rebuilt from the earlier files, and phones pick them up on the next visit with signal. This repository is the only copy that matters, because the site stores nothing.
+
+**Android.** `docs/ANDROID.md` covers the app package. `.github/workflows/fdroid.yml` can sign it and publish an F-Droid repository, as set out in `docs/FDROID.md`. Not set up yet: the signing keys, storage, and app package it needs don't exist, and it has never run.
+
 **If we add features that need a server** (reviewer queue, submission form, analytics, Android app-link verification with custom headers), the options are:
 
 | Option | Fits | Notes |
@@ -227,7 +248,13 @@ Why it works: free, no server code to run, custom headers, pull requests are the
 
 ## Security notes
 
-- Nothing the user types is stored or sent. The app is read-only for visitors.
+- Nothing the user types is stored or sent. The app is read-only for visitors. The light or dark choice and the chosen sport stay on the device.
 - The contribute page only links to GitHub. It doesn't collect data itself.
 - Content comes from the repo. Anyone can propose a change, but nothing merges without review.
 - No third-party scripts. Fonts come from Google Fonts (cached by the service worker).
+
+## Known gaps
+
+- The content check runs by hand, not on each push.
+- No independent medical review yet; it is planned. See the limits in [METHODOLOGY.md](METHODOLOGY.md).
+- The hub still says only two categories are live. All four are.
