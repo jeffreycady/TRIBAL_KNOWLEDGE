@@ -51,7 +51,7 @@ flowchart LR
     SW["sw.js (service worker)"]
     CACHE[("Cache Storage")]
   end
-  GH["GitHub repo (main) + Pages: tk.jcady.org"]
+  GH["GitHub repo (main), deployed to Cloudflare: tk.jcady.org"]
   FONTS["Google Fonts"]
   UERA["uera.jcady.org (link only)"]
   HTML --> APP --> DATA
@@ -133,7 +133,7 @@ sequenceDiagram
   C->>G: Fork, edit data file, open pull request
   M->>G: Review source and wording
   M->>G: Merge to main
-  G-->>P: Pages redeploys, users get new data on next online visit
+  G-->>P: Cloudflare redeploys, users get new data on next online visit
 ```
 
 ## Proposed: community tips (not built)
@@ -151,7 +151,7 @@ Status: **proposal for review.** Nothing here exists in the code yet. It extends
 - **Review before publish.** Submissions land in a queue. A maintainer approves, edits or rejects. Approval publishes to `tips.json` (via the GitHub API, same pattern as the UERA partners Worker). A "coach-reviewed" label requires a named reviewer.
 - **Abuse controls:** rate limit per IP, length limits, no links in tip text unless a source field, report button, takedown by maintainer, spam trap field.
 - **Privacy:** no accounts for v1. Submitter email is optional, used only to confirm, and deleted after review. State this on the submit form.
-- **Hosting:** GitHub Pages can keep serving the static app. The Worker is a new Cloudflare resource (see Hosting below).
+- **Hosting:** The static app stays as it is on Cloudflare. The Worker is a new Cloudflare resource (see Hosting below).
 
 ```mermaid
 flowchart LR
@@ -211,19 +211,19 @@ classDiagram
 
 ## Hosting
 
-**Current:** GitHub Pages, `main` branch, custom domain `tk.jcady.org` (`CNAME`).
+**Current (since December 25, 2026):** Cloudflare Workers static assets (Worker `tk-jcady-org`), deployed from `main` by Workers Builds. `build-site.mjs` picks the public files and writes the security headers. GitHub Pages is still on as the way back.
 
-Why it works now: free, no server to run, pull requests are the review step, and the contribution flow already sends people to GitHub.
+Why it works: free, no server code to run, custom headers, pull requests are the review step, and the contribution flow already sends people to GitHub.
 
 **If we add features that need a server** (reviewer queue, submission form, analytics, Android app-link verification with custom headers), the options are:
 
 | Option | Fits | Notes |
 |---|---|---|
-| Keep GitHub Pages | Static content and GitHub-based contributions | Cannot set custom headers. Android `assetlinks.json` works if the file is served as-is. Simplest. |
-| Cloudflare Pages | Static site with deploy previews, custom headers, and optional Functions for a small backend | Free tier is generous. Preview URLs make review easier. Connects to Cloudflare tools we already have in this environment. |
-| Cloudflare Pages + Functions + D1 | A moderated submission queue, reviewer accounts, analytics | Adds a database to maintain. Only needed when the GitHub flow isn't enough. |
+| Static files only (now) | Static content and GitHub-based contributions | Android `assetlinks.json` goes in `.well-known/`, which the build publishes. Simplest. |
+| Add Worker code | A small backend beside the static files | Same Worker and address. |
+| Worker code + D1 | A moderated submission queue, reviewer accounts, analytics | Adds a database to maintain. Only needed when the GitHub flow isn't enough. |
 
-**Recommendation:** stay on GitHub Pages for now, since it matches the GitHub-only contribution decision and costs nothing. Move to Cloudflare Pages when we need custom headers or a submission queue. The move is mostly a DNS change and a Pages project, and the content files don't change.
+**Recommendation:** stay on static files for now, since it matches the GitHub-only contribution decision and costs nothing. Add Worker code when we need a submission queue.
 
 ## Security notes
 

@@ -29,7 +29,7 @@ const files = [];
 (function walk(dir) {
   for (const e of readdirSync(dir || '.', { withFileTypes: true })) {
     const p = posix.join(dir, e.name);
-    if (e.name.startsWith('.')) continue;
+    if (e.name.startsWith('.') && e.name !== '.well-known') continue; // .well-known: the Android app's assetlinks.json goes there
     if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(p); }
     else if (TYPES.test(e.name)) files.push(p);
   }

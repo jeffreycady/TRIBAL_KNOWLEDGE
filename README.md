@@ -71,7 +71,9 @@ node scripts/check-content.js
 
 ## Deploy
 
-GitHub Pages serves `main` at `tk.jcady.org` (see `CNAME`). A push to `main` goes live, so keep changes on a branch until reviewed. `.nojekyll` turns off Jekyll processing.
+Cloudflare serves `tk.jcady.org` (Worker `tk-jcady-org`, static files only). A push to `main` runs `node build-site.mjs`, which copies the public files to `dist/` and writes the security headers, then `npx wrangler deploy`. It goes live, so keep changes on a branch until reviewed. A new outside script, font or image source must first be allowed in `build-site.mjs`.
+
+GitHub Pages still builds from `main` (see `CNAME`, `.nojekyll`) as the way back: in Cloudflare's DNS settings for `jcady.org`, set the `tk` record to "DNS only".
 
 ## Documentation
 

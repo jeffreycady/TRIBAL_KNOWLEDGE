@@ -14,7 +14,7 @@ Goal: Tribal Knowledge on iPhone and Android, works offline, picks up content up
 | 6. Android APK | Next | See `docs/ANDROID.md`. Needs a signing key and a machine with the Android SDK. |
 | 7. Gear & Logistics | Done (v1) | `data/gear.js`, 4 trees, 5 outcomes, sourced. Needs wording review. |
 | 8. Training | Done (v1) | `data/training.js`, 3 trees, 3 outcomes, sourced. Injury-return content not added yet (no verified source). |
-| 9. Hosting review | Open | GitHub Pages now. Revisit with Cloudflare Pages when we need headers or a submission queue. See `docs/ARCHITECTURE.md`. |
+| 9. Hosting review | Done | On Cloudflare since December 25, 2026, with security headers. See `docs/ARCHITECTURE.md`. |
 
 ## Decisions (from Jeff)
 
