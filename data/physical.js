@@ -1,6 +1,12 @@
 /* Physical & Medical content.
    Every outcome cites a source. Keep ids stable when editing.
    To suggest a change, open contribute.html. */
+// This file loads FIRST. It makes the three objects that every other data file adds to:
+//   OUTCOMES        the answers, by id: severity, title, body (what's likely going on), action (do this now), source.
+//                   Optional: band, symptoms, steps, prevention, links, diagram, prerace, sports.
+//   NODES           the questions, by id: text, and opts, each with a label and the id that comes next.
+//   DECISION_TREES  the starting points, at the bottom: id, title, blurb and the first question (root).
+// Run "node scripts/check-content.js" after any change.
 const OUTCOMES = {
   out_emergency:{
     severity:'high', title:"This needs emergency medical attention now",
@@ -182,6 +188,7 @@ const OUTCOMES = {
   }
 };
 
+// The questions. "next" names another question here or an outcome.
 const NODES = {
   loc_root:{
     text:"Where do you feel it?",
@@ -372,7 +379,10 @@ const DIRECT_INDEX = [
 ];
 
 
+// Only this file's trees exist at this point, because it loads first. Every other file names its category itself.
 DECISION_TREES.forEach(t => { t.category = 'physical'; });
 
 // Ids defined in this file (used by contribute.html to link each item to its home file).
+// Worked out here because this file loads first. The other files list their ids by hand: add a new id there too, or
+// the contribute page shows it under Physical & Medical and links to the wrong file.
 const PHYSICAL_IDS = new Set([...Object.keys(OUTCOMES), ...Object.keys(NODES)]);

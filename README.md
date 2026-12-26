@@ -3,6 +3,8 @@
 Most of what makes endurance sports dangerous for newcomers isn't the distance. It's that the knowledge which would keep you safe already exists. It's just scattered across forums, buried in a coach's head, or something you only learn by getting hurt once. Tribal Knowledge puts it in one place, sourced and organized, so getting into this sport safely doesn't depend on already knowing someone who's done it before.
 
 **Live site:** https://tk.jcady.org
+**How it all fits together:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+**For:** runners and other endurance athletes, their crews, and people new to the sport
 **Built by:** [Jeff Cady](https://jcady.org), UESCA Certified Ultrarunning Coach
 
 ## What it does
@@ -32,11 +34,18 @@ data/physical.js      Physical & Medical questions, answers, outcomes, sources
 data/mental.js        Mental & Psychological content
 data/gear.js          Gear & Logistics content
 data/training.js      Training content
+data/sports.js        The sports list, and which content fits which sport
+data/sports-content.js  Extra content for road and trail running
 data/glossary.js      Glossary terms (home page search)
 contribute.html/.js   Public page: how it works, the logic, edit links
 styles.css            Shared styles (app and contribute page)
 sw.js                 Service worker: offline cache, network-first for data
+theme.js              Light and dark
 manifest.json         Install metadata (name, icons, colors)
+build-site.mjs        Picks the published files, writes the security headers
+wrangler.jsonc        Cloudflare address and settings
+scripts/              Content check (see Checks)
+fdroid/, .github/     Android package files. Not in use yet (docs/FDROID.md)
 assets/               Cairn logo (jcady.org brand)
 icon-*.png            App icons, full-bleed for iOS/Android
 ROADMAP.md            Where this is going
@@ -64,6 +73,7 @@ Run these before opening a pull request:
 node --check app.js && node --check contribute.js && node --check sw.js
 node --check data/physical.js && node --check data/mental.js
 node --check data/gear.js && node --check data/training.js
+node --check data/sports.js && node --check data/sports-content.js && node --check data/glossary.js
 node scripts/check-content.js
 ```
 
@@ -74,6 +84,14 @@ node scripts/check-content.js
 Cloudflare serves `tk.jcady.org` (Worker `tk-jcady-org`, static files only). A push to `main` runs `node build-site.mjs`, which copies the public files to `dist/` and writes the security headers, then `npx wrangler deploy`. It goes live, so keep changes on a branch until reviewed. A new outside script, font or image source must first be allowed in `build-site.mjs`.
 
 GitHub Pages still builds from `main` (see `CNAME`, `.nojekyll`) as the way back: in Cloudflare's DNS settings for `jcady.org`, set the `tk` record to "DNS only".
+
+## Undo a change
+
+1. Find the change in the [list of commits](https://github.com/jeffreycady/TRIBAL_KNOWLEDGE/commits/main).
+2. `git revert <commit>`. Then raise `CACHE_VERSION` in `sw.js` to a number it never had before, so phones drop the bad version. Push.
+3. Faster, when the site is broken: in Cloudflare, open the Worker `tk-jcady-org`, then Deployments, pick the last good version and choose Rollback. Then do step 2 as well, or the next push brings the problem back.
+
+The site stores nothing, so undoing a change never loses data. Phones that have the app get the earlier files on the next visit with signal.
 
 ## Documentation
 

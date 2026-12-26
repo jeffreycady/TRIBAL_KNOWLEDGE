@@ -2,6 +2,7 @@
    Each outcome cites its source. Keep ids stable when editing.
    To suggest a change, open contribute.html. */
 
+// Loads after the four category files. Its trees name the category they belong under.
 const SPORT_IDS = new Set(['out_load_ramp','out_trail_skin','rl_root','tk_root']);
 
 Object.assign(OUTCOMES, {

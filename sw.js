@@ -10,6 +10,8 @@ const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const NETWORK_TIMEOUT_MS = 3000;
 
+// Every file the app needs with no signal. A new file must be added here, or it is missing offline. If one of
+// these can't be loaded, the whole install fails, and phones stay on the version they have.
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -37,6 +39,7 @@ const SHELL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS))
+      // Take over at once instead of waiting until every open tab is closed.
       .then(() => self.skipWaiting())
   );
 });
@@ -46,6 +49,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
+          // Clears the caches of older versions. This is what makes a new CACHE_VERSION work.
           .filter((key) => key.startsWith('tk-') && ![SHELL_CACHE, RUNTIME_CACHE].includes(key))
           .map((key) => caches.delete(key))
       ))

@@ -32,6 +32,7 @@ function itemActions(cat, id){
 
 // Walk trees from their roots to find every node and outcome for a category
 function reachableFor(cat){
+  // Note: the walk fills "nodes" and "outcomes", but the answer below doesn't use them. It lists by home file instead.
   const nodes = new Set(), outcomes = new Set();
   const visit = (id) => {
     if(NODES[id]){ if(nodes.has(id)) return; nodes.add(id); NODES[id].opts.forEach(o => visit(o.next)); }

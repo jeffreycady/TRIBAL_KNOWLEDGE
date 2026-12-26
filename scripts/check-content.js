@@ -9,6 +9,7 @@ const root = path.join(__dirname, '..');
 
 const src = ['data/physical.js', 'data/mental.js', 'data/gear.js', 'data/training.js', 'data/glossary.js', 'data/sports.js', 'data/sports-content.js', 'app.js']
   .map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n;\n')
+  // All files run as one script, without the line in app.js that draws the first screen: there is no browser here.
   .replace(/^render\(\);$/m, '');
 const stub = { getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [] };
 const ctx = { document: stub, window: { scrollTo() {} }, navigator: {}, console };
@@ -34,6 +35,7 @@ const reached = new Set();
 let screens = 0;
 function walk(nodeId, tree, depth) {
   reached.add(nodeId);
+  // Real trees are far shorter, so a longer path means that questions lead back to each other.
   if (depth > 12) return fail(`path too deep at ${nodeId} (cycle?)`);
   if (NODES[nodeId]) {
     D.setState({ screen: 'tree-question', categoryId: tree.category, treeId: tree.id, nodeId, step: depth });

@@ -26,11 +26,13 @@ const SPORTS = [
 
 const DEFAULT_SPORT = 'ultra';
 
+// Does a tree, outcome or glossary term fit the chosen sport? No "sports" field means it fits all of them.
 function appliesTo(item, sport){
   const list = (item && item.sports) || SPORTS.map(x => x.id);
   return list.includes(sport);
 }
 
+// The choice stays on the device. Storage can be switched off in a browser, so a failure falls back to the default.
 function loadSport(){
   try {
     const saved = localStorage.getItem('tk-sport');

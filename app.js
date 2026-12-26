@@ -2,8 +2,14 @@
    Renders the decision trees defined in data/*.js. Content lives in data/;
    see contribute.html for how to suggest changes. */
 
+// How it works: "state" says which screen shows and where the person is. render() draws that screen from scratch
+// into #app, then attachEvents() wires the new buttons. A button carries data-nav (what it does) and data-id (which
+// one). To add a screen: write a render function, list it in render(), and add its data-nav step in attachEvents().
+// OUTCOMES, NODES, DECISION_TREES, GLOSSARY, SPORTS and the ..._DIRECT lists come from data/*.js, which index.html
+// loads before this file.
 const REPO_URL = 'https://github.com/jeffreycady/TRIBAL_KNOWLEDGE';
 
+// "direct" is the category's "Already know what it is?" list. A category with ready:false shows as "Coming soon".
 const CATEGORIES = [
   { id:'physical', name:'Physical & Medical', tone:'high', desc:'Injuries, illness, and in-the-moment medical situations.', ready:true,
     intro:"You don't need to know what it's called. Start with what you actually feel and where. A couple of questions gets you to the right answer.",
@@ -19,6 +25,8 @@ const CATEGORIES = [
     direct: TRAIN_DIRECT }
 ];
 
+// screen: hub, glossary, category, tree-question or tree-outcome. nodeId holds a question id or an outcome id.
+// The chosen sport is kept in state.sport, set at the bottom of this file.
 let state = { screen:'hub', categoryId:null, treeId:null, nodeId:null, step:1 };
 
 function escapeHtml(s){
@@ -29,6 +37,7 @@ function renderDisclaimer(){
   return `<div class="tk-disclaimer"><strong>Not medical advice.</strong> This is general information to help you think clearly in the moment, built from published sources. It is not a diagnosis and not a substitute for a real medical evaluation. When in doubt, or if anything is getting worse, seek qualified medical help.</div>`;
 }
 
+// The 988 crisis line stays on every mental health screen. Don't remove it.
 function crisisLine(cat){
   if(!cat || cat.id !== 'mental') return '';
   return `<div class="tk-crisis"><strong>If you're thinking about hurting yourself:</strong> call or text 988 (US), or call 911 if you're in immediate danger. Outside the US, use your local emergency number.</div>`;
@@ -130,6 +139,7 @@ function renderGlossary(){
   ${footer()}`;
 }
 
+// A tree or outcome shows only if it fits the chosen sport: appliesTo() in data/sports.js.
 function renderCategory(){
   const cat = CATEGORIES.find(c => c.id === state.categoryId);
   const trees = DECISION_TREES.filter(t => t.category === cat.id && appliesTo(t, state.sport));
@@ -192,6 +202,7 @@ function renderTreeQuestion(){
   ${footer()}`;
 }
 
+// The answer page. It is reached through a tree, or straight from a category's list (then treeId is empty).
 function renderOutcome(){
   const outcome = OUTCOMES[state.nodeId];
   const tree = state.treeId ? DECISION_TREES.find(t => t.id === state.treeId) : null;
@@ -256,6 +267,7 @@ function setShareStatus(msg){
   if(el) el.textContent = msg;
 }
 
+// The phone's own share sheet where there is one. Otherwise, or if that fails, copy the text.
 async function shareOutcome(id){
   const outcome = OUTCOMES[id];
   if(!outcome) return;
@@ -303,6 +315,7 @@ function attachEvents(){
         const tree = DECISION_TREES.find(t => t.id === el.dataset.id);
         state = { screen:'tree-question', categoryId:tree.category, treeId:tree.id, nodeId:tree.root, step:1 };
       }
+      // An answer leads to another question or to an outcome. The id decides which: NODES holds only questions.
       else if(nav === 'answer'){
         const node = NODES[state.nodeId];
         const chosen = node.opts[parseInt(el.dataset.idx, 10)];
@@ -322,6 +335,7 @@ function attachEvents(){
 function render(){
   const app = document.getElementById('app');
   const views = { hub:renderHub, glossary:renderGlossary, category:renderCategory, 'tree-question':renderTreeQuestion, 'tree-outcome':renderOutcome };
+  // Everything is redrawn, so listeners are never left over from the last screen.
   app.innerHTML = views[state.screen]();
   window.scrollTo(0, 0);
   attachEvents();
