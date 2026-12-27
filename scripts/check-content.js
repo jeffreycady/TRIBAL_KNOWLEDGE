@@ -27,6 +27,9 @@ const fail = (msg) => failures.push(msg);
 for (const [id, o] of Object.entries(OUTCOMES)) {
   if (!o.title || !o.body || !o.action) fail(`outcome ${id}: missing title, body, or action`);
   if (!o.source || !/^https?:\/\//.test(o.source.url || '')) fail(`outcome ${id}: missing source URL`);
+  for (const s of [...(o.moreSources || []), ...(o.learn || [])]) {
+    if (!/^https:\/\//.test(s.url || '') || !(s.title || s.name) || !s.host) fail(`outcome ${id}: an extra source or teaching link lacks a name, host, or https address`);
+  }
   if (!['low', 'mid', 'high'].includes(o.severity)) fail(`outcome ${id}: severity must be low, mid, or high`);
 }
 

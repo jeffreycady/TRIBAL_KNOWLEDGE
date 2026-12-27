@@ -97,7 +97,7 @@ function renderHub(){
   <div class="tk-body">
     <div class="wrap">
       <div class="tk-section-title">Pick a category</div>
-      <div class="tk-section-sub">Physical &amp; Medical and Mental &amp; Psychological are live. The rest are coming.</div>
+      <div class="tk-section-sub">All four are live.</div>
       <div class="cat-grid">
         ${CATEGORIES.map(c => `
           <div class="cat-card tone-${c.tone} ${c.ready?'':'disabled'}" ${c.ready?`data-nav="category" data-id="${c.id}"`:''}>
@@ -227,7 +227,7 @@ function renderOutcome(){
           <h5>Do this now</h5>
           <p>${escapeHtml(outcome.action)}</p>
         </div>
-        ${outcome.steps ? `<h5>Step by step</h5><ol class="steps">${outcome.steps.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>` : ''}
+        ${outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5><ol class="steps">${outcome.steps.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>` : ''}
         ${outcome.diagram ? `<figure class="diagram">${outcome.diagram}</figure>` : ''}
         ${outcome.prerace ? `<div class="uera-box">
           <h5>Racing soon?</h5>
@@ -235,7 +235,8 @@ function renderOutcome(){
           <a class="tk-btn small" href="https://uera.jcady.org" target="_blank" rel="noopener">Take UERA</a>
         </div>` : ''}
         ${outcome.prevention ? `<h5>Prevention</h5><p>${escapeHtml(outcome.prevention)}</p>` : ''}
-        <div class="source-line">Source: <a href="${escapeHtml(outcome.source.url)}" target="_blank" rel="noopener">${escapeHtml(outcome.source.title)}</a> &mdash; ${escapeHtml(outcome.source.host)}</div>
+        <div class="source-line">Source: <a href="${escapeHtml(outcome.source.url)}" target="_blank" rel="noopener">${escapeHtml(outcome.source.title)}</a> &mdash; ${escapeHtml(outcome.source.host)}${(outcome.moreSources || []).map(s => `<br>Also: <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a> &mdash; ${escapeHtml(s.host)}`).join('')}${outcome.strength ? `<br><strong>How strong is this?</strong> ${escapeHtml(outcome.strength)}` : ''}${outcome.checked ? `<br>Sources checked ${escapeHtml(outcome.checked)}` : ''}</div>
+        ${outcome.learn ? `<div class="source-line"><strong>Learn how:</strong><ul class="link-list">${outcome.learn.map(l => `<li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.name)}</a> &mdash; ${escapeHtml(l.host)}</li>`).join('')}</ul></div>` : ''}
         ${outcome.links ? `<div class="source-line"><strong>Where this applies:</strong><ul class="link-list">${outcome.links.map(l => `<li><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.name)}</a>${l.note ? ' &mdash; ' + escapeHtml(l.note) : ''}</li>`).join('')}</ul></div>` : ''}
       </div>
     </div>

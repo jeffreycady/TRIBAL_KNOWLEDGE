@@ -60,12 +60,14 @@ function nodeCard(cat, id){
 
 function outcomeCard(cat, id){
   const o = OUTCOMES[id];
-  const src = o.source ? `<p class="src">Source: <a href="${esc(o.source.url)}" target="_blank" rel="noopener">${esc(o.source.title)}</a> — ${esc(o.source.host)}</p>` : '<p class="src"><strong>Missing source</strong></p>';
+  const src = o.source ? `<p class="src">Source: <a href="${esc(o.source.url)}" target="_blank" rel="noopener">${esc(o.source.title)}</a> — ${esc(o.source.host)}${(o.moreSources || []).map(s => `<br>Also: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.host)}`).join('')}${o.strength ? `<br>How strong: ${esc(o.strength)}` : ''}</p>` : '<p class="src"><strong>Missing source</strong></p>';
   return `<section class="item" id="${esc(id)}">
     <div class="item-head"><h4>${esc(o.title)}</h4><span class="id-chip">${esc(id)}</span></div>
     <p class="meta">Severity: ${esc(o.severity)} · Status: open for community edits, not yet clinically reviewed</p>
     <p><strong>What's likely going on:</strong> ${esc(o.body)}</p>
     <p><strong>Do this now:</strong> ${esc(o.action)}</p>
+    ${o.steps ? `<ol>${o.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+    ${o.learn ? `<p class="src">Learn how: ${o.learn.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a> (${esc(l.host)})`).join('; ')}</p>` : ''}
     ${src}
     ${itemActions(cat, id)}
   </section>`;

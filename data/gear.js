@@ -27,16 +27,31 @@ Object.assign(OUTCOMES, {
   },
   out_fuel_plan:{
     prerace:true,
-    severity:'low', title:"Fuel and drink on a schedule, not by feel",
-    body:"The ACSM position stand on exercise and fluid replacement (2007) advises replacing sweat losses rather than drinking a fixed amount. It recommends starting to drink early and at regular intervals, about 500 ml roughly two hours before exercise, and sodium in fluids for efforts over about an hour, around 0.5 to 0.7 g per liter. It uses body-weight change as the benchmark for fluid needs.",
-    action:"Write a fueling and fluid plan for your race: a set time to eat, a target fluid amount per hour, and sodium for long efforts. Test it in training. Weigh yourself before and after long runs to check your fluid plan.",
-    source:{title:"American College of Sports Medicine position stand: Exercise and fluid replacement", host:"Medicine & Science in Sports & Exercise (ACSM) / PubMed", url:"https://pubmed.ncbi.nlm.nih.gov/17277604/"}
+    severity:'low', title:"Eat on a schedule. Drink when you're thirsty.",
+    body:"Eating by the clock helps on long days: the ISSN position stand on ultramarathon nutrition (2019) suggests 150 to 400 calories an hour. Drinking is different, and experts don't fully agree. The international group on low blood sodium (2015) says drinking when you feel thirsty is the safest plan, because drinking more than you lose can be dangerous. The ISSN suggests 450 to 750 ml an hour while racing. The ACSM (2007) says needs differ from person to person, and to avoid losing more than about 2% of your body weight. All of them warn about blood salt going out of balance.",
+    steps:[
+      "Set a time to eat, such as every 30 minutes, and practice it in training.",
+      "Carry fluid, and know where you can refill it.",
+      "Drink when you feel thirsty. Stop when you don't. Don't force it.",
+      "Weigh yourself before and after a long training run. If you weigh more afterward, you drank too much."
+    ],
+    action:"Write down when you will eat and what. Carry fluid, and drink when you feel thirsty. Don't force yourself to finish a set amount. Test the plan on long training runs.",
+    strength:"Good for eating on a schedule. Experts disagree on how much to drink, so both views are here.",
+    checked:"2026-12-27",
+    source:{title:"Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference", host:"British Journal of Sports Medicine (2015)", url:"https://bjsm.bmj.com/content/49/22/1432"},
+    moreSources:[
+      {title:"ISSN Position Stand: nutritional considerations for single-stage ultra-marathon training and racing", host:"Journal of the International Society of Sports Nutrition (2019), summary read", url:"https://doi.org/10.1186/s12970-019-0312-9"},
+      {title:"ACSM position stand: Exercise and fluid replacement", host:"American College of Sports Medicine (2007), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/17277604/"}
+    ],
+    learn:[
+      {name:"The basics on hyponatremia, by a doctor who studied Western States runners", host:"UltraRunning Magazine (2014)", url:"https://ultrarunning.com/featured/the-basics-on-hyponatremia/"}
+    ]
   },
   out_pacing_early:{
     prerace:true,
     severity:'low', title:"Went out too fast? Plan a slowdown on purpose",
     body:"In a study of the 100 km Lauf Biel (2000 to 2009), the top ten male finishers slowed over the first two segments and held most of their pace later (Knechtle and colleagues, 2015). That's one race, men only, and descriptive, but it suggests planning an early slowdown rather than racing the first hours by feel.",
-    action:"Slow down on purpose now, not later. Check your effort for the next hour. Eat and drink before you're hungry or thirsty. Pick your next checkpoint and aim to hold effort until you reach it.",
+    action:"Slow down on purpose now, not later. Check your effort for the next hour. Eat on your schedule, even if you aren't hungry. Drink when you feel thirsty. Pick your next checkpoint and aim to hold effort until you reach it.",
     source:{title:"Pacing strategy in male elite and age-group 100 km ultra-marathoners", host:"Open Access Journal of Sports Medicine (2015) / PMC", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4376307"}
   },
   out_exit_plan:{
@@ -58,16 +73,16 @@ Object.assign(NODES, {
     ]
   },
   gc_root:{
-    text:"Are you (or they) confused, very drowsy, or have you stopped shivering?",
+    text:"Are you (or they) confused, very sleepy, clumsy, or slurring words? Or has the shivering stopped while still cold?",
     opts:[
-      {label:"Yes", next:'out_emergency'},
+      {label:"Yes", next:'out_hypothermia'},
       {label:"No, but I'm getting cold or wet", next:'out_cold'}
     ]
   },
   gf_root:{
     text:"Which sounds closer?",
     opts:[
-      {label:"Mostly plain water, and I feel bloated or puffy", next:'out_hyponatremia'},
+      {label:"I drank a lot (water or sports drinks), and I feel bloated or puffy", next:'out_hyponatremia'},
       {label:"Hot and flushed, sweating heavily, but thinking clearly", next:'out_heat_exhaustion'},
       {label:"I haven't been eating or drinking on a schedule", next:'out_fuel_plan'}
     ]
@@ -242,7 +257,8 @@ Object.assign(OUTCOMES, {
   },
   out_sb_essentials:{
     severity:'low', band:'Pack these', title:"What to pack: the Ten Essentials",
-    body:"The National Park Service recommends carrying these ten categories of gear on every trip, whether it's a short walk or an overnight. They are navigation, sun protection, extra clothing, illumination, first-aid supplies, fire, a repair kit and tools, extra food, water and treatment, and emergency shelter.",
+    body:"The National Park Service recommends carrying these ten categories of gear on every trip, whether it's a short walk or an overnight. They are navigation, sun protection, extra clothing, illumination, first-aid supplies, fire, a repair kit and tools, extra food, water and treatment, and emergency shelter. One difference: the Park Service says to drink before you feel thirsty. For long, hard efforts, an international group of experts on low blood sodium says to drink when you feel thirsty, because drinking too much can be dangerous. This page follows the second advice.",
+    moreSources:[{title:"Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference", host:"British Journal of Sports Medicine (2015)", url:"https://bjsm.bmj.com/content/49/22/1432"}],
     steps:[
       "Navigation: a map, a compass, and a GPS. Bring a paper map as a backup.",
       "Sun protection: sunglasses, sunscreen, and a hat.",
@@ -252,7 +268,7 @@ Object.assign(OUTCOMES, {
       "Fire: matches or a lighter, plus fire starters. Know the area's fire rules.",
       "Repair kit and tools: duct tape, a knife, a multi-tool, and scissors.",
       "Nutrition: an extra day's worth of mostly no-cook, energy-rich food.",
-      "Hydration: water, and supplies to treat water. Drink before you feel thirsty.",
+      "Hydration: water, and supplies to treat water. Drink as soon as you feel thirsty. Don't force down more than you want.",
       "Emergency shelter: a tent, space blanket, tarp, or bivy."
     ],
     action:"Check your pack against this list before you leave home, then again before you start hiking.",

@@ -10,9 +10,27 @@
 const OUTCOMES = {
   out_emergency:{
     severity:'high', title:"This needs emergency medical attention now",
-    body:"Confusion, slurred speech, or altered behavior during or after endurance exercise is the single biggest red flag in sports medicine — it's the feature that separates a routine, self-resolving problem from heat stroke, severe hyponatremia, a cardiac event, or another genuine emergency. It isn't something to wait out.",
-    action:"Call emergency services now. If it's hot, begin cooling immediately (shade, remove excess clothing, cold water or ice on neck/armpits/groin if available) while help is on the way. Do not give fluids if they can't safely swallow. Do not leave them alone.",
-    source:{title:"Exercise-Associated Collapse", host:"StatPearls / NCBI Bookshelf", url:"https://www.ncbi.nlm.nih.gov/books/NBK576425/"}
+    body:"Confusion, slurred speech, strange behavior, or passing out during or after hard exercise can mean heat stroke, very low blood sodium, a heart problem, or another emergency. You can't tell which one just by looking, and you don't have to. Get help first.",
+    action:"Call 911 or your local emergency number now, or send someone to the nearest aid station. Don't leave the person alone. Then find the line below that matches what you see.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      "They don't respond, and they aren't breathing normally (gasping is not normal breathing): start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart, and use it as soon as it arrives.",
+      "They don't respond, but they are breathing normally: roll them onto their side so they don't choke. Keep watching their breathing.",
+      "They are confused or acting strangely, and it's hot or they were working hard: treat it as heat stroke. Cool the whole body now, while you wait for help. The fastest way is cold water up to the neck, in a tub or in a tarp held up at the edges. Someone must hold their head above the water the whole time.",
+      "No tub or tarp: pour cold water over the whole body, or cover as much skin as you can with ice or cold wet cloths. Change the cloths often, and fan the skin. Keep cooling for about 15 minutes, or until they think clearly again.",
+      "They are confused or very sleepy, and they are cold or wet: don't cool them. Use the page called \"Dangerously cold\".",
+      "Don't give food or drink to anyone who is confused, very sleepy, or can't swallow well."
+    ],
+    strength:"Strong agreement among experts. It comes from national first aid guidelines (2024) and an expert group's advice for race medical teams (2021). Most studies on cooling are small.",
+    checked:"2026-12-27",
+    source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+    moreSources:[
+      {title:"Prehospital management of exertional heat stroke at sports competitions", host:"International Olympic Committee expert group, British Journal of Sports Medicine (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8639927/"}
+    ],
+    learn:[
+      {name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"},
+      {name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"}
+    ]
   },
   out_heat_exhaustion:{
     severity:'mid', title:"Likely heat exhaustion",
@@ -22,11 +40,49 @@ const OUTCOMES = {
     source:{title:"ACSM Expert Consensus Statement on Exertional Heat Illness: Recognition, Management, and Return to Activity", host:"Current Sports Medicine Reports (2023), doi:10.1249/JSR.0000000000001058", url:"https://doi.org/10.1249/JSR.0000000000001058"}
   },
   out_hyponatremia:{
-    severity:'high', title:"Possible exercise-associated hyponatremia",
-    symptoms:"Nausea, bloating, puffiness or swelling (hands, feet), headache — after drinking a lot of plain water over a long effort.",
-    body:"Bloating, puffiness, or swelling after heavy plain-water intake over a long effort is a real warning sign for exercise-associated hyponatremia (low blood sodium) — a condition that gets worse, not better, with more water. Mild cases cause nausea and bloating; severe cases progress to confusion and can be life-threatening.",
-    action:"Stop drinking plain water now. Take in salty food or a drink with added sodium, in small amounts, and sit down to rest. Many sports drinks contain less sodium than long efforts call for, so salty food is a useful addition. If you become confused, very drowsy, or start vomiting repeatedly, this is a medical emergency: call for help now.",
-    source:{title:"Pathophysiology and treatment of exercise-associated hyponatremia", host:"National Library of Medicine", url:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12847173/"}
+    severity:'high', title:"Possible low blood sodium from drinking too much",
+    symptoms:"You have been drinking a lot, and you may not feel thirsty. You feel sick to your stomach, bloated, dizzy, or weak, or your head hurts. Your hands or feet are puffy, or your rings, watch, or shoes feel tight.",
+    body:"You may have taken in more fluid than your body can get rid of. The extra fluid thins out the salt in your blood. The medical name is exercise-associated hyponatremia. Water can cause it. Sports drinks can cause it too, because they hold much less salt than your blood does. Drinking more makes it worse. In bad cases the brain swells, and people have died.",
+    action:"Stop drinking. That means water, sports drinks, and every other fluid. Stop moving and sit down. Tell the aid station or medical team: \"I may have low blood sodium from drinking too much.\" Call 911 now if there is confusion, vomiting, a very bad headache, trouble breathing, or a seizure, or if the person is hard to wake up.",
+    steps:[
+      "Don't start drinking again until you have peed and you feel better.",
+      "If you are thinking clearly and can swallow, eat something salty, or sip a small cup of very salty broth. The studies used 4 bouillon cubes in half a cup (125 ml) of water. This is early evidence.",
+      "If someone wants to give you fluid through a needle (an IV), ask them to test your blood sodium first. Ordinary IV fluid can make this worse.",
+      "Watch for confusion or a worse headache for the next 24 hours. Have someone stay with you. If either happens, get emergency help."
+    ],
+    prevention:"Drink when you feel thirsty, and stop when you don't. Salt pills and sports drinks don't protect you if you drink too much. Painkillers such as ibuprofen are listed as a risk factor, so ask your doctor before you take them for a long run.",
+    strength:"Strong agreement among experts, based on studies of runners and case reports. There are few large trials.",
+    checked:"2026-12-27",
+    source:{title:"Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference", host:"British Journal of Sports Medicine (2015)", url:"https://bjsm.bmj.com/content/49/22/1432"},
+    moreSources:[
+      {title:"Exercise-Associated Hyponatremia: 2017 Update", host:"Frontiers in Medicine (2017)", url:"https://www.frontiersin.org/articles/10.3389/fmed.2017.00021/full"},
+      {title:"Pathophysiology and treatment of exercise-associated hyponatremia", host:"Review, 2025", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12847173/"}
+    ],
+    learn:[
+      {name:"The basics on hyponatremia, by a doctor who studied Western States runners", host:"UltraRunning Magazine (2014)", url:"https://ultrarunning.com/featured/the-basics-on-hyponatremia/"}
+    ]
+  },
+  out_hypothermia:{
+    severity:'high', band:'Get emergency help now', title:"Dangerously cold: call for help, keep them flat, and wrap them up",
+    symptoms:"Confused, very sleepy, clumsy, or slurring words. Hands fumble. Shivering has slowed down or stopped, but the person is still cold.",
+    body:"The body has become so cold that the brain and heart don't work normally. The medical name is hypothermia. When shivering stops in someone who is still cold, it's a bad sign. It doesn't mean they are warming up. Rough handling, or getting up to walk, can harm the heart.",
+    action:"Call 911 or your local emergency number now, or send someone for help. Lay the person down flat, out of the wind. Move them gently. Don't let them stand or walk. Put clothing, packs, or a pad under them. Wrap the whole body, with the head and neck covered.",
+    steps:[
+      "Put something under them first, so they aren't lying on cold ground.",
+      "Wrap dry layers around them, then a waterproof or foil layer on the outside to block wind and water. Cover the head and neck.",
+      "Still outside in the cold: leave wet clothes on, and wrap over them. Inside a warm place: take wet clothes off gently.",
+      "Put large heat packs or warm water bottles on the chest, back, and armpits. Keep cloth between the heat and the skin. Check the skin often for burns.",
+      "Don't give food or drink to someone who is confused or very sleepy.",
+      "Don't rub their arms or legs. Don't put them in a hot shower or bath.",
+      "If they don't respond, check their breathing for a full minute, because it can be very slow. If they aren't breathing normally, start CPR, even if they look dead. Keep going until help arrives."
+    ],
+    strength:"Strong agreement among experts. Much of it rests on small studies and rescue experience, because trials would not be safe.",
+    checked:"2026-12-27",
+    source:{title:"Accidental Hypothermia: Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/pubs/afp/issues/2020/1101/p571.html"},
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}],
+    learn:[
+      {name:"Preventing hypothermia, and what to do", host:"CDC (2026)", url:"https://www.cdc.gov/winter-weather/prevention/index.html"}
+    ]
   },
   out_hypoglycemia:{
     severity:'mid', title:"Likely low blood sugar",
@@ -180,11 +236,23 @@ const OUTCOMES = {
     source:{title:"What To Know About Chest Pain After Exercise", host:"Cleveland Clinic", url:"https://health.clevelandclinic.org/chest-pain-after-exercise"}
   },
   out_chest_cardiac:{
-    severity:'high', title:'This needs medical evaluation',
-    symptoms:"Pressure, squeezing, or tightness in the chest that doesn't change when you press on it or move — especially if it worsens the harder you push, or comes with shortness of breath, dizziness, nausea, or pain spreading to your arm, back, jaw, or neck.",
-    body:"This pattern — pressure rather than sharp pain, not reproduced by touch or movement, worsening with continued exertion — is what sports cardiologists flag as needing real evaluation. It doesn't mean it's definitely your heart, but this isn't a pattern to self-manage or push through.",
-    action:"Stop exercising now. If symptoms are severe, or include shortness of breath, dizziness, or pain spreading to your arm/jaw/back, call emergency services — don't wait to see if it passes. Otherwise, stop and get evaluated by a medical professional promptly.",
-    source:{title:"What To Know About Chest Pain After Exercise", host:"Cleveland Clinic", url:"https://health.clevelandclinic.org/chest-pain-after-exercise"}
+    severity:'high', title:"Possible heart problem: stop now and call for emergency help",
+    symptoms:"Pressure, squeezing, fullness, or tightness in the chest. You may also feel it, or only feel it, in an arm, your back, neck, jaw, or stomach. You may have trouble breathing, a cold sweat, or nausea, or feel faint. It may go away and come back.",
+    body:"This can be a heart problem, and it can happen to fit people. In US marathons and half marathons from 2010 to 2023, narrowed heart arteries were the most common known cause when a runner's heart stopped. It may turn out to be something else, but only a medical check can tell.",
+    action:"Stop moving. Sit or lie down. Call 911 or your local emergency number now, even if you aren't sure, and even if it eases when you rest. Tell someone near you what you feel. Go by ambulance if you can, because the crew can start treatment on the way.",
+    steps:[
+      "Don't try to walk it off or finish the race.",
+      "Stay with someone. If you're alone on a trail, call for help and make yourself easy to find.",
+      "If the person stops responding and isn't breathing normally, start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart."
+    ],
+    strength:"Strong. National heart and first aid guidelines say to call for an ambulance. The race numbers come from one large US registry.",
+    checked:"2026-12-27",
+    source:{title:"Warning Signs of a Heart Attack", host:"American Heart Association", url:"https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"},
+    moreSources:[
+      {title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+      {title:"Cardiac Arrest During Long-Distance Running Races", host:"JAMA (2025), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/40159341/"}
+    ],
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
   }
 };
 
@@ -194,11 +262,11 @@ const NODES = {
     text:"Where do you feel it?",
     opts:[
       {label:"Head or face", next:'q_generic'},
-      {label:"Neck", next:'q_generic'},
+      {label:"Neck or jaw", next:'q_upper'},
       {label:"Chest", next:'q_chest'},
-      {label:"Shoulder or arm", next:'q_generic'},
-      {label:"Back", next:'q_generic'},
-      {label:"Stomach or abdomen", next:'q_generic'},
+      {label:"Shoulder or arm", next:'q_upper'},
+      {label:"Back", next:'q_upper'},
+      {label:"Stomach or abdomen", next:'q_upper'},
       {label:"Hip or groin", next:'q_generic'},
       {label:"Thigh", next:'q_generic'},
       {label:"Knee", next:'p_knee'},
@@ -207,6 +275,14 @@ const NODES = {
       {label:"Ankle", next:'q_ankle'},
       {label:"Foot", next:'p_foot'},
       {label:"More than one place / all over", next:'q_generic'}
+    ]
+  },
+  // A heart problem can be felt only in the arm, back, neck, jaw, or stomach, so ask before treating it as a muscle.
+  q_upper:{
+    text:"Do you also have any of these right now: pressure or tightness in your chest, more trouble breathing than your effort explains, a cold sweat, or feeling like you might pass out?",
+    opts:[
+      {label:"Yes, one or more of those", next:'out_chest_cardiac'},
+      {label:"No, none of those", next:'q_generic'}
     ]
   },
   q_generic:{
@@ -305,8 +381,9 @@ const NODES = {
     ]
   },
   q1:{
-    text:"Is this happening right now, while you're still moving — or did it start after you stopped or finished?",
+    text:"First: has someone passed out, or are they not breathing normally? If not: is this happening while you're still moving, or did it start after you stopped or finished?",
     opts:[
+      {label:"Someone has passed out, won't wake up, or isn't breathing normally", next:'out_emergency'},
       {label:"It's happening now, mid-effort", next:'q2'},
       {label:"It started after I stopped or finished", next:'q_eac'}
     ]
@@ -316,21 +393,21 @@ const NODES = {
     opts:[
       {label:"Confusion, slurred speech, or acting strangely", next:'out_emergency'},
       {label:"Chest pressure, squeezing, or tightness", next:'out_chest_cardiac'},
-      {label:"Thinking clearly, no chest symptoms, just feel bad", next:'q3'}
+      {label:"Thinking clearly, no chest symptoms, just feel bad", next:'q4'}
     ]
   },
   q3:{
     text:"Do you feel hot — flushed, overheated, like you're burning up inside — maybe with heavy sweating? (This can happen during hard effort even when it's not actually that hot outside.)",
     opts:[
       {label:"Yes — I feel hot/flushed, maybe sweating heavily, but thinking clearly", next:'out_heat_exhaustion'},
-      {label:"No, that's not really it", next:'q4'}
+      {label:"No, that's not really it", next:'q5'}
     ]
   },
   q4:{
-    text:"Have you been drinking mostly plain water — more than usual — over several hours, and do you feel bloated, puffy, or notice swelling in your hands or feet?",
+    text:"Have you been drinking a lot over several hours (water or sports drinks), more than you were thirsty for? And do you feel bloated, or are your hands or feet puffy, or your rings, watch, or shoes tight?",
     opts:[
       {label:"Yes, that matches", next:'out_hyponatremia'},
-      {label:"No, that doesn't match", next:'q5'}
+      {label:"No, that doesn't match", next:'q3'}
     ]
   },
   q5:{

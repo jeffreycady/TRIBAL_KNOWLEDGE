@@ -41,11 +41,11 @@ Object.assign(OUTCOMES, {
     body:"Brick and colleagues (2016) reviewed how attention shapes effort and pacing in endurance events. Focusing on a self-regulation cue, like technique, cadence, or relaxing, can help pacing without raising perceived effort. A heavy focus on bodily sensations can make effort feel harder. Distraction can lower perceived effort, but in a self-paced race it can lead to a slower pace than you'd choose.",
     steps:[
       "Pick one cue for the next 10 minutes: a cadence count, relaxed shoulders, or a breathing rhythm.",
-      "Fuel and drink on schedule.",
+      "Eat on schedule. Drink if you're thirsty.",
       "After 10 minutes, check how you feel.",
       "If it's getting worse rather than easier, use the physical tree."
     ],
-    action:"Pick one cue for the next 10 minutes, such as a cadence count, relaxed shoulders, or a breathing rhythm. Fuel and drink on schedule. Reassess after 10 minutes. If it's getting worse rather than easier, check the physical tree before you push on.",
+    action:"Pick one cue for the next 10 minutes, such as a cadence count, relaxed shoulders, or a breathing rhythm. Eat on schedule, and drink if you're thirsty. Reassess after 10 minutes. If it's getting worse rather than easier, check the physical tree before you push on.",
     source:{title:"Thinking and Action: A Cognitive Perspective on Self-Regulation during Endurance Performance", host:"Frontiers in Physiology (2016)", url:"https://www.frontiersin.org/articles/10.3389/fphys.2016.00159/full"}
   },
   out_mid_check_basics:{
