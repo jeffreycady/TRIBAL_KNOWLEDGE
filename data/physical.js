@@ -450,6 +450,7 @@ const DECISION_TREES = [
 // Same shared OUTCOMES data, reachable directly by name for anyone who
 // already knows what it's called and just wants to jump straight there.
 const DIRECT_INDEX = [
+  'out_emergency','out_chest_cardiac','out_hypothermia','out_hyponatremia','out_heat_exhaustion',
   'blisters','chafing','black-toenails','bruised-ball-of-foot','it-band','plantar-fasciitis',
   'shin-splints','achilles','runners-knee','stress-fracture','side-stitch',
   'rhabdomyolysis','doms','hot_spot_warning'
