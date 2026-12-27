@@ -583,3 +583,315 @@ Object.assign(NODES, {
 });
 
 const GEAR_DIRECT = ['out_get_help','out_lost','out_overdue','out_cold','out_river','out_emergency_water','out_avalanche_avoid','out_avalanche_buried','out_fuel_plan','out_fuel_ultra','out_pacing_early','out_exit_plan'];
+
+// Large animals and traffic (batch 4). Kept together here, so this part can be added or taken out on its own.
+Object.assign(OUTCOMES, {
+  out_bear:{
+    severity:'high', band:"Stop. Don't run", title:"A bear is near you: don't run, and get your spray ready",
+    symptoms:"You see a bear, or you hear one in the brush. It may stand up, blow air loudly, or run at you and stop.",
+    body:"Most bears want to be left alone. A bear can run at you and stop before it touches you. Running can make it chase you, and you can't outrun it. What you do if it touches you depends on the kind of bear. Color doesn't tell you: a black bear can be brown. A grizzly has a hump over its shoulders.",
+    action:"Stop. Don't run, and don't climb a tree. Take out your bear spray. Talk in a calm, low voice, and slowly raise your arms. If the bear stays where it is, move away slowly and sideways, and keep it in sight, but don't stare into its eyes. If it follows you, stop and stand still.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"It runs at you, and you have spray:", do:"take off the safety clip and spray toward its face, so that it runs into the cloud. Start when it is about 50 to 60 feet away (three to four car lengths), or 30 to 40 feet if it comes slowly. Then leave."},
+      {when:"It runs at you, and you have no spray:", do:"stand still. Many bears stop. When it stops, back away slowly."},
+      {when:"A black bear attacks:", do:"don't play dead. Get into a car or building if one is right there. If not, fight back. Hit its face with anything you have."},
+      {when:"A grizzly (brown bear) touches you:", do:"play dead. Not before: many bears stop first. Keep your pack on. Lie flat on your belly, hands locked behind your neck, legs spread. Stay still until you are sure it has left. If it doesn't stop, fight back."},
+      {when:"Any bear that followed you for a while and then attacks, or attacks at night or in your tent:", do:"don't play dead. Fight back."},
+      {when:"You don't know which bear attacks you:", do:"where only black bears live, which is most of the US, fight back. Where grizzlies live too, and you surprised it: play dead first, and fight back if it doesn't stop."},
+      {when:"It hasn't seen you:", do:"go back or around it, quietly and quickly, without running."},
+      {when:"You see a cub:", do:"the mother is close. Never get between them. Go back the way you came."},
+      {when:"You move away:", do:"look where you put your feet. Don't turn your back."},
+      {when:"It touched you:", do:"when it has left, go away from it. Then read the page called \"A large animal hurt someone\"."}
+    ],
+    prevention:"Find out before you go which bears live there. In the US, grizzlies live in Alaska and in parts of Montana, Wyoming, Idaho, and Washington. Stay at least 100 yards (a football field) away. In bear country, run with others, make noise where you can't see far or near loud water, and don't wear earbuds. Carry bear spray on your chest or hip, not inside your pack, and practice taking it out and taking off the safety clip. Keep dogs on a leash.",
+    strength:"Good. This is what the National Park Service teaches. It rests on expert experience and reports of attacks, not on trials. Park pages give slightly different spray distances, so read the label on your can. An older park page (2016) tells people to play dead with any bear that surprises you. The newer pages say never to do that with a black bear, so we follow those. Watching your feet, making noise, no earbuds, and what to do when you don't know which bear it is are common advice or our own rules.",
+    checked:"2026-12-27",
+    source:{title:"Staying Safe Around Bears", host:"National Park Service (2025)", url:"https://www.nps.gov/subjects/bears/safety.htm"},
+    moreSources:[
+      {title:"Bear Attacks", host:"National Park Service (2025)", url:"https://www.nps.gov/articles/bearattacks.htm"},
+      {title:"Bear Encounters", host:"Grand Teton National Park, National Park Service (2016)", url:"https://www.nps.gov/grte/planyourvisit/bear_encounters.htm"},
+      {title:"Bear Spray", host:"Denali National Park, National Park Service (2025)", url:"https://www.nps.gov/dena/planyourvisit/bear-spray.htm"},
+      {title:"Bear spray", host:"Parks Canada (2024)", url:"https://www.parks.canada.ca/pn-np/mtn/ours-bears/securite-safety/gaz-spray"},
+      {title:"Grizzly Bear (how to tell, and where they live)", host:"US Fish and Wildlife Service", url:"https://www.fws.gov/species/grizzly-bear-ursus-arctos-horribilis"},
+      {title:"Bears in Montana (color doesn't tell you)", host:"Montana Fish, Wildlife & Parks", url:"https://fwp.mt.gov/conservation/wildlife-management/bear/all-about-bears"}
+    ],
+    learn:[{name:"How to use bear spray, shown in 1 minute", host:"Yellowstone National Park video", url:"https://www.youtube.com/watch?v=iCqOcZx2gYs"}]
+  },
+  out_cougar:{
+    severity:'high', band:"Stop. Don't run", title:"A mountain lion, wolf, or coyote is near you: face it, look big, and don't run",
+    symptoms:"You see one, or it follows you. You may only hear something behind you.",
+    body:"Attacks are rare. Running can make these animals chase you. A person who bends down looks more like prey. A mountain lion is also called a cougar or puma.",
+    action:"Stop, turn around, and face it. Don't run, and don't bend down. Look it in the eyes. Raise your arms, open your jacket, and shout in a loud, firm voice. Leave it a way to escape.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"A child is with you:", do:"pick them up now, without bending over or turning your back."},
+      {when:"It comes closer:", do:"throw what you can reach without bending down: a bottle, a pole, stones from a bank."},
+      {when:"It attacks:", do:"fight back with anything: a pole, a rock, a jacket, your bare hands. Stay on your feet if you can, and protect your neck."},
+      {when:"It leaves:", do:"go toward people, facing the place where you last saw it. Don't start running."},
+      {when:"A coyote:", do:"do the same. Make noise, and move toward people. Pick up a small dog."},
+      {when:"You can't tell if it is a coyote or a dog:", do:"stop, face it, and don't run. Put something between you and it. Back away slowly. If it keeps coming, shout and throw things."},
+      {when:"It touched you:", do:"read the page called \"A large animal hurt someone\"."},
+      {when:"You are safe:", do:"tell the park or the state wildlife office, so that others are warned."}
+    ],
+    prevention:"Don't run alone where mountain lions live. Keep children close to you.",
+    strength:"Good for facing it and fighting back: this is what the National Park Service teaches, and Arizona's wildlife office says the same for coyotes. For wolves, the park page only says to stand your ground, so the rest is our own rule. A study of US attacks from 1924 to 2018 counted 11 deaths in 71 attacks. That count can't show which defense works best. Walking on without running, protecting the neck, and what to do if you can't tell a coyote from a dog are our own rules.",
+    checked:"2026-12-27",
+    source:{title:"Mountain Lion Safety", host:"National Park Service (2020)", url:"https://www.nps.gov/articles/mountain-lion-safety.htm"},
+    moreSources:[
+      {title:"Cougar (Puma concolor) Injury in the United States (summary read)", host:"Wilderness & Environmental Medicine (2019)", url:"https://doi.org/10.1016/j.wem.2019.04.002"},
+      {title:"Safety in Yellowstone (wolves and cougars)", host:"Yellowstone National Park, National Park Service (2026)", url:"https://home.nps.gov/yell/planyourvisit/safety.htm"},
+      {title:"Living with Coyotes", host:"Arizona Game and Fish Department", url:"https://www.azgfd.com/wildlife-conservation/living-with-wildlife/living-with-coyotes/"}
+    ]
+  },
+  out_moose:{
+    severity:'high', band:'Move away now', title:"A moose, bison, or elk is near you: move away now, and run if it charges",
+    symptoms:"It stops eating and stares at you. Its ears lie back, or the hair on its back stands up. It shakes its head, scrapes the ground with a foot, or raises its tail.",
+    body:"These animals look calm, and they attack when you are too close. A bison can run three times faster than you. A mother with a calf, and a male elk in fall, are the most dangerous. A dog can set off an attack. This is not like a bear or a mountain lion: here, you run if it charges.",
+    action:"Walk away slowly now, back the way you came. Don't step closer to look, take a photo, or get your dog. If it charges, run. Get behind something solid, like a big tree, a rock, or a car.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"It charged once and stopped:", do:"it can charge again. Everyone leaves now, and keeps going until it is out of sight."},
+      {when:"It keeps coming after you:", do:"keep something solid between you and it, and move around it as the animal moves. Climb onto a car or a high rock if you can. Shout to warn others."},
+      {when:"It knocks you down:", do:"curl up in a ball, protect your head with your arms, and keep still. Get up when it has moved away."},
+      {when:"It stands on the trail:", do:"wait far away, go around it with a lot of space, or turn back. Don't try to scare it away."},
+      {when:"You see a calf:", do:"the mother is close. Go back the way you came."},
+      {when:"Your dog is loose:", do:"back away yourself, and call the dog from there."},
+      {when:"It touched you:", do:"read the page called \"A large animal hurt someone\", even if you feel OK."}
+    ],
+    prevention:"Stay at least 25 yards (two bus lengths) away. More is better: Parks Canada says 100 meters for bison. Keep dogs on a short leash. Look up often near willows and water, where moose eat, and make noise where you can't see far. If one hasn't seen you, leave quietly.",
+    strength:"Good. Advice from the National Park Service. In a study of 25 people hurt by bison in Yellowstone, 20 had walked up to the animal and 5 didn't back off when it came to them. Curling up is Park Service advice for moose. For bison and elk, it is our own rule. So are calling a dog from farther away, and keeping something solid between you when the animal keeps coming.",
+    checked:"2026-12-27",
+    source:{title:"Moose Safety", host:"National Park Service (2020)", url:"https://www.nps.gov/kova/planyourvisit/moose-safety.htm"},
+    moreSources:[
+      {title:"Safety in Yellowstone (bison and elk)", host:"Yellowstone National Park, National Park Service (2026)", url:"https://home.nps.gov/yell/planyourvisit/safety.htm"},
+      {title:"Elk rut advice", host:"Yellowstone National Park, National Park Service (2023)", url:"https://www.nps.gov/yell/learn/news/230906-2.htm"},
+      {title:"Bison safety (warning signs)", host:"Elk Island National Park, Parks Canada", url:"https://pc.gc.ca/pn-np/ab/elkisland/securite-safety/bison"},
+      {title:"Risk-enhancing behaviors associated with human injuries from bison encounters at Yellowstone National Park, 2000-2015 (summary read)", host:"One Health (2018)", url:"https://doi.org/10.1016/j.onehlt.2018.05.003"}
+    ]
+  },
+  out_dog:{
+    severity:'mid', band:"Stop. Don't run", title:"A dog runs at you: stop, stand still, and don't look it in the eyes",
+    symptoms:"A loose dog barks, growls, or runs toward you.",
+    body:"Many dogs chase what runs. A person who stands still and quiet is less interesting to a dog, and most dogs then go away.",
+    action:"Stop running. Stand still and quiet, with your arms close to your body. Don't shout, and don't look it in the eyes. Watch it from the side. When it loses interest, back away slowly until you are out of its sight.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"It is about to bite:", do:"put something between you and the dog: a bottle, a jacket, a pack, or a bike."},
+      {when:"You fall, or it knocks you down:", do:"curl up in a ball. Make fists, and cover your neck and face with your arms."},
+      {when:"More than one dog, or it doesn't stop:", do:"get behind something solid first, like a car, a fence, or a door. Or climb onto a car. Then call for help. If you can't, keep your back to a wall or a car, and hold your pack or jacket out in front."},
+      {when:"It bit you:", do:"get away, press on any bleeding, and wash the wound with soap and water for 15 minutes. Get medical care today. Call 911 if it bleeds a lot, if there are many bites, or if a bite is deep on the face, neck, or hand. Then read the page called \"A large animal hurt someone\"."},
+      {when:"You can't tell if it is a coyote or a dog:", do:"stop, face it, and don't run. Put something between you and it. Back away slowly. If it keeps coming, shout and throw things."},
+      {when:"You are safe:", do:"call animal control or the police. Tell them where it was and what the dog looked like."}
+    ],
+    prevention:"If you often meet loose dogs, take another way, or carry something that you can hold between you and a dog. Take out your earbuds where dogs live.",
+    strength:"Fair. City animal control offices and the US Postal Service, whose carriers meet many dogs, agree on standing still. We found no study that tests it for runners. The lines about more than one dog, about not knowing if it is a coyote, and what to carry are our own.",
+    checked:"2026-12-27",
+    source:{title:"Bite Prevention and Safety", host:"City of Charlotte Animal Care and Control", url:"https://www.charlottenc.gov/cmpd/Animal-Care-and-Control/Resources/Pet-Safety-and-Wellness/Bite-Prevention-and-Safety"},
+    moreSources:[
+      {title:"USPS steps on how to avoid being bitten", host:"Universal Postal Union (2020)", url:"https://upu.int/en/news/2020/12/usps-steps-on-how-to-avoid-being-bitten"},
+      {title:"Avoid Being Attacked by a Dog", host:"City of Somerville Animal Control", url:"https://www.somervillema.gov/departments/animal-control/avoid-being-attacked-by-a-dog"},
+      {title:"Rabies Prevention and Control", host:"CDC (2025)", url:"https://www.cdc.gov/rabies/prevention/index.html"}
+    ]
+  },
+  out_animal_attack:{
+    severity:'high', band:'Get emergency help now', title:"A large animal hurt someone: get away, stop the bleeding, and call 911",
+    symptoms:"A bear, mountain lion, moose, bison, elk, or a big dog bit, clawed, kicked, stepped on, or stabbed someone with its horns.",
+    body:"The skin may show only a small mark while something inside bleeds or is broken. You can feel almost normal at first, because of the shock. Bites and claws also bring germs and sometimes rabies.",
+    action:"Is it attacking you right now? Read the first line. When it has left or let go, move away from it if you can. Then press hard on heavy bleeding with a clean cloth, and don't let go. Call 911 now, unless it is only a small bite or scratch (last line). Say where you are, which animal it was, and that it may still be there. Don't drive yourself.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"It is attacking you now:", do:"a grizzly: play dead. A moose, bison, or elk: curl up and protect your head. A black bear, mountain lion, or coyote: fight back. A dog: put something between you, and if you fall, curl up and cover your neck."},
+      {when:"A mountain lion, coyote, or dog is still attacking someone:", do:"help them now. Hit it with poles, rocks, a pack, or a bike, and shout. Use bear spray if you have it."},
+      {when:"A bear is still attacking someone:", do:"use bear spray on the bear. Shout together from farther away. Don't run in without spray."},
+      {when:"A moose, bison, or elk is still there:", do:"stay back and quiet until it has left. Then go to the person."},
+      {when:"An arm or leg still bleeds heavily:", do:"use a tourniquet (a tight band that stops bleeding) if there is one, 2 to 3 inches from the wound, on the side toward the body, not on a joint. Don't loosen it."},
+      {when:"Something is stuck in the wound:", do:"don't pull it out. Press around it."},
+      {when:"Hit on the head or neck, passed out, or knocked hard to the ground:", do:"keep still, if the animal is gone. Read the page called \"Hit to the head with a danger sign\"."},
+      {when:"Hurt in the belly, chest, or back:", do:"stop and lie down. No food or drink. This needs a hospital, even with no wound."},
+      {when:"Alone, with no phone signal:", do:"try 911 anyway, then a text to 911 or a satellite SOS. If nothing works and you can walk, walk slowly to people or to your car, away from where the animal went. Try 911 again on the way, and wait for help there. Stop if you get dizzy, in a place where people can see you."},
+      {when:"No call works, and nobody comes to your car:", do:"driving is the last choice. Don't drive if you are dizzy, bleed a lot, or hit your head. Drive slowly to the first people you find, and call from there."},
+      {when:"You can't walk:", do:"use the page called \"Hurt, ill, or can't go on\"."},
+      {when:"Bear spray in your eyes:", do:"rinse them with a lot of clean water. Don't rub."},
+      {when:"You feel OK and walked out by yourself:", do:"get checked at a hospital today anyway."},
+      {when:"Only a small bite or scratch:", do:"wash it with soap and water for 15 minutes. Get medical care today, and ask about rabies shots."}
+    ],
+    strength:"Strong for pressing on the bleeding and washing the wound (a US government first aid course, the Red Cross, and the CDC). Good for hidden bleeding after a hard blow. We found no official rule for how to help someone during an attack, so those lines are our own. So are the line about spray in your eyes, getting everyone checked the same day and the lines about driving.",
+    checked:"2026-12-27",
+    source:{title:"You Are the Help Until Help Arrives", host:"Ready.gov, FEMA (2020)", url:"https://www.ready.gov/sites/default/files/2020-07/until-help-arrives-web-tutorial.pdf"},
+    moreSources:[
+      {title:"Rabies Prevention and Control", host:"CDC (2025)", url:"https://www.cdc.gov/rabies/prevention/index.html"},
+      {title:"Internal Bleeding", host:"Cleveland Clinic (2025)", url:"https://my.clevelandclinic.org/health/symptoms/internal-bleeding"},
+      {title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},
+      {title:"First aid on the road (objects stuck in a wound)", host:"The Highway Code, UK government", url:"https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road"}
+    ]
+  },
+  out_road_help:{
+    severity:'high', band:'Call 911 now', title:"Someone was hit by a vehicle: make it safe, call 911, and keep them still",
+    symptoms:"A runner, walker, or rider was hit by a car, truck, or bike, or crashed hard.",
+    body:"The next car is the biggest danger. A person hit by a vehicle can have a broken neck or bleed inside, even if they talk and want to get up.",
+    action:"Look for traffic before you step onto the road. Send people both ways to warn drivers, and ask a driver to park well before the place, with hazard lights on. Call 911 and put the phone on speaker. Tell the person to keep still, and don't help them stand up.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Not responding, and not breathing normally (gasping doesn't count):", do:"start CPR. Push hard and fast in the center of the chest."},
+      {when:"Bleeding a lot:", do:"press hard with a clean cloth, and don't let go. If something is stuck in the wound, press around it."},
+      {when:"An arm or leg still bleeds heavily:", do:"use a tourniquet (a tight band that stops bleeding) if there is one, 2 to 3 inches from the wound, on the side toward the body, not on a joint. Don't loosen it."},
+      {when:"Awake, but it is hard to breathe:", do:"tell 911 now. Let them stay in the position that makes breathing easiest."},
+      {when:"Not responding, but breathing:", do:"watch every breath. If they throw up, breathe noisily, or you must leave them, roll them onto their side, with the head, neck, and back in one line."},
+      {when:"Traffic, fire, or water puts them in danger, and you can't stop it:", do:"move them just far enough, with the head, neck, and back in one line if you can."},
+      {when:"Wearing a helmet:", do:"leave it on, unless they can't breathe with it on."},
+      {when:"They want to get up or finish the run:", do:"ask them to wait for the ambulance. Feeling OK now doesn't mean that nothing is broken or bleeding."},
+      {when:"While you wait:", do:"keep them warm, also from below if you can do that without moving them. No food or drink. Talk to them."},
+      {when:"There was a group:", do:"look around for others who were thrown off the road."},
+      {when:"The driver leaves:", do:"stay with the hurt person. Tell 911 the color, the kind of car, and any part of the plate."},
+      {when:"No phone signal:", do:"use the page called \"Hurt, ill, or can't go on\"."}
+    ],
+    strength:"Good. The UK Highway Code, St John Ambulance, and a US government first aid course agree on safety, calling, and bleeding. They differ on when to roll a breathing person onto the side. We say to wait if the neck may be broken, unless the breathing is in danger. The lines about the speaker, waiting for the ambulance, and the driver are common advice.",
+    checked:"2026-12-27",
+    source:{title:"First aid on the road", host:"The Highway Code, UK government", url:"https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road"},
+    moreSources:[
+      {title:"You Are the Help Until Help Arrives", host:"Ready.gov, FEMA (2020)", url:"https://www.ready.gov/sites/default/files/2020-07/until-help-arrives-web-tutorial.pdf"},
+      {title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},
+      {title:"How to Manage a Traffic Accident", host:"St John Ambulance, UK", url:"https://www.sja.org.uk/first-aid-advice/traffic-collision/"}
+    ],
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
+  out_road_me:{
+    severity:'high', band:"Stop. Don't run on", title:"I was hit by a vehicle, or crashed hard: stay down, call 911, and get checked",
+    symptoms:"You were hit or thrown to the ground. You may feel OK, want to get up, or want to finish your run.",
+    body:"Shock can hide pain for a while. A blow to the belly, chest, or head can do harm that you can't see or feel yet.",
+    action:"Don't jump up. If a car can hit you, get off the road first. Then stay down and call 911, or ask someone to call. Don't finish the run, and don't drive yourself. Go to an emergency department today, even if you feel OK.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Your neck or back hurts, or an arm or leg is numb or weak:", do:"don't move, unless you are in danger. Wait for the ambulance."},
+      {when:"Bleeding a lot:", do:"press hard with a clean cloth, and don't let go."},
+      {when:"You hit your head or passed out:", do:"tell the ambulance crew, even if it was only a moment."},
+      {when:"The driver says sorry, or you feel bad for them:", do:"you still need to be checked. Get their name, phone number, and plate, or ask someone to do it."},
+      {when:"The driver leaves:", do:"tell 911 the color, the kind of car, and any part of the plate."},
+      {when:"You go home later:", do:"have someone stay with you for the first 24 hours. For the next weeks, belly pain, pain in the left shoulder, feeling faint, or a headache that gets worse means 911."},
+      {when:"No phone signal:", do:"use the page called \"Hurt, ill, or can't go on\"."}
+    ],
+    strength:"Good for hidden injuries: Mayo Clinic says that a spleen can tear days or weeks after an injury. Going to an emergency department after every hit by a vehicle is our own cautious rule. The lines about the driver are common advice.",
+    checked:"2026-12-27",
+    source:{title:"Ruptured spleen", host:"Mayo Clinic", url:"https://www.mayoclinic.org/diseases-conditions/ruptured-spleen/symptoms-causes/syc-20352317"},
+    moreSources:[
+      {title:"Blunt Force Trauma", host:"Cleveland Clinic (2025)", url:"https://my.clevelandclinic.org/health/diseases/blunt-force-trauma"},
+      {title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},
+      {title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}
+    ]
+  },
+  out_hit_recheck:{
+    severity:'mid', band:'Get it checked today', title:"Hit or fell hard lately, and something still hurts: get it checked today",
+    symptoms:"New or growing pain, swelling, or stiffness, for example in an arm, a leg, a hip, a shoulder, or a foot, days or weeks after a crash or a fall. Your belly, chest, back, neck, and head feel normal.",
+    body:"A small break is easy to miss on the first day. It can hurt more when you start to use the arm or leg again.",
+    action:"Stop running, and rest the part that hurts. See a doctor or go to urgent care today. Say when you were hit. If you had an X-ray, ask if it should be done again.",
+    stepsTitle:"Call 911 instead if",
+    steps:[
+      {when:"Shape or skin:", do:"it looks bent, bone shows, or it bleeds a lot."},
+      {when:"Feeling:", do:"the fingers or toes are numb, or a strange color."},
+      {when:"Somewhere else hurts too:", do:"belly, chest, left shoulder, neck, or back pain, a headache that gets worse, feeling faint, a weak or numb arm or leg, trouble holding pee or poop, or trouble breathing."}
+    ],
+    strength:"Good for the 911 signs (Mayo Clinic). Being seen the same day, and asking about a second X-ray, are common advice.",
+    checked:"2026-12-27",
+    source:{title:"Fractures (broken bones): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641"}
+  },
+  out_hit_later:{
+    severity:'high', band:'Call 911 now', title:"Hit or fell hard days or weeks ago, and now it gets worse: call 911",
+    symptoms:"Belly pain, pain in the left shoulder, feeling faint, pale and sweaty, a fast heartbeat, a headache that gets worse, confusion, trouble breathing, a weak or numb arm or leg, or trouble holding pee or poop. It starts days or weeks after a crash, a kick, or a hard fall.",
+    body:"Something inside may be bleeding, or a nerve may be pressed. The spleen, an organ under your left ribs, can tear days or weeks after a blow. This can happen even if a hospital checked you and sent you home.",
+    action:"Call 911 now. Say \"I was hit\", the day it happened, and what you feel. Lie down. Don't drive yourself, and don't wait until tomorrow.",
+    steps:[
+      "Don't eat or drink.",
+      "Tell them if you take blood thinners.",
+      "Tell them that you were checked before, and that it is worse now. Ask to be checked again."
+    ],
+    strength:"Good. Mayo Clinic says that a torn spleen is an emergency and can come late. In one report (2023), a man hit by a car had a normal scan on the first day and a bleeding spleen on day 8. This is rare. Lying down, not eating or drinking, and the signs of a pressed nerve are common advice.",
+    checked:"2026-12-27",
+    source:{title:"Ruptured spleen", host:"Mayo Clinic", url:"https://www.mayoclinic.org/diseases-conditions/ruptured-spleen/symptoms-causes/syc-20352317"},
+    moreSources:[
+      {title:"Delayed splenic rupture presenting 8 days following blunt abdominal trauma due to a motor vehicle accident", host:"International Journal of Surgery Case Reports (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10362288/"},
+      {title:"Internal Bleeding", host:"Cleveland Clinic (2025)", url:"https://my.clevelandclinic.org/health/symptoms/internal-bleeding"},
+      {title:"Symptoms of Mild TBI and Concussion (headache that gets worse)", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}
+    ]
+  },
+  out_road_safe:{
+    severity:'low', band:'Before you go', title:"Running on a road: face the traffic, and be easy to see",
+    body:"In 2024, 7,080 people on foot were killed by vehicles in the US. A study of country roads in Finland (2013) found 77% fewer injury crashes among people who walked facing traffic than among those who walked with it.",
+    action:"Run on the sidewalk if there is one. If not, run on the side where cars come toward you, as far from them as you can. Cross at a corner or a crosswalk.",
+    stepsTitle:"What to know and do",
+    steps:[
+      {when:"Crossing:", do:"wait until the car has stopped completely, even if you have the walk signal. Look at the driver."},
+      {when:"In the dark:", do:"run in daylight if you can. If not, wear a light and reflective bands on your ankles, knees, and wrists. Bands that move help drivers see that you are a person."},
+      {when:"By day:", do:"wear bright yellow, orange, or red."},
+      {when:"A blind curve or the top of a hill:", do:"a driver can't see you there. Slow down and step off the road if a car comes."},
+      {when:"In a group:", do:"run one behind the other when a car comes. Warm up and wait away from the road."},
+      {when:"Your ears:", do:"keep them free, so that you hear cars."}
+    ],
+    strength:"Mixed. Facing traffic is US government advice, and one study supports it. Lights and bright colors help drivers see people sooner in tests, but a review (2006) found no study that shows fewer crashes. The lines on curves and groups are common advice.",
+    checked:"2026-12-27",
+    source:{title:"Pedestrian Safety", host:"National Highway Traffic Safety Administration", url:"https://www.nhtsa.gov/road-safety/pedestrian-safety/topic"},
+    moreSources:[
+      {title:"Does facing traffic improve pedestrian safety? (summary read)", host:"Accident Analysis & Prevention (2013)", url:"https://doi.org/10.1016/j.aap.2012.09.023"},
+      {title:"Interventions for increasing pedestrian and cyclist visibility for the prevention of death and injuries (summary read)", host:"Cochrane Database of Systematic Reviews (2006)", url:"https://doi.org/10.1002/14651858.CD003438.pub2"},
+      {title:"Pedestrian Safety Among High School Runners: A Case Series", host:"Sports Health (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10467471/"}
+    ]
+  }
+});
+
+Object.assign(NODES, {
+  wild_root:{
+    text:"What is happening?",
+    opts:[
+      {label:"An animal hurt someone, or is attacking someone now", next:'out_animal_attack'},
+      {label:"A bear is near", next:'out_bear'},
+      {label:"A moose, bison, elk, or another big animal with hooves is near", next:'out_moose'},
+      {label:"A mountain lion, wolf, or coyote is near. Or something follows me, and I can't see what it is", next:'out_cougar'},
+      {label:"A dog runs at me", next:'out_dog'}
+    ]
+  },
+  late_root:{
+    text:"You were hit, or fell hard, some time ago. Do you have any of these now?",
+    list:[
+      "Pain in the belly, chest, back, neck, or left shoulder",
+      "A headache that gets worse",
+      "Feeling faint, pale, or sweaty, or a fast heartbeat",
+      "Confused, very sleepy, or throwing up",
+      "Trouble breathing",
+      "A weak or numb arm or leg",
+      "Can't pee, or can't hold pee or poop"
+    ],
+    opts:[
+      {label:"Yes, at least one", next:'out_hit_later'},
+      {label:"No, but my head hurts or I feel foggy, and it isn't getting worse", next:'out_concussion'},
+      {label:"No, but something else hurts, or I'm not sure", next:'out_hit_recheck'}
+    ]
+  },
+  road_root:{
+    text:"What is happening?",
+    opts:[
+      {label:"Someone else was hit, or crashed", next:'out_road_help'},
+      {label:"I was hit by a vehicle, or I crashed hard, just now or earlier today, even if I feel OK", next:'out_road_me'},
+      {label:"I only fell lightly, and no vehicle hit me", next:'h_root'},
+      {label:"It happened hours, days, or weeks ago, and now I feel worse or have new pain", next:'late_root'},
+      {label:"Nothing happened. How do I run safely on a road?", next:'out_road_safe'}
+    ]
+  }
+});
+
+// The same questions also open from the bite topic, the fall topic, and the pain topic, because people start there too.
+NODES.bite_root.opts.unshift({label:"A bear, moose, mountain lion, big dog, or another large animal attacked: it badly bit, kicked, or trampled someone", next:'out_animal_attack'});
+NODES.loc_root_after_fall.opts.unshift({label:"I was hit by a vehicle", next:'out_road_me'});
+// Hit by a vehicle: today, not "in the next day or two" as that page says for a lighter hit to the head.
+OUTCOMES.out_concussion.steps.unshift("A vehicle hit you, or you crashed or fell hard: go to an emergency department today, even if you feel OK.");
+['q_upper', 'q_chest'].forEach(q => NODES[q].opts.unshift({label:"First: were you hit, or did you fall hard, in the last weeks, and is this pain new or getting worse? Then tap here", next:'late_root'}));
+
+// On the medical list they go right after "Hit your head", because people look for them there.
+['physical', 'gear'].forEach(category => DECISION_TREES.splice(category === 'physical' ? DECISION_TREES.findIndex(t => t.id === 'head') + 1 : DECISION_TREES.length, 0,
+  { id:category + '-wildlife', category, title:"A bear, moose, mountain lion, or loose dog", blurb:"What to do when it is near you, and what to do if it hurt someone. Read it before you go.", root:'wild_root' },
+  { id:category + '-road', category, title:"Hit by a vehicle, or running on a road", blurb:"For the person who was hit, for the person who helps, and for new pain days later.", root:'road_root' }
+));
+const BATCH4_PAGES = ['out_bear','out_cougar','out_moose','out_dog','out_animal_attack','out_road_help','out_road_me','out_hit_later','out_hit_recheck','out_road_safe'];
+DIRECT_INDEX.push(...BATCH4_PAGES);
+GEAR_DIRECT.push(...BATCH4_PAGES);
+// contribute.html uses this list to link each page to this file.
+[...BATCH4_PAGES, 'wild_root', 'road_root', 'late_root', 'gear-wildlife', 'gear-road', 'physical-wildlife', 'physical-road'].forEach(id => GEAR_IDS.add(id));

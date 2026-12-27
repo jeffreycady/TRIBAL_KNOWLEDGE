@@ -379,5 +379,126 @@
     ],
     "before": "missed",
     "now": "helped"
+  },
+  {
+    "id": "lion-trail-run-foothills",
+    "source": {
+      "title": "Colorado Runner Kills Mountain Lion In Self Defense",
+      "url": "https://www.cpr.org/2019/02/05/colorado-runner-kills-mountain-lion-in-self-defense/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Running alone, heard something behind, and turned as a mountain lion jumped. Bitten on the face and wrist. Fought it off and could walk.",
+    "path": [
+      "wild_root",
+      "out_animal_attack"
+    ],
+    "before": "partly",
+    "now": "partly"
+  },
+  {
+    "id": "moose-run-calf",
+    "source": {
+      "title": "Woman injured by cow moose while running near Breckenridge prompts trail closure",
+      "url": "https://cpw.state.co.us/news/05272022/woman-injured-cow-moose-while-running-near-breckenridge-prompts-trail-closure"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Looked up from the trail and saw a moose, which charged and stepped on the runner. Could walk out, and drove home.",
+    "path": [
+      "wild_root",
+      "out_animal_attack"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "bison-boardwalk-second-charge",
+    "source": {
+      "title": "Man gored by bison in Yellowstone National Park",
+      "url": "https://www.nps.gov/yell/learn/news/220628.htm"
+    },
+    "using_the_app": "someone with them",
+    "knew": "A bison charged a family on a walkway and stopped. They stayed there. It charged again.",
+    "path": [
+      "wild_root",
+      "out_moose"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "black-bear-trail-run-log",
+    "source": {
+      "title": "Black bear attacks man trail running in Utah",
+      "url": "https://www.foxweather.com/earth-space/bear-attack-man-trail-utah"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Heard a bear in the brush coming closer. It ran at the runner twice and stopped. The runner stepped back, fell over a log, and was bitten on the arm.",
+    "path": [
+      "wild_root",
+      "out_bear"
+    ],
+    "before": "partly",
+    "now": "partly"
+  },
+  {
+    "id": "three-loose-dogs-road-run",
+    "source": {
+      "title": "Runner brutally injured in dog attack at Forest Park",
+      "url": "https://www.yahoo.com/news/articles/runner-brutally-injured-dog-attack-000726261.html"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone on a road, saw three loose dogs running closer. Then many bites on the arm and leg.",
+    "path": [
+      "wild_root",
+      "out_animal_attack"
+    ],
+    "before": "partly",
+    "now": "partly"
+  },
+  {
+    "id": "hit-by-car-belly-pain-day-8",
+    "source": {
+      "title": "Delayed splenic rupture presenting 8 days following blunt abdominal trauma due to a motor vehicle accident",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10362288/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Hit by a car while walking, checked, and sent home. Eight days later: very bad upper belly pain that goes to the left shoulder, pale, and sweaty.",
+    "path": [
+      "road_root",
+      "late_root",
+      "out_hit_later"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "hit-in-crosswalk-wants-to-finish",
+    "source": {
+      "title": "Runner hit by a car while training for a marathon (first-person report)",
+      "url": "https://www.newsweek.com/hit-by-car-while-running-marathon-training-real-lesson-12032944"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Hit by a car while crossing, and thrown to the ground. Awake. Told the driver that it is OK, and wanted to run the last miles.",
+    "path": [
+      "road_root",
+      "out_road_me"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "hit-in-crosswalk-unconscious",
+    "source": {
+      "title": "Doctor and marathon runner hit by a truck (first-person report)",
+      "url": "https://newsweek.com/i-was-a-doctor-and-marathon-runner-now-im-learning-to-walk-again-12623353"
+    },
+    "using_the_app": "someone with them",
+    "knew": "A truck hit a runner in a crosswalk. The runner lies on the road and does not respond. The driver has a phone.",
+    "path": [
+      "road_root",
+      "out_road_help"
+    ],
+    "before": "partly",
+    "now": "partly"
   }
 ]
