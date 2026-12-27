@@ -237,8 +237,9 @@ function renderTreeQuestion(){
 
 // Plain steps get numbers. A step written as {when, do} is one of several cases, not a step in a row:
 // it gets a bullet, with the case in bold, so that people can find the line that matches.
-function stepsHtml(steps){
-  const cases = steps.some(x => x.when);
+// "unordered" on an answer gives plain bullets, for tips and warnings that have no order.
+function stepsHtml(steps, unordered){
+  const cases = unordered || steps.some(x => x.when);
   const items = steps.map(x => `<li>${x.when ? `<strong>${escapeHtml(x.when)}</strong> ${escapeHtml(x.do)}` : escapeHtml(x)}</li>`).join('');
   return cases ? `<ul class="steps">${items}</ul>` : `<ol class="steps">${items}</ol>`;
 }
@@ -253,12 +254,14 @@ function renderOutcome(){
   const signsPart = outcome.symptoms ? `<h5>What it typically feels like</h5><p>${escapeHtml(outcome.symptoms)}</p>` : '';
   const whyPart = `<h5>What's likely going on</h5><p>${escapeHtml(outcome.body)}</p>`;
   const actionHtml = `<div class="action-box"><h5>Do this now</h5><p>${escapeHtml(outcome.action)}</p></div>`;
-  const stepsPart = outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5>${stepsHtml(outcome.steps)}` : '';
+  const stepsPart = outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || (outcome.unordered ? 'What to know and do' : 'Step by step'))}</h5>${stepsHtml(outcome.steps, outcome.unordered)}` : '';
+  // Buttons to other pages that may fit better, or also fit.
+  const goPart = outcome.go ? `<h5>${escapeHtml(outcome.goTitle || 'Does one of these fit? Tap it')}</h5><div class="q-opts go-opts">${outcome.go.map(g => `<button type="button" class="q-opt" data-nav="go" data-id="${escapeHtml(g.id)}">${escapeHtml(g.label)}</button>`).join('')}</div>` : '';
   // In an emergency, what to do comes first. The signs and the reasons can wait.
   const bars = [1,2,3].map(i => `<span class="${i <= level ? 'on-' + outcome.severity : ''}"></span>`).join('');
   return `
   <div class="wrap tk-body" style="padding-top:18px;">
-    <button class="back-link" data-nav="category" data-id="${cat.id}">&larr; ${escapeHtml(cat.name)}</button>
+    ${state.from && OUTCOMES[state.from.nodeId] ? `<button class="back-link" data-nav="back">&larr; Back to: ${escapeHtml(OUTCOMES[state.from.nodeId].title)}</button>` : `<button class="back-link" data-nav="category" data-id="${cat.id}">&larr; ${escapeHtml(cat.name)}</button>`}
     ${crisisLine(cat)}
     <div class="outcome-card">
       <div class="outcome-band ${outcome.severity}">${escapeHtml(band)}</div>
@@ -266,7 +269,7 @@ function renderOutcome(){
       <div class="outcome-body">
         <div class="tk-eyebrow">${escapeHtml(cat.name)} &middot; likely cause</div>
         <h2>${escapeHtml(outcome.title)}</h2>
-        ${outcome.severity === 'high' ? actionHtml + stepsPart + signsPart + whyPart : signsPart + whyPart + actionHtml + stepsPart}
+        ${outcome.severity === 'high' ? actionHtml + stepsPart + goPart + signsPart + whyPart : signsPart + whyPart + actionHtml + stepsPart + goPart}
         ${outcome.diagram ? `<figure class="diagram">${outcome.diagram}</figure>` : ''}
         ${outcome.prerace ? `<div class="uera-box">
           <h5>Racing soon?</h5>
@@ -359,17 +362,34 @@ function attachEvents(){
       else if(nav === 'answer'){
         const node = NODES[state.nodeId];
         const chosen = node.opts[parseInt(el.dataset.idx, 10)];
-        state.step = (state.step || 1) + 1;
-        state.nodeId = chosen.next;
-        state.screen = NODES[chosen.next] ? 'tree-question' : 'tree-outcome';
+        state = { ...state, step:(state.step || 1) + 1, nodeId:chosen.next, screen:NODES[chosen.next] ? 'tree-question' : 'tree-outcome' };
       }
       else if(nav === 'direct'){
         state = { screen:'tree-outcome', categoryId:el.dataset.cat || state.categoryId, treeId:null, nodeId:el.dataset.id, step:1 };
       }
+      // From an answer page to another one, or to the first question of a topic. "from" remembers the page before, for the link back.
+      else if(nav === 'go'){
+        const id = el.dataset.id;
+        const home = CATEGORIES.find(c => (c.direct || []).includes(id));
+        const { from, ...here } = state;
+        const topic = NODES[id] && DECISION_TREES.find(t => t.root === id);
+        state = topic
+          ? { screen:'tree-question', categoryId:topic.category, treeId:topic.id, nodeId:id, step:1 }
+          : { screen:'tree-outcome', categoryId:home ? home.id : state.categoryId, treeId:null, nodeId:id, step:1, from:here };
+      }
+      else if(nav === 'back'){
+        state = { ...state.from };
+      }
       state.sport = keepSport;
+      remember();
       render();
     });
   });
+}
+
+// The phone's Back button goes one screen back, instead of closing the app.
+function remember(replace){
+  try { history[replace ? 'replaceState' : 'pushState']({ ...state }, ''); } catch(e) { /* some embedded browsers don't allow it */ }
 }
 
 function render(){
@@ -384,6 +404,14 @@ function render(){
 
 state.sport = loadSport();
 render();
+remember(true);
+window.addEventListener('popstate', e => {
+  const screen = e.state && e.state.screen ? e.state : { screen:'hub', categoryId:null, treeId:null, nodeId:null, step:1 };
+  // After an update of the app, an old page may be gone. Then show the start.
+  const gone = screen.nodeId && !NODES[screen.nodeId] && !OUTCOMES[screen.nodeId];
+  state = { ...(gone ? { screen:'hub', categoryId:null, treeId:null, nodeId:null, step:1 } : screen), sport:state.sport };
+  render();
+});
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {

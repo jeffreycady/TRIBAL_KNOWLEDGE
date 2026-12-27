@@ -32,7 +32,12 @@ Object.assign(OUTCOMES, {
       "If you see spreading redness, warmth, pus, or fever, see a clinician."
     ],
     action:"Rinse cuts and scrapes with clean water, remove any grit, and cover them. Change wet socks, and check your feet during long runs for blister spots. If you see spreading redness, warmth, pus, or fever, see a clinician soon.",
-    source:{title:"Epidemiology of Injury and Illness Among Trail Runners: A Systematic Review", host:"Sports Medicine (2021)", url:"https://doi.org/10.1007/s40279-020-01418-1"}
+    source:{title:"Epidemiology of Injury and Illness Among Trail Runners: A Systematic Review", host:"Sports Medicine (2021)", url:"https://doi.org/10.1007/s40279-020-01418-1"},
+    go:[
+      {label:"It keeps bleeding", id:"out_bleeding"},
+      {label:"A blister", id:"blisters"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   }
 });
 
@@ -40,6 +45,7 @@ Object.assign(NODES, {
   rl_root:{
     text:"What changed recently?",
     opts:[
+      {label:"One small spot on a bone hurts, and it gets worse", next:'stress-fracture'},
       {label:"I added distance, speed, or runs per week quickly", next:'out_load_ramp'},
       {label:"A sore spot won't go away, and I haven't changed much", next:'out_load_ramp'}
     ]
@@ -49,8 +55,9 @@ Object.assign(NODES, {
     opts:[
       {label:"Something bit or stung me", next:'bite_root'},
       {label:"I hit my head, or I fell hard", next:'h_root'},
+      {label:"It bleeds a lot", next:'out_bleeding'},
       {label:"I'm only scraped or cut", next:'out_trail_skin'},
-      {label:"I got blisters on a long run", next:'out_trail_skin'}
+      {label:"I got blisters on a long run", next:'blisters'}
     ]
   }
 });

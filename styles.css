@@ -120,6 +120,7 @@ h1,h2,h3,h4,h5{font-family:var(--tk-display);text-transform:uppercase;letter-spa
 .outcome-body h2{font-size:clamp(28px,6vw,38px);line-height:1;margin:6px 0 16px;}
 .outcome-body h5{font-family:var(--tk-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:22px 0 8px;}
 .outcome-body h5:first-of-type{margin-top:0;}
+.outcome-body .action-box + h5{margin-top:22px;}
 .outcome-body p{font-size:16px;line-height:1.62;margin:0;color:var(--body-text);}
 .outcome-body .action-box{background:var(--panel-2);border-left:4px solid var(--accent);border-radius:12px;padding:16px 16px 14px;margin-top:6px;}
 .outcome-body .action-box h5{color:var(--accent-2);margin-top:0;}

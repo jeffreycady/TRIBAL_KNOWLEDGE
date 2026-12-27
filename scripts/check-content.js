@@ -13,7 +13,7 @@ const src = ['data/physical.js', 'data/mental.js', 'data/gear.js', 'data/trainin
   // All files run as one script, without the line in app.js that draws the first screen: there is no browser here.
   .replace(/^render\(\);$/m, '');
 const stub = { getElementById: () => ({ innerHTML: '' }), querySelectorAll: () => [] };
-const ctx = { document: stub, window: { scrollTo() {} }, navigator: {}, console };
+const ctx = { document: stub, window: { scrollTo() {}, addEventListener() {} }, history: { pushState() {}, replaceState() {} }, navigator: {}, console };
 vm.createContext(ctx);
 vm.runInContext(src + `
   globalThis.D = { OUTCOMES, NODES, DECISION_TREES, CATEGORIES, DIRECT_INDEX, MENTAL_DIRECT,
@@ -30,6 +30,10 @@ for (const [id, o] of Object.entries(OUTCOMES)) {
   if (!o.source || !/^https?:\/\//.test(o.source.url || '')) fail(`outcome ${id}: missing source URL`);
   for (const s of [...(o.moreSources || []), ...(o.learn || [])]) {
     if (!/^https:\/\//.test(s.url || '') || !(s.title || s.name) || !s.host) fail(`outcome ${id}: an extra source or teaching link lacks a name, host, or https address`);
+  }
+  for (const g of o.go || []) {
+    if (!OUTCOMES[g.id] && !DECISION_TREES.some(t => t.root === g.id)) fail(`outcome ${id}: a button leads to "${g.id}", which isn't an answer page or the start of a topic`);
+    if (g.id === id || !g.label) fail(`outcome ${id}: a button leads to its own page, or has no label`);
   }
   if (!['low', 'mid', 'high'].includes(o.severity)) fail(`outcome ${id}: severity must be low, mid, or high`);
 }

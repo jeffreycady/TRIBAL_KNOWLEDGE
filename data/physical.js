@@ -10,40 +10,383 @@
 const OUTCOMES = {
   out_emergency:{
     severity:'high', title:"This needs emergency medical attention now",
-    body:"Confusion, slurred speech, strange behavior, or passing out during or after hard exercise can mean heat stroke, very low blood sodium, a heart problem, or another emergency. You can't tell which one just by looking, and you don't have to. Get help first.",
-    action:"Call 911 or your local emergency number now. At a race, also send someone to the nearest aid station. Don't leave the person alone. Then read the lines below.",
-    stepsTitle:"Find the line that matches",
-    stepsTitle:"Read every line. Do the ones that match",
+    body:"Many things can cause this: heat stroke, a heart problem, low blood sodium, low blood sugar, and more. You can't tell which one just by looking, and you don't have to. Get help first.",
+    action:"Call 911 or your local emergency number now, and put the phone on speaker. At a race, also send someone to the nearest aid station. Don't leave the person alone.",
+    stepsTitle:"Then do the lines that match",
     steps:[
-      {when:"Face in water, or something dangerous right there:", do:"get them just far enough away to be safe."},
-      {when:"Not responding, and not breathing normally (gasping is not normal breathing):", do:"start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart, and use it as soon as it arrives."},
-      {when:"Bleeding a lot:", do:"press hard on it with a clean cloth, and don't let go. If an arm or leg still bleeds heavily, use a tourniquet if there is one, 2 to 3 inches from the wound, on the side toward the body, not on a joint. Don't loosen it."},
-      {when:"Fell hard, or hit the head:", do:"keep them still, in the position you found them. Don't carry them or help them walk. If they throw up or can't breathe freely, roll them onto their side, with the head, neck, and back kept in one line."},
-      {when:"Not responding, but breathing normally, with no fall:", do:"roll them onto their side so they don't choke. Keep watching their breathing."},
-      {when:"Hives, a swollen face or throat, or it started after a sting or a food:", do:"use their epinephrine pen now, if they have one."},
-      {when:"Hit by lightning:", do:"they are safe to touch. Start with breathing and CPR."},
-      {when:"One side of the face droops, one arm or leg is weak, or the words come out wrong:", do:"tell 911 \"possible stroke\", and the time it started."},
-      {when:"Diabetes, or takes insulin:", do:"if they are awake and can swallow, give sugar now: juice, regular soda, a gel, or candy."},
-      {when:"Cold from the weather (out in cold rain, snow, wind, or cold water, and the chest or belly feels cold):", do:"don't cool them, even if they were working hard. Keep them flat, wrap them up, and use the page called \"Dangerously cold\"."},
-      {when:"High in the mountains now (above about 8,000 feet, or 2,500 m):", do:"the brain may be swelling. Start going down now, and use the page called \"Altitude illness: go down now\". On a warm day, or if the chest or belly feels hot, cool them too. If they are cold from the weather, wrap them up, keep them flat, and go down only if they can be carried."},
-      {when:"Hot day or hard effort, and confused, acting strangely, or not responding:", do:"unless they are cold from the weather, treat it as heat stroke. Cool the whole body with cold water now, while you wait for help. Do this even on a cool day, and even if the skin feels cool and sweaty. Being wet from sweat, warm rain, or water poured on them doesn't mean that they are cold."},
-      {when:"How to cool, with a tub or a tarp:", do:"cold water up to the neck. Hold up the edges of the tarp. Someone must hold the person's head above the water the whole time."},
-      {when:"How to cool, without a tub, or if they don't respond:", do:"lay them on their side. Pour cold water over the whole body, or cover as much skin as you can with ice or cold wet cloths. Change the cloths often, and fan the skin. Keep going until they think clearly again or help takes over."},
-      {when:"Drank a lot, looks puffy, or keeps throwing up:", do:"tell the medical team \"possible low blood sodium\"."},
-      {when:"Went down early in a short, very hard effort, or carries sickle cell trait:", do:"tell the medical team \"possible sickling\"."},
-      {when:"Food and drink:", do:"nothing by mouth for a person who is very sleepy or can't swallow. For a confused person, only sugar, and only if they have diabetes."},
-      {when:"No phone signal:", do:"use the page called \"Hurt, ill, or can't go on\"."}
+      {when:"Not responding, and not breathing normally (gasping doesn't count):", do:"start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart."},
+      {when:"Bleeding a lot:", do:"press hard on it with a clean cloth, and don't let go."},
+      {when:"Fell hard, or hit the head:", do:"keep them still. Don't carry them or help them walk. Face in water, throwing up, or can't breathe freely: move them just enough, with the head, neck, and back in one line."},
+      {when:"Not responding, but breathing, with no fall:", do:"roll them onto their side, and keep watching their breathing."},
+      {when:"Swollen face or throat, or hives:", do:"use their epinephrine pen now, if they have one."},
+      {when:"Cold from freezing air, rain, snow, wind, or cold water:", do:"don't cool them. Keep them flat, and wrap them up."},
+      {when:"Not cold, no hard fall or hit to the head, and confused or not responding, on a hot day or after hard effort:", do:"pour cold water over the whole body now, and keep going, even if the skin is cool and sweaty. High in the mountains: get them down, and use cold water only if the day is warm or the chest feels hot."},
+      {when:"Diabetes, or takes insulin:", do:"if they are awake and can swallow, give sugar now: juice, regular soda, a gel, or candy. Everyone else: no food or drink."},
+      {when:"Tell the crew:", do:"when it started, and if they drank a lot, have diabetes or sickle cell trait, ate or were stung by something, or hit their head."}
+    ],
+    goTitle:"Does one of these fit too? Tap it",
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Hot day or hard effort: how to cool them", id:"out_heat_stroke"},
+      {label:"Cold from freezing air, rain, snow, wind, or cold water", id:"out_hypothermia"},
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"Face droops, an arm or leg is weak, or the words come out wrong", id:"out_stroke"},
+      {label:"Fell hard, or hit the head", id:"out_head_danger"},
+      {label:"Bleeding a lot", id:"out_bleeding"},
+      {label:"Hives, a swollen face or throat, or it started after a sting or a food", id:"out_anaphylaxis"},
+      {label:"Chest pain or pressure", id:"out_chest_cardiac"},
+      {label:"Drank a lot, looks puffy, or keeps throwing up", id:"out_hyponatremia"},
+      {label:"Hit by lightning", id:"out_lightning_strike"},
+      {label:"Was under water", id:"out_emergency_water"},
+      {label:"Snake bite, or small holes in the skin", id:"out_snake_bite"}
     ],
     strength:"Strong agreement among experts. It comes from national first aid guidelines (2024) and an expert group's advice for race medical teams (2021). Most studies on cooling are small.",
     checked:"2026-12-27",
     source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
     moreSources:[
-      {title:"Case report: two marathon runners with heat stroke on a cool day", host:"BMJ Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4746505/"},
+      {title:"'Too much of a coincidence': identical twins with exertional heatstroke in the same race", host:"BMJ Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4746505/"},
       {title:"Prehospital management of exertional heat stroke at sports competitions", host:"International Olympic Committee expert group, British Journal of Sports Medicine (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8639927/"}
     ],
     learn:[
       {name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"},
       {name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"}
+    ]
+  },
+  out_heat_stroke:{
+    severity:'high', band:"Cool first, and call 911", title:"Heat stroke: cool the whole body now, before the ambulance comes",
+    symptoms:"Confused, angry, stumbling, talking nonsense, or passed out, on a hot day or during hard effort. The skin can be hot or cool, dry or sweaty.",
+    body:"The body has become so hot that the brain stops working normally. This can kill, and every minute counts. Fast cooling saves lives. It can also happen on a cool day, during hard effort.",
+    action:"Call 911. Start cooling at once, and don't stop to measure or to be sure. Take off extra clothes and gear, but don't let that slow you down. If they aren't breathing normally, start CPR first.",
+    steps:[
+      {when:"With a tub, a stream, or a tarp:", do:"put them in cold water up to the neck. In a tarp, hold up the edges, and pour in water and ice. One person holds the head above the water the whole time. Never use a stream that could carry them away."},
+      {when:"Without one, or if they don't respond:", do:"lay them on their side in the shade. Pour cold water over the whole body, or cover as much skin as you can with ice or cold wet cloths. Change the cloths often, and fan the skin."},
+      {when:"How long:", do:"in cold water up to the neck, take them out after 15 minutes, or sooner if they think clearly. Still confused after that: keep wetting and fanning the skin until help takes over."},
+      {when:"Wet from sweat, warm rain, or water poured on them:", do:"this doesn't mean that they are cold. Keep cooling."},
+      {when:"Cold from the weather (freezing air, cold rain, snow, wind, or cold water, and the chest or belly feels cold):", do:"this isn't heat stroke. Don't cool them. Tap the button about cold."},
+      {when:"High in the mountains:", do:"the brain may be swelling too. Cool them if it is a warm day or the chest feels hot, and get them down."},
+      {when:"Went down early in a short, very hard effort, or carries sickle cell trait:", do:"tell the medical team \"possible sickling\"."},
+      {when:"Food and drink:", do:"nothing while they are confused. The only exception is sugar for a person with diabetes who is awake and can swallow."}
+    ],
+    goTitle:"Does one of these fit better? Tap it",
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Cold from freezing air, rain, snow, wind, or cold water", id:"out_hypothermia"},
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"Drank a lot, looks puffy, or keeps throwing up", id:"out_hyponatremia"}
+    ],
+    prevention:"Slow down on hot days. Give your body one to two weeks to get used to heat. Don't race with a fever.",
+    strength:"Strong agreement among experts (2021 and 2024). Most studies on cooling are small. The 15 minutes come from US first aid guidelines (2024). What to do after them, and the prevention tips, are common advice.",
+    checked:"2026-12-27",
+    source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+    moreSources:[
+      {title:"Prehospital management of exertional heat stroke at sports competitions", host:"International Olympic Committee expert group, British Journal of Sports Medicine (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8639927/"},
+      {title:"'Too much of a coincidence': identical twins with exertional heatstroke in the same race", host:"BMJ Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4746505/"},
+      {title:"Exertional Sickling", host:"Korey Stringer Institute", url:"https://koreystringer.institute.uconn.edu/exertional-sickling/"}
+    ],
+    learn:[
+      {name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"},
+      {name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}
+    ]
+  },
+  out_bleeding:{
+    severity:'high', band:"Call 911 now", title:"Heavy bleeding: press hard, and don't let go",
+    symptoms:"Blood spurts, or keeps flowing. Or there is about as much blood as half a soda can. Or the person gets pale, cold, sweaty, weak, or confused.",
+    body:"A person can bleed to death within minutes. Pressing hard is what stops most bleeding.",
+    action:"Call 911, with the phone on speaker. Press hard on the wound with both hands and a clean cloth, a shirt, or gauze. Don't lift it to look.",
+    unordered:true,
+    steps:[
+      "Blood soaks through: leave the first cloth on. Put another one on top, and press harder.",
+      "Deep wound in an arm, a leg, the neck, a shoulder, the groin, or the back: push cloth or gauze down into it, and keep pressing. Don't do this in the chest or belly.",
+      "Alone: lean your weight on it. Then tie the cloth down as tight as you can, but never around the neck: there, keep pressing by hand.",
+      "Don't press on a hurt eye, or on a head wound where the skull may be broken. An open wound in the chest: cover it loosely with a dry cloth. Don't seal it.",
+      "Arm or leg, and pressing doesn't stop it: use a real tourniquet if there is one. Put it 2 to 3 inches from the wound, on the side toward the body, not on a joint. Twist until the bleeding stops. It will hurt. Remember the time. Never loosen it.",
+      "Something is stuck in the wound: leave it in. Press around it.",
+      "Lay them down, and keep them warm. Give no food or drink.",
+      "Never use a tourniquet for a snake bite."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Hit the head, or fell hard", id:"out_head_danger"},
+      {label:"Nosebleed", id:"out_nosebleed"},
+      {label:"A small cut or scrape", id:"out_trail_skin"}
+    ],
+    prevention:"On long remote runs, carry gauze or a cloth, and tape. Take a free Stop the Bleed class.",
+    strength:"Strong. The American Heart Association, the Red Cross, and surgeons agree on pressing, packing, and tourniquets. Not packing the chest or belly, and tying the cloth down, are standard training, not from these pages.",
+    checked:"2026-12-27",
+    source:{title:"Bleeding (Life-Threatening External)", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external"},
+    moreSources:[
+      {title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},
+      {title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+      {title:"Severe bleeding: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056661"}
+    ],
+    learn:[
+      {name:"How to stop the bleed, in 2 minutes", host:"American College of Surgeons video (2023)", url:"https://www.youtube.com/watch?v=7LEqWoK_aS0"}
+    ]
+  },
+  out_nosebleed:{
+    severity:'mid', band:"Usually easy to stop", title:"Nosebleed: lean forward, and pinch for 15 minutes",
+    body:"Most nosebleeds come from small blood vessels at the front of the nose. Cold dry air, hard effort, and a cold make them more likely. They look worse than they are, and most stop with pressure.",
+    action:"Stop. Sit down and lean forward, with your mouth open. Pinch the soft part of your nose shut for 15 minutes without letting go. Breathe through your mouth.",
+    unordered:true,
+    steps:[
+      "Don't lean your head back. Spit out blood, don't swallow it.",
+      "Look at the time. Don't let go early to check.",
+      "Go to an emergency department or call 911: it still bleeds after 15 minutes, it bleeds a lot, you feel weak or dizzy, or you have trouble breathing.",
+      "It started after a hit to the head or face: get medical care now.",
+      "You take blood thinners, or have a bleeding disorder: get medical care, unless it has already stopped.",
+      "After it stops: no hard effort and no nose blowing for 24 hours. Walk out, don't run."
+    ],
+    go:[
+      {label:"Hit to the head or face", id:"h_root"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good. The NHS and St John Ambulance agree on leaning forward and pinching. Walking out is our own practical advice.",
+    checked:"2026-12-27",
+    source:{title:"Nosebleed", host:"NHS (2023)", url:"https://www.nhs.uk/conditions/nosebleed/"},
+    moreSources:[
+      {title:"Nosebleeds", host:"St John Ambulance (2025)", url:"https://www.sja.org.uk/first-aid-advice/nosebleed/"}
+    ]
+  },
+  out_vomiting:{
+    severity:'mid', band:"Slow down, and check for danger signs", title:"Throwing up, feeling sick, or diarrhea during a run",
+    body:"More than half of the runners in a 100-mile race feel sick or throw up. Hard effort, heat, and too much food or drink at once are common reasons. Most of the time it passes when you slow down. But it can also be the first sign of something dangerous, so check that first.",
+    action:"Slow down to a walk, or sit in the shade. If you are hot, cool your skin with water. If you are cold, get warm and dry. Stop eating and drinking for a few minutes. Then take small sips, only if you are thirsty.",
+    steps:[
+      {when:"Call 911:", do:"you are confused, pass out, or have a very bad headache or chest pressure. Or you throw up blood, or something that looks like ground coffee, or green."},
+      {when:"Go to the medical tent or an emergency department now:", do:"nothing stays down for an hour, you can't stand without getting dizzy, you hardly pee, your belly hurts a lot, or there is blood in your poop."},
+      {when:"You drank a lot, or your hands or face are puffy:", do:"don't drink more, and call 911. It can be low blood sodium."},
+      {when:"Starting to eat again:", do:"one small bite or sip every few minutes. Try something different from what made you sick. Plain food is easier than sweet or fatty food."},
+      {when:"Shaky and weak, and you haven't eaten for a long time:", do:"a little sugar can make you feel better, even if you feel sick."},
+      {when:"Go on only if:", do:"you think clearly, walk in a straight line, and keep small sips down. If not, stop at the next aid station."}
+    ],
+    goTitle:"Does one of these fit? Tap it",
+    go:[
+      {label:"Confused, or pressure in the chest", id:"out_emergency"},
+      {label:"I'm high in the mountains", id:"alt_root"},
+      {label:"I drank a lot, or I look puffy", id:"out_hyponatremia"},
+      {label:"I feel hot", id:"out_heat_exhaustion"},
+      {label:"Blood in my poop, or black poop", id:"out_gut_bleed"},
+      {label:"Hives, or it started after a sting, a food, or a medicine", id:"out_anaphylaxis"},
+      {label:"Belly pain is the main problem", id:"out_uncertain_pain"}
+    ],
+    prevention:"Practice your race food and drink in training. Take small amounts often, not a lot at once. Don't take ibuprofen or similar painkillers: they can hurt the gut and the kidneys.",
+    strength:"Weak to moderate. The danger signs are well agreed. No treatment has been proven to stop vomiting during a race. In one small ultramarathon trial, an anti-nausea medicine didn't help. The one hour, and when to go on, are our own rules.",
+    checked:"2026-12-27",
+    source:{title:"Diarrhoea and vomiting", host:"NHS (2023)", url:"https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"},
+    moreSources:[
+      {title:"'I think I'm gonna hurl': A Narrative Review of the Causes of Nausea and Vomiting in Sport", host:"Sports (2019)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6680692"},
+      {title:"Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference", host:"British Journal of Sports Medicine (2015)", url:"https://bjsm.bmj.com/content/49/22/1432"},
+      {title:"Does oral buffered sodium supplementation reduce nausea and vomiting during an ultramarathon?", host:"Research in Sports Medicine (2016), summary read", url:"https://doi.org/10.1080/15438627.2015.1126278"},
+      {title:"Ondansetron for nausea during ultramarathons (TOO FUN study)", host:"Sports (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8001581/"},
+      {title:"Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial", host:"Emergency Medicine Journal (2017), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/28679502/"}
+    ]
+  },
+  out_eye_danger:{
+    severity:'high', band:"Get emergency help now", title:"Sudden loss of sight, bad eye pain, or something stuck in the eye",
+    symptoms:"You suddenly can't see from one or both eyes. Or a dark shadow or curtain moves across your sight. Or you see flashes or many new spots. Or the eye hurts badly. Or something has cut the eye or is stuck in it.",
+    body:"Some eye problems can take your sight for good if you wait. Sudden trouble seeing can also be a stroke.",
+    action:"Stop. Call 911, or have someone take you to an emergency department now. Don't drive.",
+    steps:[
+      {when:"Something is stuck in the eye, or cut it:", do:"don't pull it out, don't rinse, and don't press. Cover the eye without touching it, for example with the bottom of a paper cup."},
+      {when:"Don't take:", do:"ibuprofen, naproxen, or aspirin for a cut eye. They can make it bleed more."},
+      {when:"A chemical, a gel, or sunscreen in the eye:", do:"rinse first, right now, with a lot of clean water for 15 minutes. Then get help."},
+      {when:"Face droops, or an arm or leg is weak:", do:"tell 911 \"possible stroke\"."}
+    ],
+    go:[
+      {label:"Face droops, or an arm or leg is weak", id:"out_stroke"},
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"Both eyes sore and gritty, hours after sun on snow or water", id:"out_eye_sore"}
+    ],
+    strength:"Strong. The NHS and the American Academy of Ophthalmology. The 15 minutes of rinsing is standard first aid, not from these pages.",
+    checked:"2026-12-27",
+    source:{title:"Vision loss", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/vision-loss/"},
+    moreSources:[
+      {title:"Recognizing and Treating Eye Injuries", host:"American Academy of Ophthalmology (2023)", url:"https://www.aao.org/eye-health/tips-prevention/injuries"},
+      {title:"Vision Loss, Sudden", host:"MSD Manual (2025)", url:"https://www.msdmanuals.com/home/eye-disorders/symptoms-of-eye-disorders/vision-loss-sudden"}
+    ]
+  },
+  out_eye_cloudy:{
+    severity:'mid', band:"Usually clears after you stop", title:"Cloudy or foggy sight late in a long race, with no pain",
+    symptoms:"White, cloudy, or foggy sight in one or both eyes. No pain, no redness, and light doesn't hurt.",
+    body:"In very long races, the clear front of the eye can swell. Everything looks white or foggy, like looking through steam. It usually clears within hours after you stop. In a survey of 173 runners who had it, half were clear again after about 3 and a half hours, and all within 2 days. The biggest danger is falling, because you can't see the trail.",
+    action:"Slow down, and don't go on alone. Walk with someone to the next aid station. If you can't see where you put your feet, stop there. Stopping is the only thing known to clear it.",
+    unordered:true,
+    steps:[
+      "Check it: is it white and foggy, not dark? Is there no pain? If it is dark, hurts, or came all at once, this is an emergency.",
+      "Take out contact lenses. Don't rub your eyes.",
+      "Don't drive until you see normally again.",
+      "Make sure that you aren't confused or weak on one side.",
+      "See an eye doctor if it isn't clear after 2 days, if it is only in one eye, or if this is the first time."
+    ],
+    go:[
+      {label:"It is dark, it hurts, or it came all at once", id:"out_eye_danger"},
+      {label:"Face droops, or an arm or leg is weak", id:"out_stroke"}
+    ],
+    prevention:"It often comes back in later races, above all if you had laser eye surgery. Eye drops without medicine, and glasses against wind and dust, seem to help.",
+    strength:"Weak. It comes from one survey, a few case reports, and eye doctors' experience. Walking with someone is our own advice.",
+    checked:"2026-12-27",
+    source:{title:"Ultramarathon-induced Corneal Edema", host:"EyeWiki, American Academy of Ophthalmology (2026)", url:"https://eyewiki.aao.org/Ultramarathon-induced_Corneal_Edema"},
+    moreSources:[
+      {title:"Ultramarathon-associated visual impairment", host:"Wilderness & Environmental Medicine (2015), summary read", url:"https://doi.org/10.1016/j.wem.2014.10.003"},
+      {title:"Vision loss", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/vision-loss/"}
+    ]
+  },
+  out_eye_sore:{
+    severity:'mid', band:"Rinse, and don't rub", title:"Something in the eye, a scratch, or eyes sore from the sun",
+    symptoms:"It feels like sand in the eye. The eye waters and is red. Light hurts.",
+    body:"Dust, sand, or a branch can scratch the front of the eye. Sun on snow, sand, or water can burn it. A sunburn of the eye starts hours later. Both usually heal in 1 to 3 days.",
+    action:"Don't rub it. Blink many times, and rinse the eye with clean water. Take out contact lenses.",
+    steps:[
+      "Pull the upper lid down over the lower lashes, and blink. Don't use tweezers or a cotton swab.",
+      "Sore from sun or snow: go inside or into the dark, or wear dark glasses. Put a cold cloth on your closed eyes. If you can't see well, don't walk out alone.",
+      "Get medical care today: it still hurts after rinsing, you see worse, the eye looks different, or you wear contact lenses.",
+      "No contact lenses until it is healed."
+    ],
+    go:[
+      {label:"I can't see, it hurts badly, or something is stuck in it", id:"out_eye_danger"}
+    ],
+    prevention:"Wear sunglasses that block 99 to 100 percent of UV light, above all on snow. On brushy trails, wear clear glasses.",
+    strength:"Good. The American Academy of Ophthalmology and Mayo Clinic.",
+    checked:"2026-12-27",
+    source:{title:"Recognizing and Treating Eye Injuries", host:"American Academy of Ophthalmology (2023)", url:"https://www.aao.org/eye-health/tips-prevention/injuries"},
+    moreSources:[
+      {title:"Corneal abrasion (scratch): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-corneal-abrasion/basics/art-20056659"},
+      {title:"What Is Photokeratitis, Including Snow Blindness?", host:"American Academy of Ophthalmology (2023)", url:"https://www.aao.org/eye-health/diseases/photokeratitis-snow-blindness"}
+    ]
+  },
+  out_headache_danger:{
+    severity:'high', band:"Call 911 now", title:"Headache with a danger sign: get emergency help",
+    symptoms:"The worst headache of your life, or one that came on in seconds. Or a headache with confusion, sleepiness, a seizure, passing out, trouble speaking, seeing, or walking, weakness or numbness, a stiff neck, a fever, bright light that hurts, or a rash that doesn't fade when you press a glass on it.",
+    body:"Most headaches are harmless, but a few come from bleeding or swelling in or around the brain, or from an infection. Hard effort can set off a bleed.",
+    action:"Stop. Call 911 now. Sit or lie down. Don't drive.",
+    unordered:true,
+    steps:[
+      "Look at the time when it started, and tell the crew. Also tell them if you hit your head in the last 3 months.",
+      "Don't drink lots of water. If you drank a lot already, say so: it can be low blood sodium.",
+      "High in the mountains, and an ambulance can't reach you soon: go down, carried if possible.",
+      "Hot, and confused: cool the whole body with cold water.",
+      "Don't take ibuprofen, naproxen, or aspirin. They can make bleeding worse."
+    ],
+    go:[
+      {label:"I drank a lot, or I look puffy", id:"out_hyponatremia"},
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"Hot, and confused", id:"out_heat_stroke"},
+      {label:"Face droops, or an arm or leg is weak", id:"out_stroke"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Strong. The NHS lists these signs as emergencies. Avoiding those painkillers is standard medical advice, not from these pages.",
+    checked:"2026-12-27",
+    source:{title:"Headaches", host:"NHS (2024)", url:"https://www.nhs.uk/symptoms/headaches/"},
+    moreSources:[
+      {title:"Subarachnoid haemorrhage", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/subarachnoid-haemorrhage/"},
+      {title:"Meningitis", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/meningitis/"}
+    ]
+  },
+  out_headache:{
+    severity:'mid', band:"Stop, and watch it", title:"Headache during or after a run, with no danger sign",
+    body:"Hard effort, heat, too little food or drink, too much drink, altitude, and bright sun can all give you a headache. A headache from effort often throbs on both sides, and goes away within minutes to 2 days.",
+    action:"Slow down or stop. Sit in the shade. Drink only if you are thirsty, and eat a little if you haven't for a while. If it isn't better after 30 minutes, stop for today.",
+    unordered:true,
+    steps:[
+      "Ask yourself again in 15 minutes: is it much worse? Am I confused, stumbling, or throwing up? Then call 911.",
+      "Blurry sight or other eye trouble with it: get medical care today. Sudden loss of sight: call 911.",
+      "Call a doctor today if this is your first headache of this kind, even if it goes away. A doctor has to rule out other causes before anyone can call it harmless.",
+      "It comes with effort and goes away with rest, together with a tight chest, arm, or jaw: don't run until a doctor has checked your heart. Pain in the chest, jaw, or arm now, while you rest: call 911."
+    ],
+    goTitle:"Does one of these fit? Tap it",
+    go:[
+      {label:"It is the worst ever, came on in seconds, or I have a stiff neck or a fever", id:"out_headache_danger"},
+      {label:"I drank a lot, or I look puffy", id:"out_hyponatremia"},
+      {label:"I'm high in the mountains", id:"out_alt_mild"},
+      {label:"I feel hot", id:"out_heat_exhaustion"},
+      {label:"I hit my head in the last 3 months", id:"out_headache_danger"},
+      {label:"It comes with effort, with a tight chest, arm, or jaw", id:"out_effort_warning"}
+    ],
+    prevention:"Warm up slowly. Go easier in heat and at altitude.",
+    strength:"Good for when to get help (NHS, Mayo Clinic, Cleveland Clinic). Weak for what helps. The heart line comes from heart doctors' warning signs, on the page about effort. The 15 and 30 minutes are our own limits.",
+    checked:"2026-12-27",
+    source:{title:"Headaches", host:"NHS (2024)", url:"https://www.nhs.uk/symptoms/headaches/"},
+    moreSources:[
+      {title:"Exercise headaches", host:"Mayo Clinic (2022)", url:"https://www.mayoclinic.org/diseases-conditions/exercise-headaches/symptoms-causes/syc-20372276"},
+      {title:"Exertion Headaches", host:"Cleveland Clinic (2026)", url:"https://my.clevelandclinic.org/health/diseases/21959-exertion-headaches"}
+    ]
+  },
+  out_dehydration:{
+    severity:'mid', band:"Drink when you are thirsty", title:"Thirsty and dried out: drink a little at a time",
+    symptoms:"Thirst, a dry mouth, dark yellow pee, peeing less than usual, a headache, or feeling a bit dizzy or tired. Your hands and face are not puffy.",
+    body:"You have lost more water than you drank. Mild dehydration is common in long runs, and it isn't dangerous by itself. Drinking far too much is the bigger danger, so drink because you are thirsty, not by a schedule.",
+    action:"Slow down, and get into the shade. Drink small amounts until you aren't thirsty anymore. Eat something salty if you want to.",
+    steps:[
+      {when:"Call 911:", do:"confused, very sleepy, cold and pale or gray skin, or trouble breathing."},
+      {when:"Get medical care now:", do:"you are still dizzy when you stand up after drinking and resting, you can't keep fluids down, or you haven't peed for 12 hours."},
+      {when:"Pee is brown, red, or like cola:", do:"this can be muscle breakdown. Go to an emergency department today."},
+      {when:"You drank a lot today, or you have puffy hands or face, or a sloshing stomach:", do:"stop drinking, even if you are thirsty. This may be low blood sodium. Tap that button."},
+      {when:"Go on only if:", do:"you think clearly, the dizziness is gone, and you can drink and keep it down."}
+    ],
+    go:[
+      {label:"I'm puffy, or I drank a lot", id:"out_hyponatremia"},
+      {label:"My pee is brown or like cola", id:"rhabdomyolysis"},
+      {label:"I feel hot", id:"out_heat_exhaustion"},
+      {label:"I keep throwing up", id:"out_vomiting"}
+    ],
+    prevention:"Drink when you are thirsty, before, during, and after. Know where the next water is. You shouldn't weigh more after a run than before it.",
+    strength:"Good. Most expert groups say to drink when thirsty. Some prefer a drinking plan for racers who go for a time. The 12 hours is our own limit.",
+    checked:"2026-12-27",
+    source:{title:"Dehydration", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/dehydration/"},
+    moreSources:[
+      {title:"NATA Position Statement: Fluid Replacement for the Physically Active", host:"Journal of Athletic Training (2017)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236"},
+      {title:"Statement of the 3rd International Exercise-Associated Hyponatremia Consensus Development Conference", host:"British Journal of Sports Medicine (2015)", url:"https://bjsm.bmj.com/content/49/22/1432"}
+    ]
+  },
+  out_frostbite:{
+    severity:'high', band:"Get to a hospital today", title:"Frozen skin: frostbite",
+    symptoms:"A patch of skin is white, gray, yellowish, or blue, and feels hard or waxy, and numb. Fingers, toes, nose, ears, and cheeks freeze first.",
+    body:"The skin and the tissue under it are freezing. Thawing it and then freezing it again does much more harm than keeping it frozen a little longer. In a hospital, some medicines can save fingers and toes. They work best in the first 12 hours, but can still help for a day or two. Go even if you are late.",
+    action:"Get out of the wind and the wet. Take off rings. Loosen your shoes, but take them off only in shelter, because you may not get them on again. Get to an emergency department today, as fast as you can. Call 911 if the person is also confused, very sleepy, or stumbling.",
+    steps:[
+      {when:"Only cold, red, and numb, and still soft:", do:"this can be frostnip, the step before. Warm it now against warm skin: fingers in an armpit, a warm hand on the ear. If feeling and color come back, cover it better and go on, and check it often. If not, treat it as frostbite."},
+      {when:"It could freeze again before you reach help:", do:"don't thaw it. Keep it dry and padded."},
+      {when:"You are safe, it can't freeze again, help is more than 2 hours away, and nobody has to walk on it afterward:", do:"warm it in water at 99 to 102°F (37 to 39°C), for about 30 minutes, until it is soft and red. Test the water with a part that isn't frozen. It will hurt a lot."},
+      {when:"Never:", do:"rub it, use snow, or use a fire, a stove, or a heating pad. Don't break blisters."},
+      {when:"Feet:", do:"don't walk on frozen feet if you can be carried. If walking is the only way out, leave them frozen, and pad them."},
+      {when:"After warming:", do:"let it dry in the air. Put loose, dry gauze around it, and between fingers and toes."}
+    ],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"Feet cold and wet for hours, not frozen", id:"out_wet_feet"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    prevention:"Mittens are warmer than gloves. Keep skin covered and dry. In a group, look at each other's faces every few minutes. Numb means act now.",
+    strength:"Strong for not letting it freeze again and for warm water. Weaker for walking on frozen feet (expert opinion). The line about shoes is common advice. From a 2024 wilderness medicine guideline and national first aid guidelines.",
+    checked:"2026-12-27",
+    source:{title:"Wilderness Medical Society Clinical Practice Guidelines for the Prevention and Treatment of Frostbite: 2024 Update", host:"Wilderness & Environmental Medicine (2024)", url:"https://journals.sagepub.com/doi/10.1177/10806032231222359"},
+    moreSources:[
+      {title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+      {title:"Preventing Frostbite", host:"CDC (2026)", url:"https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html"}
+    ]
+  },
+  out_wet_feet:{
+    severity:'mid', band:"Dry them now", title:"Wet, white, wrinkled feet",
+    body:"Skin that stays wet gets soft, tears, and blisters. In warm water this usually heals within days. In cold water, wet feet can be badly hurt without freezing. That is called trench foot, and it can leave pain that lasts for years.",
+    action:"Stop at the next dry place. Take off your shoes and wet socks. Dry your feet well, also between the toes. Let them air for as long as you can, then put on dry socks.",
+    steps:[
+      {when:"Feet cold and wet for hours, and numb, like blocks of wood:", do:"this can be trench foot. Stop your run. Warm the whole body, and let the feet warm slowly at room temperature, raised. Don't use hot water, a heater, or rubbing. See a doctor today."},
+      {when:"Go to an emergency department today:", do:"feeling doesn't come back after drying and warming, the skin is blue, gray, purple, or black, there are blood blisters, or redness spreads, with pus or a fever."},
+      {when:"Skin only soft and wrinkled, with normal feeling and color:", do:"dry them, cover sore spots, change your socks, and go on if you want to."},
+      {when:"Skin splits, or comes off in sheets:", do:"stop for today. Cover it like an open wound."}
+    ],
+    go:[
+      {label:"White, hard, or waxy skin", id:"out_frostbite"},
+      {label:"A blister", id:"blisters"}
+    ],
+    prevention:"Carry dry socks in a waterproof bag. Change them 2 or 3 times a day in cold, wet weather. Dry your feet every night on a run of several days.",
+    strength:"Good for cold wet feet (a 2023 guideline, mostly from soldiers). Weak for soft, wrinkled feet in races. When to go on or stop is our own rule.",
+    checked:"2026-12-27",
+    source:{title:"Prevention and Treatment of Nonfreezing Cold Injuries and Warm Water Immersion Tissue Injuries: A Supplement to the WMS Clinical Practice Guidelines", host:"Wilderness & Environmental Medicine (2023)", url:"https://journals.sagepub.com/doi/10.1016/j.wem.2023.02.006"},
+    moreSources:[
+      {title:"Cold-related Illnesses in Workers", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/cold-stress/about/related-illness.html"},
+      {title:"Nonfreezing Cold Injury (Trench Foot)", host:"International Journal of Environmental Research and Public Health (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8508462"}
     ]
   },
   out_heat_exhaustion:{
@@ -65,13 +408,18 @@ const OUTCOMES = {
       {title:"Prevention and Treatment of Heat Illness: Guidelines From the Wilderness Medical Society", host:"American Family Physician (2025)", url:"https://www.aafp.org/pubs/afp/issues/2025/1200/practice-guidelines-heat-illness.html"},
       {title:"ACSM Expert Consensus Statement on Exertional Heat Illness", host:"Current Sports Medicine Reports (2023), summary read", url:"https://doi.org/10.1249/JSR.0000000000001058"}
     ],
-    learn:[{name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"}]
+    learn:[{name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"}],
+    go:[
+      {label:"Confused, or gives wrong answers", id:"out_heat_stroke"},
+      {label:"I drank a lot, or I'm puffy", id:"out_hyponatremia"}
+    ]
   },
   out_hyponatremia:{
     severity:'high', title:"Possible low blood sodium from drinking too much",
     symptoms:"You have been drinking a lot. You may not feel thirsty, but some people still do. You feel sick to your stomach, bloated, dizzy, or weak, or your head hurts. Your hands or feet are puffy, or your rings, watch, or shoes feel tight.",
     body:"You may have taken in more fluid than your body can get rid of. The extra fluid thins out the salt in your blood. The medical name is exercise-associated hyponatremia. Water can cause it. Sports drinks can cause it too, because they hold much less salt than your blood does. Drinking more makes it worse. In bad cases the brain swells, and people have died.",
     action:"Stop drinking. That means water, sports drinks, and every other fluid, except the small salty broth below. Stop moving and sit down. Tell the aid station or medical team: \"I may have low blood sodium from drinking too much.\" Call 911 now if there is confusion, vomiting, a very bad headache, trouble breathing, or a seizure, or if the person is hard to wake up.",
+    unordered:true,
     steps:[
       "Pee is or was brown, you pee very little, or the swelling has grown for days? Go to an emergency department today. It can be muscle breakdown.",
       "Don't start drinking again until you have peed and you feel better. Do this even if you feel thirsty.",
@@ -91,6 +439,11 @@ const OUTCOMES = {
     ],
     learn:[
       {name:"The basics on hyponatremia, by a doctor who studied Western States runners", host:"UltraRunning Magazine (2014)", url:"https://ultrarunning.com/featured/the-basics-on-hyponatremia/"}
+    ],
+    go:[
+      {label:"Confused, or hard to wake", id:"out_emergency"},
+      {label:"Brown pee, or very little pee", id:"rhabdomyolysis"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
     ]
   },
   out_breath_emergency:{
@@ -108,7 +461,12 @@ const OUTCOMES = {
     checked:"2026-12-27",
     source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
     moreSources:[{title:"Exercise-Induced Asthma", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/articles/exercise-induced-asthma"}],
-    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Hives, a swollen face, or it started after a sting or a food", id:"out_anaphylaxis"},
+      {label:"High in the mountains", id:"out_alt_down"}
+    ]
   },
   out_effort_warning:{
     severity:'mid', band:'Stop running until a doctor checks you', title:"Tightness or choking that comes with effort and goes with rest",
@@ -141,13 +499,17 @@ const OUTCOMES = {
     strength:"Strong. CDC guidance on clot warning signs.",
     checked:"2026-12-27",
     source:{title:"About Venous Thromboembolism (Blood Clots)", host:"CDC (2025)", url:"https://www.cdc.gov/blood-clots/about/"},
-    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}]
+    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_alt_down:{
     severity:'high', band:'Go down now, and call for help', title:"Altitude illness: go down now",
     symptoms:"In the lungs: out of breath while resting or much more easily than before, a cough, a gurgling chest, or pink, frothy spit. In the brain: confused, very sleepy, stumbling as if drunk, or trouble seeing. You may have only one of these.",
     body:"Thin air can make fluid collect in the lungs or make the brain swell. Both can kill, sometimes within a day. It can look like a chest infection, asthma, a migraine, or just being tired. It can start days after you arrive, and it can happen to people who had no trouble at altitude before.",
     action:"Go down now. Don't wait for morning, and don't go any higher. Call 911 or the local rescue number. Go down at least 3,300 feet (1,000 m), and keep going down if the signs aren't gone. If there is oxygen, use it.",
+    unordered:true,
     steps:[
       "Has diabetes, or takes insulin? If they are awake and can swallow, give sugar now. Then go down.",
       "Use as little effort as you can on the way down. Get a ride or be carried if possible. Working hard makes fluid in the lungs worse.",
@@ -164,6 +526,12 @@ const OUTCOMES = {
     moreSources:[
       {title:"Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/afp/2020/0415/p505.html"},
       {title:"Atypical High-Altitude Cerebral Edema Presentation at an Altitude of Less Than 3000 Meters Elevation: A Case Report", host:"Open Access Emergency Medicine (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8976477/"}
+    ],
+    go:[
+      {label:"Face droops, or an arm or leg is weak", id:"out_stroke"},
+      {label:"Cold from the weather", id:"out_hypothermia"},
+      {label:"Hot day, and confused", id:"out_heat_stroke"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
     ]
   },
   out_alt_mild:{
@@ -183,7 +551,11 @@ const OUTCOMES = {
     strength:"Strong. CDC and Wilderness Medical Society guidelines agree. \"After a day\" and the walking check are practical rules.",
     checked:"2026-12-27",
     source:{title:"High-Altitude Travel and Altitude Illness", host:"CDC Yellow Book (2025)", url:"https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"},
-    moreSources:[{title:"Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/afp/2020/0415/p505.html"}]
+    moreSources:[{title:"Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/afp/2020/0415/p505.html"}],
+    go:[
+      {label:"Out of breath at rest, stumbling, or confused", id:"out_alt_down"},
+      {label:"I drank a lot, or I'm puffy", id:"out_hyponatremia"}
+    ]
   },
   out_asthma:{
     severity:'mid', band:'Stop and let it settle', title:"Coughing or whistling breaths with running",
@@ -199,7 +571,11 @@ const OUTCOMES = {
     strength:"Good. A hospital's patient guide, and national first aid guidelines for using an inhaler.",
     checked:"2026-12-27",
     source:{title:"Exercise-Induced Asthma", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/articles/exercise-induced-asthma"},
-    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}]
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}],
+    go:[
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"I can't speak a full sentence, or my lips look blue", id:"out_breath_emergency"}
+    ]
   },
   out_anaphylaxis:{
     severity:'high', band:'Get emergency help now', title:"Serious allergic reaction: use an epinephrine pen and call 911",
@@ -207,7 +583,7 @@ const OUTCOMES = {
     body:"The medical name is anaphylaxis. It can get worse within minutes. A sting, a food, or a medicine can set it off. Exercise can set it off too, sometimes only when you run within a few hours after eating a certain food, such as wheat or shellfish.",
     action:"Stop moving. If you have an epinephrine pen (such as an EpiPen), use it now. Then call 911, even if you start to feel better, because it can come back hours later.",
     steps:[
-      "Lie on your back with your legs raised. If breathing is hard, sit up instead. If you are throwing up, lie on your side.",
+      "Lie on your back with your legs raised. If breathing is hard, sit up instead. If you are throwing up, lie on your side. Don't stand up or walk, even if you feel better, until the crew says so.",
       "Not sure if you should use the pen? Use it. An old pen is better than none.",
       "Could it be a snake or a scorpion? Tell 911, and read that page too.",
       "Look at the time when you use the pen, and tell the ambulance crew.",
@@ -215,10 +591,15 @@ const OUTCOMES = {
       "If the person stops responding and isn't breathing normally, start CPR.",
       "Later: don't run again until an allergy doctor has seen you. After that, carry your pen on every run, and run with someone who knows how to use it."
     ],
-    strength:"Strong. National first aid guidelines (2024) and the American Red Cross. That a rash can be missing comes from the World Allergy Organization's 2019 criteria, as reported in a 2021 review.",
+    strength:"Strong. National first aid guidelines (2024) and the American Red Cross. Not standing up comes from Australian allergy doctors. That a rash can be missing comes from the World Allergy Organization's 2019 criteria, as reported in a 2021 review.",
     checked:"2026-12-27",
     source:{title:"Anaphylaxis Awareness and Response: What to Know and How to Help", host:"American Red Cross (2026)", url:"https://www.redcross.org/take-a-class/resources/articles/anaphylaxis-awareness-and-response"},
-    moreSources:[{title:"Overview of Allergy and Anaphylaxis", host:"Emergency Medicine Clinics of North America (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8604419"},{title:"Anaphylaxis", host:"American College of Allergy, Asthma, and Immunology (2025)", url:"https://acaai.org/allergies/symptoms/anaphylaxis/"},{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"}]
+    moreSources:[{title:"How to position a person having anaphylaxis", host:"Australasian Society of Clinical Immunology and Allergy (2026)", url:"https://www.allergy.org.au/hp/anaphylaxis/positioning"},{title:"Overview of Allergy and Anaphylaxis", host:"Emergency Medicine Clinics of North America (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8604419"},{title:"Anaphylaxis", host:"American College of Allergy, Asthma, and Immunology (2025)", url:"https://acaai.org/allergies/symptoms/anaphylaxis/"},{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"}],
+    go:[
+      {label:"It could be a snake", id:"out_snake_bite"},
+      {label:"It could be a scorpion or a spider", id:"out_scorpion_spider"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_hives:{
     severity:'mid', band:'Stop and watch closely', title:"Itching or hives while running, and nothing else",
@@ -232,13 +613,17 @@ const OUTCOMES = {
     ],
     strength:"Good. Based on an allergy doctor's guidance from one hospital.",
     checked:"2026-12-27",
-    source:{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"}
+    source:{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"},
+    go:[
+      {label:"Trouble breathing, a swollen face, belly cramps, or dizzy", id:"out_anaphylaxis"}
+    ]
   },
   out_head_danger:{
     severity:'high', band:'Get emergency help now', title:"Hit to the head with a danger sign: call 911 and keep them still",
     symptoms:"Passed out, even for a moment. Very sleepy, or can't be woken up. Confused, or acting differently. Blood or clear fluid from the ear or nose. A headache that keeps getting worse. Throwing up more than once. Slurred speech, weakness, numbness, or a seizure. One pupil (the black part of the eye) bigger than the other. Neck pain.",
     body:"The brain may be bleeding or swelling, or the skull or neck may be broken. The person may say they are fine. Believe the signs, not what they say.",
     action:"Call 911 or your local emergency number now. Keep the person still, in the position you found them. Don't let them walk out, and don't carry them, unless the place itself is dangerous. Stay with them.",
+    unordered:true,
     steps:[
       "Face in water, or in the way of danger such as falling rock: move them just far enough to be safe.",
       "Ask them not to move their head or neck. They can answer you out loud.",
@@ -251,7 +636,11 @@ const OUTCOMES = {
     strength:"Strong. The signs come from the CDC, the NHS, and the Red Cross. Their lists overlap but are not the same. Rolling a person who is throwing up is standard first aid.",
     checked:"2026-12-27",
     source:{title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"},
-    moreSources:[{title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},{title:"Head, Neck, and Spinal Injury", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/learn-first-aid/head-neck-spinal-injury"}]
+    moreSources:[{title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},{title:"Head, Neck, and Spinal Injury", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/learn-first-aid/head-neck-spinal-injury"}],
+    go:[
+      {label:"Bleeding a lot", id:"out_bleeding"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_concussion:{
     severity:'mid', band:'Stop for today', title:"Hit to the head, no danger signs: stop, and have someone stay with you",
@@ -267,13 +656,16 @@ const OUTCOMES = {
     strength:"Strong. National health services in the US and the UK agree.",
     checked:"2026-12-27",
     source:{title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},
-    moreSources:[{title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}]
+    moreSources:[{title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}],
+    go:[
+      {label:"A worse headache, throwing up, confused, or sleepy", id:"out_head_danger"}
+    ]
   },
   out_gut_bleed:{
-    severity:'mid', band:'Get medical care today', title:"Blood in your poop during or after a run",
+    severity:'mid', band:'Get medical care today', title:"Blood in your poop, or throwing up blood",
     symptoms:"Red or dark red blood in your poop, bloody diarrhea, or black, sticky poop.",
     body:"Hard running sends blood away from the gut, and that can hurt the gut lining. Painkillers such as ibuprofen make bleeding more likely. A tiny amount of hidden blood is common after long races. Blood that you can see is different. It needs a doctor, because it can also come from an illness that has nothing to do with running.",
-    action:"Stop running. Get medical care today. Call 911 or go to an emergency department now if your poop is black and sticky, there is a lot of blood, it won't stop, you feel faint, or you have strong belly pain.",
+    action:"Stop running. Get medical care today. You threw up blood, or something like ground coffee: call 911. Call 911 or go to an emergency department now if your poop is black and sticky, there is a lot of blood, it won't stop, you feel faint, or you have strong belly pain.",
     steps:[
       "Don't take ibuprofen, naproxen, or aspirin for pain. If a doctor prescribed one of them, call that doctor today.",
       "Take note of how much blood you saw, what color it was, and when it started.",
@@ -282,7 +674,10 @@ const OUTCOMES = {
     strength:"Good. One review of athletes (2023), built mostly on small studies, and NHS advice on when to get help.",
     checked:"2026-12-27",
     source:{title:"Gastrointestinal bleeding in athletes", host:"Annals of Gastroenterology (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10152804/"},
-    moreSources:[{title:"Bleeding from the bottom (rectal bleeding)", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/"}]
+    moreSources:[{title:"Bleeding from the bottom (rectal bleeding)", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/"}],
+    go:[
+      {label:"Confused, on a hot day or after hard effort", id:"out_heat_stroke"}
+    ]
   },
   out_hip_bone:{
     severity:'mid', band:'Stop running today', title:"Pain in the groin or front of the hip: possible stress fracture",
@@ -318,7 +713,10 @@ const OUTCOMES = {
     strength:"Strong. The American Academy of Orthopaedic Surgeons calls it a medical emergency. Keeping the leg level and free of ice is common medical advice that isn't on that page.",
     checked:"2026-12-27",
     source:{title:"Compartment Syndrome", host:"American Academy of Orthopaedic Surgeons, OrthoInfo", url:"https://www.orthoinfo.org/bodypart/kneelower-leg/compartment-syndrome"},
-    moreSources:[{title:"Compartment Syndrome with Rhabdomyolysis in a Marathon Runner", host:"Clinical Practice and Cases in Emergency Medicine (2018)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6075483/"}]
+    moreSources:[{title:"Compartment Syndrome with Rhabdomyolysis in a Marathon Runner", host:"Clinical Practice and Cases in Emergency Medicine (2018)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6075483/"}],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_leg_clot:{
     severity:'mid', band:'See a doctor today', title:"One leg swollen, warm, or sore: possible blood clot",
@@ -332,13 +730,17 @@ const OUTCOMES = {
     strength:"Strong for the warning signs (CDC). \"Don't massage it\" is common medical advice that isn't on the CDC page.",
     checked:"2026-12-27",
     source:{title:"About Venous Thromboembolism (Blood Clots)", host:"CDC (2025)", url:"https://www.cdc.gov/blood-clots/about/"},
-    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}]
+    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}],
+    go:[
+      {label:"Trouble breathing, or pain when I breathe in", id:"out_lung_clot"}
+    ]
   },
   out_faint_effort:{
     severity:'high', band:'Stop and get medical help now', title:"Passed out, or almost, while still moving. Get checked even if you feel fine now",
     symptoms:"You passed out, or came very close to it, during hard effort. Not after you stopped. You are awake now.",
     body:"Passing out after you stop is often harmless. Passing out while you are still moving is different. It can be the only warning of a heart problem. Sickle cell trait, which many people carry without knowing, can also make you slump to the ground, weak but still able to talk. That is an emergency too.",
     action:"Stop for the day. Get medical help now: the aid station, the race medical team, or 911. Don't run again until a doctor has checked your heart, even if you feel completely fine.",
+    unordered:true,
     steps:[
       "A sudden sharp pain in the foot or leg before it? Read the page on snake bites.",
       "Confused, drowsy, or acting strangely? That can be heat stroke. Call 911, and cool the whole body with cold water now.",
@@ -355,7 +757,11 @@ const OUTCOMES = {
       {title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"},
       {title:"Exertional Sickling", host:"Korey Stringer Institute", url:"https://koreystringer.institute.uconn.edu/exertional-sickling/"}
     ],
-    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"Confused, drowsy, or acting strangely", id:"out_emergency"},
+      {label:"A sharp pain in the foot or leg came first", id:"out_snake_bite"}
+    ]
   },
   out_ankle_sprain:{
     severity:'mid', band:'Stop, and test it carefully', title:"Rolled or twisted ankle that you can still stand on",
@@ -388,13 +794,18 @@ const OUTCOMES = {
     ],
     strength:"Standard first aid advice from one hospital.",
     checked:"2026-12-27",
-    source:{title:"Fractures (broken bones): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641"}
+    source:{title:"Fractures (broken bones): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641"},
+    go:[
+      {label:"The leg is tight, and hurts more and more", id:"out_compartment"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_stroke:{
     severity:'high', band:'Call 911 now', title:"Face, arm, speech, or balance trouble: possible stroke",
     symptoms:"It starts suddenly. One side of the face droops. One arm or leg is weak or numb. Speech is slurred, or the person can't find or understand words. Sudden trouble seeing, sudden loss of balance, or a sudden, very bad headache.",
     body:"Blood may have stopped reaching a part of the brain, or a blood vessel in the brain may be bleeding. The best treatments only work in the first hours, so every minute counts. It can happen to fit people.",
     action:"Call 911 now, even if the signs are already gone. Look at the time, and remember when they started. Tell the ambulance crew that time.",
+    unordered:true,
     steps:[
       "Hot day or hard effort, and confused? It can be heat stroke. Call 911, and pour cold water over the whole body now. But cold from rain, snow, or wind: don't cool them. Wrap them up, and use the page called \"Dangerously cold\".",
       "High in the mountains, or came up in the last few days? The brain may be swelling. Call 911, and tell them how high you are. If an ambulance can't reach you soon, start going down, carried if possible.",
@@ -408,7 +819,13 @@ const OUTCOMES = {
     strength:"Strong for the signs and for calling right away (CDC). Not giving food, drink, or aspirin comes from Australia's Stroke Foundation. Sugar for a person with diabetes comes from US first aid guidelines (2024).",
     checked:"2026-12-27",
     source:{title:"Signs and Symptoms of Stroke", host:"CDC (2026)", url:"https://cdc.gov/stroke/signs-symptoms/"},
-    moreSources:[{title:"Stroke: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-stroke/basics/ART-20056602"},{title:"What to do while you wait for an ambulance", host:"Stroke Foundation, Australia", url:"https://strokefoundation.org.au/About-Stroke/Learn/signs-of-stroke/What-to-do-while-you-wait-for-an-ambulance"},{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}]
+    moreSources:[{title:"Stroke: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-stroke/basics/ART-20056602"},{title:"What to do while you wait for an ambulance", host:"Stroke Foundation, Australia", url:"https://strokefoundation.org.au/About-Stroke/Learn/signs-of-stroke/What-to-do-while-you-wait-for-an-ambulance"},{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}],
+    go:[
+      {label:"Hot day or hard effort, and confused", id:"out_heat_stroke"},
+      {label:"High in the mountains", id:"out_alt_down"},
+      {label:"Cold from rain, snow, or wind", id:"out_hypothermia"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_lightning:{
     severity:'high', band:'Move now', title:"Thunder or lightning near you: get off high and open ground now",
@@ -429,7 +846,10 @@ const OUTCOMES = {
     strength:"Strong for going down and waiting 30 minutes (CDC and the National Park Service). The crouch is weaker advice: the Park Service lists it, and the CDC page doesn't. The line about hair and buzzing is common advice.",
     checked:"2026-12-27",
     source:{title:"Safety Guidelines: Lightning", host:"CDC (2026)", url:"https://www.cdc.gov/lightning/safety/"},
-    moreSources:[{title:"Lightning Safety", host:"Rocky Mountain National Park, National Park Service", url:"https://www.nps.gov/romo/planyourvisit/lightning-safety.htm"}]
+    moreSources:[{title:"Lightning Safety", host:"Rocky Mountain National Park, National Park Service", url:"https://www.nps.gov/romo/planyourvisit/lightning-safety.htm"}],
+    go:[
+      {label:"Someone was hit", id:"out_lightning_strike"}
+    ]
   },
   out_lightning_strike:{
     severity:'high', band:'Get emergency help now', title:"Someone was hit by lightning: safe to touch, call 911, check breathing",
@@ -452,13 +872,18 @@ const OUTCOMES = {
       {title:"Emergency Cricothyrotomy in a Harsh Environment: A Case Report of Complete Airway Obstruction Following a Lightning Strike", host:"A&A Practice (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10977055/"},
       {title:"Lightning Injuries", host:"Merck Manual, Professional Edition", url:"https://www.merckmanuals.com/professional/injuries-poisoning/electrical-and-lightning-injuries/lightning-injuries"}
     ],
-    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"They fell, or hit the head", id:"out_head_danger"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_snake_bite:{
     severity:'high', band:'Call 911 now', title:"Snake bite, or a sudden sharp pain with puncture marks",
     symptoms:"One or two small holes in the skin, with strong pain, swelling, or bruising. You may not see or hear the snake. Later: tingling in the face, hands, or feet, a metal or rubber taste, feeling sick, trouble seeing or breathing, or feeling faint. With a coral snake, signs can start hours later.",
     body:"Venom can spread before you feel ill. The treatment is antivenom, and only a hospital has it. The earlier you get it, the better.",
     action:"Move away from the snake. Call 911 now. Don't wait to see if it swells. Go to the hospital even if you have no pain or swelling, because it can start hours later. Sit or lie down, stay as calm and still as you can, and take off rings, your watch, and tight clothes near the bite.",
+    unordered:true,
     steps:[
       "Keep the bitten part in a comfortable, level position.",
       "Wash the bite with soap and water if you have them, and cover it with something clean and dry.",
@@ -474,13 +899,18 @@ const OUTCOMES = {
     strength:"Strong for what to do and not to do (CDC). Marking every 15 minutes and walking out slowly are common advice, not from that page.",
     checked:"2026-12-27",
     source:{title:"Venomous Snakes at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/venomous-snakes.html"},
-    moreSources:[{title:"Bites and stings", host:"National Capital Poison Center", url:"https://www.poison.org/poison-prevention-by-substances/bites-and-stings"}]
+    moreSources:[{title:"Bites and stings", host:"National Capital Poison Center", url:"https://www.poison.org/poison-prevention-by-substances/bites-and-stings"}],
+    go:[
+      {label:"Tight throat, swollen face, or hives", id:"out_anaphylaxis"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_scorpion_spider:{
     severity:'mid', band:'Call Poison Control now', title:"Scorpion sting or spider bite",
     symptoms:"Scorpion: burning pain, often with little swelling, and tapping the spot hurts a lot. Spider: pain, redness, or a blister, sometimes with cramps, sweating, or feeling sick.",
     body:"Most of these hurt a lot and get better. A few are dangerous. The bark scorpion, which lives in the southwestern US, can kill, above all children. Black widow and brown recluse spiders can make you very ill or damage the skin.",
     action:"Call 911 now if a child was stung by a scorpion, or for trouble breathing or swallowing, stiff or jerking muscles, dizziness, confusion, slurred speech, drooling, or eyes that move around by themselves. Everyone else: call Poison Control now at 1-800-222-1222 (US). It's free, day and night.",
+    unordered:true,
     steps:[
       "Wash the spot with soap and water.",
       "Put a cold cloth, or ice wrapped in cloth, on it for 10 to 20 minutes.",
@@ -493,13 +923,18 @@ const OUTCOMES = {
     strength:"Good. CDC, Mayo Clinic, and national first aid guidelines (2024).",
     checked:"2026-12-27",
     source:{title:"Insects and Scorpions at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/insects-and-scorpions.html"},
-    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},{title:"Venomous Spiders at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/venomous-spiders.html"},{title:"Insect bites and stings: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-insect-bites/basics/art-20056593"},{title:"Bites and stings", host:"National Capital Poison Center", url:"https://www.poison.org/poison-prevention-by-substances/bites-and-stings"}]
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},{title:"Venomous Spiders at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/venomous-spiders.html"},{title:"Insect bites and stings: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-insect-bites/basics/art-20056593"},{title:"Bites and stings", host:"National Capital Poison Center", url:"https://www.poison.org/poison-prevention-by-substances/bites-and-stings"}],
+    go:[
+      {label:"Tight throat, swollen face, or hives", id:"out_anaphylaxis"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_sting:{
     severity:'low', band:'Watch closely for an hour', title:"Bee, wasp, or hornet sting: sore and swollen only near the sting",
     symptoms:"Sharp, burning pain, a bump, and swelling around the sting. You breathe normally, and you don't feel faint or sick.",
     body:"This is usually not dangerous. The swelling can grow for a day or two. A serious allergic reaction can start within minutes, and usually starts within an hour, so that is the time to watch.",
     action:"Move away from the insects. Stop and stay with someone for an hour. Call 911, and use an epinephrine pen if you have one, if you get trouble breathing, a tight throat, a swollen face or tongue, hives in other places, dizziness, or throwing up. One of these is enough.",
+    unordered:true,
     steps:[
       "Get the stinger out as fast as you can. Scrape it off sideways with a fingernail or a card.",
       "Wash the spot with soap and water.",
@@ -511,7 +946,12 @@ const OUTCOMES = {
     strength:"Good. CDC and Mayo Clinic advice. Watching for an hour, taking off rings, and the line about the mouth are common advice.",
     checked:"2026-12-27",
     source:{title:"Bee sting", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/diseases-conditions/bee-stings/symptoms-causes/syc-20353869"},
-    moreSources:[{title:"Insect bites and stings: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-insect-bites/basics/art-20056593"},{title:"Insects and Scorpions at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/insects-and-scorpions.html"}]
+    moreSources:[{title:"Insect bites and stings: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-insect-bites/basics/art-20056593"},{title:"Insects and Scorpions at Work", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/outdoor-workers/about/insects-and-scorpions.html"}],
+    go:[
+      {label:"Trouble breathing, a swollen face, hives, or dizzy", id:"out_anaphylaxis"},
+      {label:"Two small holes, or strong swelling", id:"out_snake_bite"},
+      {label:"Tingling, jerking muscles, or spreading pain", id:"out_scorpion_spider"}
+    ]
   },
   out_animal_bite:{
     severity:'mid', band:'Get medical care today', title:"Bitten or scratched by an animal, or a bat touched you",
@@ -529,13 +969,68 @@ const OUTCOMES = {
     source:{title:"Rabies Prevention and Control", host:"CDC (2025)", url:"https://www.cdc.gov/rabies/prevention/index.html"},
     moreSources:[{title:"Preventing Rabies from Bats", host:"CDC", url:"https://www.cdc.gov/rabies/prevention/bats.html"},{title:"Human Rabies Prevention, United States, 2008", host:"CDC, Advisory Committee on Immunization Practices", url:"https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5703a1.htm"}]
   },
+  out_tick:{
+    severity:'low', band:"Take it out as soon as you can", title:"A tick: pull it out now, then watch for a rash or a fever",
+    body:"Some ticks carry germs that make you ill days or weeks later. The sooner the tick is out, the lower the risk.",
+    action:"Take fine tweezers. Grab the tick as close to your skin as you can. Pull straight up, slowly and evenly. Don't twist. No tweezers: use your fingers, and don't wait.",
+    unordered:true,
+    steps:[
+      "Fever, a bad headache, or a rash in the weeks after a tick bite: see a doctor the same day, and say \"I had a tick bite\". Don't wait for a test. Some of these illnesses can kill if they are treated late.",
+      "Where Lyme disease is common: call a doctor within 3 days, above all if the tick was swollen with blood. A medicine may prevent it.",
+      "Small mouth parts stay in the skin: leave them, if they don't come out easily.",
+      "Clean the bite and your hands with soap and water, or with alcohol.",
+      "Don't use petroleum jelly, nail polish, or heat. Don't crush the tick with your fingers.",
+      "Write down the date and the place. A photo of the tick helps.",
+      "Check the rest of your body too: behind the knees, groin, belly button, armpits, behind the ears, and hair."
+    ],
+    go:[
+      {label:"Trouble breathing, hives, or a swollen face", id:"out_anaphylaxis"}
+    ],
+    prevention:"Walk in the middle of the trail. Use an insect repellent that is registered with the EPA. Shower within 2 hours, and check your skin.",
+    strength:"Strong. CDC and national first aid guidelines.",
+    checked:"2026-12-27",
+    source:{title:"What to Do After a Tick Bite", host:"CDC", url:"https://cdc.gov/ticks/after-a-tick-bite"},
+    moreSources:[
+      {title:"Signs and Symptoms of Untreated Lyme Disease", host:"CDC (2026)", url:"https://www.cdc.gov/lyme/signs-symptoms/index.html"},
+      {title:"About Rocky Mountain Spotted Fever", host:"CDC (2026)", url:"https://www.cdc.gov/rocky-mountain-spotted-fever/about/index.html"},
+      {title:"Preventing Tick Bites", host:"CDC", url:"https://www.cdc.gov/ticks/prevention/index.html"},
+      {title:"Lyme disease prophylaxis after tick bite", host:"CDC", url:"https://www.cdc.gov/lyme/media/pdfs/Lyme-Disease-Prophylaxis-After-Tick-Bite-Poster.pdf"}
+    ],
+    learn:[
+      {name:"How to remove a tick, in 1 minute", host:"CDC video (2023)", url:"https://www.youtube.com/watch?v=S4Ny5YJh6Ws"}
+    ]
+  },
+  out_sunburn:{
+    severity:'low', band:"Cover up and cool down", title:"Sunburn: get out of the sun, and cool your skin",
+    body:"The sun has burned your skin. It gets worse for a day or so before it gets better. A bad burn makes it harder for your body to stay cool, so heat illness is more likely.",
+    action:"Get into the shade, or cover up. Cool the skin with cool water or a wet cloth. Drink when you are thirsty.",
+    steps:[
+      {when:"Call 911:", do:"confused, passed out, or a seizure."},
+      {when:"Get medical care today:", do:"blisters over a large area, swelling, chills, a fever, vomiting, a bad headache, dizziness, or you can't pee."},
+      {when:"Care:", do:"use a plain lotion. No ice, no petroleum jelly, and don't pop blisters. Wear loose clothes over it."},
+      {when:"Go on only if:", do:"the skin is only red, you feel well, and you can keep it covered."}
+    ],
+    go:[
+      {label:"Confused, in the heat", id:"out_heat_stroke"},
+      {label:"I feel hot, weak, or sick", id:"out_heat_exhaustion"},
+      {label:"My eyes hurt from the sun", id:"out_eye_sore"}
+    ],
+    prevention:"Wear a hat, long sleeves, and sunscreen. Put it on again every 2 hours, and more often when you sweat.",
+    strength:"Good. NHS and Cleveland Clinic. When to go on is our own rule. Every 2 hours is standard advice, not from these pages.",
+    checked:"2026-12-27",
+    source:{title:"Sunburn", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/sunburn/"},
+    moreSources:[
+      {title:"Burned and Blistering? When To See a Doctor for a Sunburn", host:"Cleveland Clinic (2023)", url:"https://health.clevelandclinic.org/when-to-get-care-for-a-sunburn"}
+    ]
+  },
   out_hypothermia:{
     severity:'high', band:'Get emergency help now', title:"Dangerously cold: call for help, keep them flat, and wrap them up",
     symptoms:"Confused, very sleepy, stumbling, slurring words, or not able to walk. Shivering has slowed down or stopped, but the person is still cold.",
     body:"The body has become so cold that the brain and heart don't work normally. The medical name is hypothermia. When shivering stops in someone who is still cold, it's a bad sign. It doesn't mean they are warming up. Rough handling, or getting up to walk, can harm the heart.",
     action:"Call 911 or your local emergency number now, or send someone for help. Lay the person down flat, out of the wind. Move them gently. Don't let them stand or walk. Put clothing, packs, or a pad under them. Wrap the whole body, with the head and neck covered.",
+    unordered:true,
     steps:[
-      "Hot day, no cold water, rain, snow, or wind, and the chest and belly feel hot? Then it isn't cold. Call 911, don't wrap them, and cool the whole body.",
+      "Warm or mild day, hard effort, and the chest or belly doesn't feel cold? It is more likely heat stroke, even with cool, sweaty skin. Don't wrap them. Cool the whole body.",
       "Alone? Call 911 now and give your location. Get out of the wind, put on everything you have, cover your head, and stay lying or sitting on your pack.",
       "Put something under them first, so they aren't lying on cold ground.",
       "Wrap dry layers around them, then a waterproof or foil layer on the outside to block wind and water. Cover the head and neck.",
@@ -552,6 +1047,11 @@ const OUTCOMES = {
     moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}],
     learn:[
       {name:"Preventing hypothermia, and what to do", host:"CDC (2026)", url:"https://www.cdc.gov/winter-weather/prevention/index.html"}
+    ],
+    go:[
+      {label:"Skin is white, hard, or numb", id:"out_frostbite"},
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Warm or mild day, hard effort, and the chest doesn't feel cold", id:"out_heat_stroke"}
     ]
   },
   out_hypoglycemia:{
@@ -562,23 +1062,32 @@ const OUTCOMES = {
     steps:[
       "Once you feel better, eat something more filling before you go on.",
       "If you have diabetes, check your blood sugar and follow your own plan.",
-      "Confused, but awake and able to swallow: call 911, and give the sugar while you wait. Very sleepy, having a seizure, or not able to swallow: put nothing in the mouth, and call 911."
+      "Confused: call 911. Give sugar only if they have diabetes or take insulin, are awake, and can swallow. Very sleepy, having a seizure, or not able to swallow: put nothing in the mouth."
     ],
     strength:"Strong for people with diabetes. For runners without diabetes it is borrowed from that advice. We found no studies of them (Dec 27, 2026).",
     checked:"2026-12-27",
     source:{title:"Treatment of Low Blood Sugar (Hypoglycemia)", host:"CDC (2024)", url:"https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"},
-    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}]
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}],
+    go:[
+      {label:"Confused, very sleepy, or can't swallow", id:"out_emergency"}
+    ]
   },
   out_uncertain:{
     severity:'mid', title:"Not a clear match. Treat this carefully.",
     body:"You feel unwell, and the answers don't point to one cause. Harmless and serious problems can feel the same in the first few minutes. A person should look at you, not only an app.",
     action:"Stop. Don't push through it. If you are high in the mountains, don't go higher, and go down if you feel worse. Go to an aid station or medical tent if there is one, or have someone stay with you. Check again in 15 minutes. If you aren't clearly better, get medical care today. Call 911 for confusion, passing out, chest pressure, trouble breathing, or throwing up again and again.",
+    unordered:true,
     steps:[
       "It started after a sting, a food, or a medicine? It can be an allergic reaction, even with no itching. Use the page called \"Serious allergic reaction\"."
     ],
     strength:"Practical advice, based on heart doctors' guidance for race medical tents. The 15 minutes is our own limit.",
     checked:"2026-12-27",
-    source:{title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"}
+    source:{title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"},
+    go:[
+      {label:"It started after a sting, a food, or a medicine", id:"out_anaphylaxis"},
+      {label:"Pressure in the chest, or trouble breathing", id:"out_chest_cardiac"},
+      {label:"Confused, or passed out", id:"out_emergency"}
+    ]
   },
   out_eac:{
     severity:'low', title:"Likely a harmless faint feeling after stopping",
@@ -613,92 +1122,256 @@ const OUTCOMES = {
     source:{title:"An Evidence-Based Review of the Pathophysiology, Treatment, and Prevention of Exercise-Associated Muscle Cramps", host:"Journal of Athletic Training (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277"}
   },
   blisters:{
-    severity:'low', title:'Blisters',
-    symptoms:"A painful, fluid-filled pocket under the skin — often preceded by a 'hot spot' (localized burning/rubbing sensation) before it fully forms.",
-    body:"Repeated friction between skin and sock, shoe, pack strap, or clothing, worsened by moisture (sweat, wet trail crossings) and poor-fitting gear.",
-    action:"Address hot spots the moment you notice them — don't wait for a full blister. Cover with tape (kinesiology tape or a purpose-made blister patch) before it worsens. If a blister has already formed and is painful, draining it with a sterilized needle and covering it is reasonable; leave the roof of skin in place rather than removing it, to reduce infection risk.",
-    prevention:"Properly fitted shoes, socks, and gear (moisture-wicking, not cotton), anti-chafe balm on known hot-spot areas before you start, and addressing hot spots immediately rather than pushing through them.",
-    source:{title:"13 Ultramarathon Race Day Ailments & Injuries", host:"Relentless Forward Commotion", url:"https://relentlessforwardcommotion.com/ultramarathon-race-day-ailments-injuries/"}
+    severity:'low', title:"Blisters",
+    symptoms:"A sore bubble under the skin. First comes a hot, burning spot.",
+    body:"Rubbing and wet skin make the top layer of the skin come loose, and fluid collects under it. The skin on top protects the raw skin below.",
+    action:"Stop as soon as you feel a hot spot. Dry the skin, and cover it with tape or a blister patch. If there is a blister, leave it closed if you can, clean it, and cover it.",
+    unordered:true,
+    steps:[
+      "It hurts too much to walk: you can let the fluid out. Wash your hands and the blister. Clean a needle with alcohol. Make small holes at the edge. Leave the skin on top, and cover it.",
+      "You have diabetes or poor blood flow in your feet: don't open it yourself. Ask a doctor.",
+      "See a doctor: the skin around it is hot, redness spreads, there is pus, the pain grows, you have a fever, or it keeps coming back."
+    ],
+    go:[
+      {label:"My feet are white, wrinkled, or numb", id:"out_wet_feet"}
+    ],
+    prevention:"Shoes and socks that fit and are worn in. Dry socks. Thin paper tape on spots that always blister: it cut blisters by 40 percent in one trial in a 155-mile (250 km) race, though an earlier trial found no clear benefit.",
+    strength:"Good for keeping it closed, clean, and covered. Experts disagree about opening one: the NHS says don't, and Mayo Clinic says how, if it hurts. Weak for most ways to prevent them.",
+    checked:"2026-12-27",
+    source:{title:"Blisters: First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-blisters/basics/art-20056691"},
+    moreSources:[
+      {title:"Blisters", host:"NHS (2023)", url:"https://www.nhs.uk/conditions/blisters/"},
+      {title:"Paper Tape Prevents Foot Blisters: Pre-TAPED II", host:"Clinical Journal of Sport Medicine (2016), summary read", url:"https://doi.org/10.1097/JSM.0000000000000319"},
+      {title:"Paper tape and foot blisters in ultramarathons: Pre-TAPED", host:"Wilderness & Environmental Medicine (2014), summary read", url:"https://doi.org/10.1016/j.wem.2014.06.013"}
+    ]
   },
   chafing:{
-    severity:'low', title:'Chafing',
-    symptoms:"Raw, burning, reddened skin, typically where skin rubs skin or fabric (inner thighs, underarms, sports bra line, waistband, nipples).",
-    body:"Repetitive friction combined with sweat and salt residue, worsened over long durations and in hot/humid conditions.",
-    action:"Clean and dry the area, apply a barrier balm or diaper-rash-style cream to reduce ongoing friction, and change out of damp clothing where possible. Cover raw areas to prevent further rubbing.",
-    prevention:"Anti-chafe balm applied before starting at known friction points, well-fitted moisture-wicking clothing without rough seams, and lubricant reapplied on long efforts rather than applied once.",
-    source:{title:"13 Ultramarathon Race Day Ailments & Injuries", host:"Relentless Forward Commotion", url:"https://relentlessforwardcommotion.com/ultramarathon-race-day-ailments-injuries/"}
+    severity:'low', title:"Chafing",
+    symptoms:"Raw, burning, red skin, mostly on the inner thighs, armpits, nipples, groin, or under a bra strap or a waistband.",
+    body:"Skin rubs on skin or cloth. Sweat and salt make it worse, above all in heat and over long hours.",
+    action:"Clean the skin with water, and dry it. Put on petroleum jelly or an anti-chafe balm. Change out of damp clothes if you can.",
+    unordered:true,
+    steps:[
+      "Cover raw spots so that nothing rubs on them.",
+      "See a doctor: it isn't better in a few days, it gets worse, there is pus, redness spreads, or you have a fever."
+    ],
+    prevention:"Put balm on before you start, and again during long runs. Wear clothes that fit, take away sweat, and have no rough seams. No cotton.",
+    strength:"Good. Common medical advice, with few studies.",
+    checked:"2026-12-27",
+    source:{title:"Chafing", host:"Cleveland Clinic (2025)", url:"https://my.clevelandclinic.org/health/diseases/23517-chafing"}
   },
   'black-toenails':{
-    severity:'low', title:'Black or Lost Toenails',
-    symptoms:"Discoloration (dark red, purple, or black) under a toenail, sometimes with pain or pressure; occasionally the nail loosens and falls off entirely over following weeks.",
-    body:"Repeated toe-to-shoe impact, especially on descents, causing bleeding under the nail (subungual hematoma). Undersized shoes or long toenails make it more likely.",
-    action:"If painful from pressure buildup, this can be relieved by a medical professional draining the blood under the nail. Otherwise, leave it alone and let it grow out — it's not dangerous even if the nail eventually falls off.",
-    prevention:"Shoes with real room in the toe box (a thumb's width beyond your longest toe), toenails trimmed short before long efforts, and downhill running form that reduces braking impact.",
-    source:{title:"Most Common Running Injuries", host:"Marathon Handbook", url:"https://marathonhandbook.com/most-common-running-injuries/"}
+    severity:'low', title:"Black or lost toenails",
+    symptoms:"Dark red, purple, or black color under a toenail, sometimes with pain or pressure.",
+    body:"Your toe hits the shoe again and again, mostly downhill, and bleeds under the nail. The nail may fall off weeks later. A new one takes 6 to 9 months.",
+    action:"If it doesn't hurt much, leave it alone. Let it grow out. Don't make a hole in the nail yourself.",
+    unordered:true,
+    steps:[
+      "Strong pain or pressure: a doctor can let the blood out. It works best in the first 2 days.",
+      "See a doctor today: something heavy fell on it, or there is redness, swelling, pus, or a fever.",
+      "See a doctor soon: a dark stripe along the nail, or a dark spot that doesn't grow out with the nail, or that didn't come from running. Rarely, this is skin cancer."
+    ],
+    prevention:"Leave about half an inch in front of your longest toe. Keep your toenails short.",
+    strength:"Good. Dermatologists and Cleveland Clinic. Keeping nails short is common advice.",
+    checked:"2026-12-27",
+    source:{title:"Subungual haemorrhage", host:"DermNet", url:"https://www.dermnetnz.org/topics/subungual-haemorrhage"},
+    moreSources:[
+      {title:"Subungual Hematoma", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/diseases/subungual-hematoma"},
+      {title:"Shoes: Finding the Right Fit", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/staying-healthy/shoes-finding-the-right-fit/"}
+    ]
   },
   'bruised-ball-of-foot':{
-    severity:'low', title:'Bruised Ball of Foot (Stone Bruise)',
-    symptoms:"Deep, bruise-like pain in the ball of the foot (sometimes the heel pad instead) — like there's a pebble stuck under your foot with every step. Can show up right after stepping on something hard, or build up gradually from repeated impact.",
-    body:"Commonly called a 'stone bruise' — a deep contusion to the fat pad or bone at the ball of the foot, usually from impact with a rock, root, or hard ground, or from repeated pounding on hard surfaces over a long effort.",
-    action:"Rest, ice, compression, and elevation. Avoid walking barefoot or in thin-soled shoes while it heals — cushioning matters here. It typically takes one to three weeks to resolve. If it's a specific pinpoint spot on the bone that keeps getting worse rather than better, treat it as a possible stress fracture instead.",
-    prevention:"Well-cushioned shoes matched to the terrain, and picking your line on rocky or technical trail to avoid hard, direct impacts where you can.",
-    source:{title:"What is Stone Bruise or Metatarsalgia and How to Treat it", host:"American Academy of Podiatric Sports Medicine", url:"http://www.aapsm.org/stone-bruise.html"}
+    severity:'low', title:"Pain in the ball of the foot (stone bruise)",
+    symptoms:"It feels like a pebble under your foot with every step. It can also be the heel.",
+    body:"The padding and the joints behind your toes are sore, from a rock, hard ground, thin shoes, or more running than before.",
+    action:"Rest from running for a few days. Put something cold on it for up to 20 minutes at a time. Wear shoes with soft, thick soles, also at home.",
+    unordered:true,
+    steps:[
+      "Get medical care today: you can't walk, the foot has changed shape, you heard a snap, or it is hot, red, and swollen.",
+      "One small spot on the bone that gets worse: this can be a stress fracture. Stop running.",
+      "See a doctor: tingling or numbness, no better after 2 weeks, or you have diabetes."
+    ],
+    go:[
+      {label:"One small spot on the bone, and it gets worse", id:"stress-fracture"}
+    ],
+    prevention:"Shoes with enough padding for rocky ground, and enough room for your toes.",
+    strength:"Good for when to get help (NHS). The rest is common medical advice.",
+    checked:"2026-12-27",
+    source:{title:"Pain in the ball of the foot", host:"NHS (2025)", url:"https://www.nhs.uk/symptoms/foot-pain/pain-in-the-ball-of-the-foot/"}
   },
   'it-band':{
-    severity:'low', title:"IT Band Syndrome",
-    symptoms:"Sharp or aching pain on the outside of the knee, usually worsening with continued running, especially downhill.",
-    body:"Irritation of the iliotibial band where it crosses the outside of the knee — strongly linked to weak hip/glute muscles rather than the band itself being 'tight.'",
-    action:"Reduce mileage and downhill running in the short term. The evidence-backed fix is a glute-strengthening program (particularly hip abductors), not just stretching or foam rolling the IT band itself.",
-    prevention:"An ongoing glute and hip-strength routine, and avoiding sudden jumps in downhill volume.",
-    source:{title:"The Emerging Science of Road and Trail Running Injuries", host:"Outside / Trail Runner", url:"https://run.outsideonline.com/training/trail-running-injuries-science/"}
+    severity:'low', title:"IT band syndrome",
+    symptoms:"Pain on the outside of the knee. It gets worse as you run, mostly downhill.",
+    body:"The band on the outside of your thigh gets sore where it crosses the knee. Too much running too soon is a common reason. Weak hip muscles may play a part, but studies don't agree.",
+    action:"Run less, and skip downhills, until it doesn't hurt. Start exercises for your hips and buttocks. Most runners are back within about 6 weeks.",
+    unordered:true,
+    steps:[
+      "Hip exercises: lie on your side and lift the top leg. Stand on one leg. Do side steps with a band.",
+      "Stretching can feel good, but don't count on it alone.",
+      "Get medical care today: the knee is very swollen, locks, gives way, or is hot and red, you can't put weight on it, or you have a fever.",
+      "See a doctor: it isn't better after a few weeks."
+    ],
+    prevention:"Add downhill running slowly, and keep your hips strong.",
+    strength:"Moderate. Hip exercises helped in a 2024 review of 13 small studies (201 people), often together with other treatment. Skipping downhills is common advice.",
+    checked:"2026-12-27",
+    source:{title:"Iliotibial Band (IT Band) Syndrome", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/iliotibial-band-it-band-syndrome"},
+    moreSources:[
+      {title:"Effects of conservative treatment strategies for iliotibial band syndrome on pain and function in runners: a systematic review", host:"Frontiers in Sports and Active Living (2024), summary read", url:"https://doi.org/10.3389/fspor.2024.1386456"},
+      {title:"Knee pain and other running injuries", host:"NHS (2022)", url:"https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/"}
+    ]
   },
   'plantar-fasciitis':{
-    severity:'low', title:'Plantar Fasciitis',
-    symptoms:"Pain at the bottom of the heel, classically worst with the first steps after rest (getting out of bed, standing after sitting), sometimes easing once warmed up.",
-    body:"Repetitive microtrauma to the plantar fascia (the tissue connecting heel to toes) from rapid increases in mileage, elevation gain, or intensity, or from poorly fitting shoes.",
-    action:"Because it can fade once warmed up, it's easy to run through — which prolongs it. Reduce load in the acute phase (first 2–6 weeks), and add calf and intrinsic foot strengthening. Persistent cases benefit from a physical therapist.",
-    prevention:"Progress mileage and elevation gain gradually rather than in large jumps, and maintain calf/foot strength year-round.",
-    source:{title:"Common Trail Running Injuries and How to Avoid Them", host:"CTS / Jason Koop", url:"https://trainright.com/trail-running-injuries-and-how-to-avoid-them/"}
+    severity:'low', title:"Heel pain with the first steps: plantar fasciitis",
+    symptoms:"Pain under the heel. It is worst with the first steps in the morning or after sitting. It eases when you walk, and can come back later.",
+    body:"The thick band under your foot is sore where it joins the heel. It often starts after more running, more hills, or worn-out shoes. It heals slowly, but more than 9 in 10 people get better within 10 months.",
+    action:"Run less until it settles. Stretch your calf and the sole of your foot every day, above all before the first steps in the morning.",
+    unordered:true,
+    steps:[
+      "Sole stretch: sit, cross the sore foot over your knee, and pull your toes back toward you.",
+      "Calf stretch: lean on a wall with the sore leg back, the knee straight, and the heel down.",
+      "Wear cushioned shoes with good arch support. Don't go barefoot on hard floors. Tape can help for a while.",
+      "Add calf raises and foot exercises when they don't hurt.",
+      "Get medical care today: you heard a snap or pop, you can't walk or stand on your toes, or the foot has changed shape.",
+      "See a doctor: no better after 2 weeks, tingling or numbness, you have diabetes, or it now hurts at rest. That can be a stress fracture of the heel."
+    ],
+    go:[
+      {label:"It hurts more and more, also at rest", id:"stress-fracture"}
+    ],
+    prevention:"Add running and hills slowly. Change worn-out shoes.",
+    strength:"Good. Orthopedic surgeons, family doctors, and a 2021 best practice guide agree on stretching first.",
+    checked:"2026-12-27",
+    source:{title:"Plantar Fasciitis and Bone Spurs", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/bodypart/foot-ankle/plantar-fasciitis-and-bone-spurs"},
+    moreSources:[
+      {title:"Heel Pain: Diagnosis and Management", host:"American Family Physician (2025)", url:"https://www.aafp.org/afp/2025/1200/heel-pain"},
+      {title:"Heel pain", host:"NHS (2025)", url:"https://www.nhs.uk/symptoms/foot-pain/heel-pain/"},
+      {title:"Management of plantar heel pain: a best practice guide", host:"British Journal of Sports Medicine (2021), summary read", url:"https://doi.org/10.1136/bjsports-2019-101970"}
+    ]
   },
   'shin-splints':{
-    severity:'low', title:'Shin Splints',
-    symptoms:"Aching or sharp pain along the shin bone, usually during or after running, in a broad area rather than one pinpoint spot.",
-    body:"Overuse of the muscles and tissue around the shin bone, most often from a rapid increase in volume, intensity, or running on hard/unfamiliar surfaces.",
-    action:"Reduce mileage and impact in the short term, ice for symptom relief, and address underlying causes (footwear, surface, training load) rather than just resting and returning to the same jump in volume.",
-    prevention:"Progress training load gradually, and avoid sudden surface changes (e.g., a big jump in road mileage if you're used to trail, or vice versa).",
-    source:{title:"Most Common Running Injuries", host:"Marathon Handbook", url:"https://marathonhandbook.com/most-common-running-injuries/"}
+    severity:'low', title:"Shin splints",
+    symptoms:"An ache along the shin bone, over a long stretch, not in one small spot.",
+    body:"The muscles and the tissue on your shin bone are sore from more running than they are used to. If you keep running through it, the bone itself can crack.",
+    action:"Stop running for a few weeks. Swim or cycle instead, if that doesn't hurt. Go back only after 2 weeks with no pain, and start shorter and easier.",
+    unordered:true,
+    steps:[
+      "Something cold on it for 20 minutes at a time can help with the pain.",
+      "One small spot hurts, or it hurts at rest, at night, or when you walk: this can be a stress fracture. Stop, and see a doctor.",
+      "Tightness or numbness comes at the same point in every run, and goes when you stop: see a doctor. Pressure may be building up in the muscle.",
+      "The pain keeps growing after you stopped, and the leg is tight or hard: this is an emergency."
+    ],
+    goTitle:"Does one of these fit better? Tap it",
+    go:[
+      {label:"One small spot, or pain at rest or at night", id:"stress-fracture"},
+      {label:"It keeps growing after I stopped, and the leg is tight", id:"out_compartment"}
+    ],
+    prevention:"Add distance and speed slowly. Change worn-out shoes.",
+    strength:"Good for rest and for the danger signs. A 2026 review of 3 trials (130 runners) found no treatment that is clearly best.",
+    checked:"2026-12-27",
+    source:{title:"Shin Splints", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/bodypart/kneelower-leg/shin-splints"},
+    moreSources:[
+      {title:"Shin splints", host:"NHS (2023)", url:"https://www.nhs.uk/conditions/shin-splints/"},
+      {title:"Load-induced medial leg pain in runners: a systematic review", host:"Physical Therapy in Sport (2026), summary read", url:"https://doi.org/10.1016/j.ptsp.2026.101962"}
+    ]
   },
   achilles:{
-    severity:'low', title:'Achilles Tendinitis',
-    symptoms:"Pain, stiffness, or tenderness in the Achilles tendon (back of the ankle/lower calf), often worse in the morning or after sitting, and with uphill running.",
-    body:"Overuse of the tendon from increased volume, hill work, or a sudden change in footwear (especially shoe drop). If this came from a sudden twist or roll rather than a gradual ache, it may be a sprain instead — rest, ice, and get it checked if you can't bear weight on it.",
-    action:"Reduce hill volume and intensity while symptomatic. Eccentric calf-strengthening exercises (heel drops) are the evidence-backed rehab approach, progressing from double-leg to single-leg as tolerated.",
-    prevention:"Build hill volume gradually, and maintain a consistent calf-strengthening routine rather than only reacting once pain starts.",
-    source:{title:"Common Trail Running Injuries and How to Avoid Them", host:"CTS / Jason Koop", url:"https://trainright.com/trail-running-injuries-and-how-to-avoid-them/"}
+    severity:'low', title:"Achilles tendon pain",
+    symptoms:"Pain and stiffness behind the ankle, worst in the morning, and when you run uphill.",
+    body:"The thick tendon behind your ankle is overloaded, often from more hills, more speed, or new shoes. The medical word is tendinopathy. It gets better slowly. Exercise helps more than rest alone.",
+    action:"Did you feel a sudden pop, snap, or kick in the calf or heel? Then stop, don't stretch it, and get medical care today: the tendon may be torn. If not: run less, skip hills and speed work, and start calf exercises.",
+    unordered:true,
+    steps:[
+      "Torn tendon signs: you can't push off or stand on your toes, or the calf and ankle are bruised and swollen. Get medical care today.",
+      "One calf is swollen, warm, and sore: this can be a blood clot.",
+      "Calf exercises: rise up on your toes and come down slowly. Start with both legs, then one. Do them for at least 12 weeks. A little pain is fine if it is gone the next day.",
+      "It hurts low down, where the tendon meets the heel bone: do them on flat ground. Don't let your heel drop below a step.",
+      "See a doctor or a physical therapist: no better after 2 to 3 weeks, or it came after an antibiotic (some can weaken tendons)."
+    ],
+    go:[
+      {label:"One calf is swollen, warm, and sore", id:"out_leg_clot"},
+      {label:"I can't put weight on it", id:"out_cant_use"}
+    ],
+    prevention:"Add hills and speed slowly, and keep your calves strong.",
+    strength:"Good. A 2021 guideline. Most athletes get back to sport, but about 1 in 3 or 4 still feel it years later. How much pain is fine during exercise is common physical therapy advice.",
+    checked:"2026-12-27",
+    source:{title:"Dutch multidisciplinary guideline on Achilles tendinopathy", host:"British Journal of Sports Medicine (2021)", url:"https://doi.org/10.1136/bjsports-2020-103867"},
+    moreSources:[
+      {title:"Achilles Tendinitis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/bodypart/foot-ankle/achilles-tendinitis"},
+      {title:"Knee pain and other running injuries", host:"NHS (2022)", url:"https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/"}
+    ]
   },
   'runners-knee':{
-    severity:'low', title:"Runner's Knee (Patellofemoral Pain)",
-    symptoms:"Dull, aching pain around or behind the kneecap, often worse going downhill, downstairs, or after sitting for a while with knees bent.",
-    body:"Irritation where the kneecap tracks against the thigh bone, commonly linked to weak quads/hips or a sudden increase in training load.",
-    action:"Reduce downhill and high-impact volume temporarily. Quad and hip strengthening is the primary evidence-backed fix, not just rest alone.",
-    prevention:"Progressive strength training for quads and hips, and gradual increases in downhill-heavy training rather than sudden jumps.",
-    source:{title:"6 Common Running Injuries (and What to Do About Them)", host:"UW Medicine", url:"https://rightasrain.uwmedicine.org/body/exercise/6-common-running-injuries"}
+    severity:'low', title:"Runner's knee: pain around the kneecap",
+    symptoms:"A dull ache around or behind the kneecap. It is worse downhill, on stairs, or after sitting with bent knees.",
+    body:"The joint behind the kneecap is sore, usually from more running or more downhill than before. Strong thigh muscles take load off it.",
+    action:"Run less, and skip downhills and stairs, until it settles. Do exercises for your thighs and hips about 3 times a week, for 6 to 8 weeks.",
+    unordered:true,
+    steps:[
+      "Good exercises: small squats, straight leg raises, and lifting the top leg while lying on your side.",
+      "Tape or shoe insoles can help for a while.",
+      "Get medical care today: the knee is very swollen, hot, or red, it locks or gives way, you hurt it in a fall, or you can't put weight on it.",
+      "See a doctor: it isn't better after 1 to 2 weeks of easier running."
+    ],
+    prevention:"Keep your thighs and hips strong. Add downhill running slowly.",
+    strength:"Good. A 2024 guide based on 65 trials says that exercise and learning about it come first.",
+    checked:"2026-12-27",
+    source:{title:"Patellofemoral Pain Syndrome", host:"American Family Physician (2019)", url:"https://www.aafp.org/afp/2019/0115/p88"},
+    moreSources:[
+      {title:"Best practice guide for patellofemoral pain", host:"British Journal of Sports Medicine (2024), summary read", url:"https://doi.org/10.1136/bjsports-2024-108110"},
+      {title:"Knee pain and other running injuries", host:"NHS (2022)", url:"https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/"}
+    ]
   },
   'stress-fracture':{
-    severity:'mid', title:'Possible Stress Fracture',
-    symptoms:"Localized, pinpoint bone pain that worsens with continued activity and doesn't ease with warming up — unlike most soft-tissue overuse injuries. May be tender to direct touch on the bone.",
-    body:"Repeated bone loading beyond what the bone can adapt to, often from rapid mileage increases. Inadequate fueling for training load (relative energy deficiency) is a significant, often-overlooked risk factor.",
-    action:"This genuinely needs professional evaluation and imaging, not just home management — running through a real stress fracture risks a full fracture. Stop and get it assessed rather than testing it with more running.",
-    prevention:"Progressive mileage increases, and making sure you're eating enough to support your training load — chronic underfueling is a documented driver of bone stress injuries.",
-    source:{title:"The Emerging Science of Road and Trail Running Injuries", host:"Outside / Trail Runner", url:"https://run.outsideonline.com/training/trail-running-injuries-science/"}
+    severity:'mid', band:"Stop running until a doctor has checked it", title:"Possible stress fracture: stop running, and get it checked",
+    symptoms:"Pain in one small spot on a bone. It hurts when you press on it, and gets worse the more you run. Later it also hurts at rest or at night.",
+    body:"The bone has small cracks from more load than it can repair. If you run on it, it can break all the way. Not eating enough for your training makes it much more likely.",
+    action:"Stop running today. If it hurts to walk, don't put weight on that leg. See a doctor within a few days. Ask about an MRI, because a first X-ray misses most stress fractures.",
+    unordered:true,
+    steps:[
+      "Get medical care today: pain in the groin or the front of the hip, you can't put weight on the leg, or it hurts at rest.",
+      "See a sports or bone doctor quickly, because these places heal badly: the front of the shin, the top middle of the foot, the outer edge of the foot, the inner ankle bone, and the kneecap.",
+      "Don't hop on it to test it.",
+      "Healing takes 4 to 12 weeks, or longer. Go back to running only when a doctor says so.",
+      "Missed periods, often ill, always tired, or a second stress fracture: you may not be eating enough. Tell the doctor."
+    ],
+    goTitle:"Does one of these fit too? Tap it",
+    go:[
+      {label:"Pain in the groin or the front of the hip", id:"out_hip_bone"},
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"},
+      {label:"I can't put weight on it", id:"out_cant_use"}
+    ],
+    prevention:"Add distance slowly, and eat enough for your training.",
+    strength:"Strong. Family doctors' reviews (2011 and 2024) and orthopedic surgeons.",
+    checked:"2026-12-27",
+    source:{title:"Bone Stress Injuries: Diagnosis and Management", host:"American Family Physician (2024)", url:"https://www.aafp.org/pubs/afp/issues/2024/1200/bone-stress-injuries.html"},
+    moreSources:[
+      {title:"Stress Fractures", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/sports-injuries/stress-fractures"},
+      {title:"Stress Fractures: Diagnosis, Treatment, and Prevention", host:"American Family Physician (2011)", url:"https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"}
+    ]
   },
   'side-stitch':{
-    severity:'low', title:'Side Stitch',
-    symptoms:"Sharp, cramping pain under the ribcage, usually on one side, brought on by running.",
-    body:"Not fully settled in the research, but commonly linked to diaphragm irritation, running soon after eating, or shallow breathing patterns.",
-    action:"Slow down, take deeper breaths, and try pressing into the area or bending forward slightly. It usually resolves within a few minutes without stopping entirely.",
-    prevention:"Avoid large meals close to start time, and practice deeper diaphragmatic breathing during easy efforts.",
-    source:{title:"Trail and Ultra Running Injuries and How to Heal Up!", host:"Run Infinite", url:"https://runinfinite.com/common-trail-and-ultra-running-injuries/"}
+    severity:'low', title:"Side stitch",
+    symptoms:"Sharp or cramping pain at the side, just under the ribs. It comes while you run, and fades soon after you stop.",
+    body:"Nobody knows for sure what causes it. The best guess today is that the thin lining of the belly gets irritated. It is usually harmless, and about 1 in 5 runners get one in a race. Eating or drinking a lot before a run makes it more likely, above all sweet drinks.",
+    action:"Slow down, or stop until it is gone. Many people also press on the spot, bend forward, or breathe deeply. That may help, but it isn't proven.",
+    unordered:true,
+    steps:[
+      "It doesn't fade within a few minutes after you stop: it may be something else. Look at the buttons below.",
+      "Call 911: pressure in the chest, trouble breathing, faintness, or pain that spreads to the arm, back, neck, or jaw.",
+      "It comes back on most runs: see a doctor."
+    ],
+    goTitle:"It doesn't go away after I stop. Tap what fits",
+    go:[
+      {label:"Pressure in the chest, trouble breathing, or faint", id:"out_chest_cardiac"},
+      {label:"It hurts more when I breathe in", id:"out_lung_clot"},
+      {label:"Strong belly pain, or it keeps getting worse", id:"out_uncertain_pain"}
+    ],
+    prevention:"No big meal or drink in the 2 hours before a run. Take small sips while you run.",
+    strength:"Moderate. One large review (2015). What makes it go away has hardly been tested. The few minutes are our own limit.",
+    checked:"2026-12-27",
+    source:{title:"Exercise-Related Transient Abdominal Pain (ETAP)", host:"Sports Medicine (2015)", url:"https://doi.org/10.1007/s40279-014-0245-z"},
+    moreSources:[
+      {title:"Stomach ache", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/stomach-ache/"}
+    ]
   },
   rhabdomyolysis:{
     severity:'high', title:'Possible muscle breakdown: dark pee, very little pee, growing swelling, or extreme muscle pain',
@@ -722,17 +1395,37 @@ const OUTCOMES = {
     learn:[{name:"Let's Break It Down: Rhabdomyolysis in Ultramarathons", host:"iRunFar (2018)", url:"https://www.irunfar.com/break-it-down-exertional-rhabdomyolysis-in-ultramarathons"}]
   },
   doms:{
-    severity:'low', title:'Likely Normal Muscle Soreness',
-    symptoms:"General soreness and tightness in a muscle you worked hard, usually worst 24–48 hours after, without significant swelling, weakness, or dark urine.",
-    body:"Delayed Onset Muscle Soreness (DOMS) is the normal, expected result of muscle fibers adapting to a hard effort. Uncomfortable, but not dangerous — the muscles are rebuilding stronger.",
-    action:"Light movement, hydration, and time. It typically peaks around 24–48 hours and fades within a few days. If it's getting worse rather than better, is drastically more severe than past soreness, or you notice dark urine or real swelling, that's no longer just DOMS — treat it as possible rhabdomyolysis instead.",
-    source:{title:"Signs and Symptoms of Rhabdomyolysis", host:"CDC", url:"https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"}
+    severity:'low', title:"Normal muscle soreness",
+    symptoms:"The muscles that worked hard are sore, stiff, and tender on both sides. No big swelling, no real weakness, and your pee looks normal.",
+    body:"Hard or new effort, above all running downhill, makes tiny injuries in the muscle. Your body repairs them. It is uncomfortable, but not dangerous.",
+    action:"Keep moving gently: walk, swim, or cycle easily. Give it time. It starts 1 to 3 days after the effort, and is usually gone within 5 days.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department today: dark pee, big swelling, a very weak muscle, or pain that is far worse than you know it.",
+      "Sharp pain in one spot isn't normal soreness.",
+      "See a doctor: it gets worse, or it lasts longer than 5 days."
+    ],
+    go:[
+      {label:"Dark pee, swelling, or very bad pain", id:"rhabdomyolysis"},
+      {label:"Sharp pain in one spot on a bone", id:"stress-fracture"},
+      {label:"One leg is tight and hurts more and more", id:"out_compartment"}
+    ],
+    prevention:"Add downhill running and new exercises slowly.",
+    strength:"Good. Cleveland Clinic, the NHS in Scotland, and CDC for the danger signs.",
+    checked:"2026-12-27",
+    source:{title:"Delayed Onset Muscle Soreness (DOMS)", host:"Cleveland Clinic (2025)", url:"https://my.clevelandclinic.org/health/diseases/delayed-onset-muscle-soreness"},
+    moreSources:[
+      {title:"Pain and injuries after exercise", host:"NHS inform, Scotland (2024)", url:"https://nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/pain-and-injuries-after-exercise"},
+      {title:"Signs and Symptoms of Rhabdomyolysis", host:"CDC (2026)", url:"https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"}
+    ]
   },
   hot_spot_warning:{
     severity:'mid', title:'Possible Early Warning Sign',
     symptoms:"A hot, burning, or aching feeling under the skin — not a surface rub, and no fluid bubble — often before any sharp or specific pain has developed.",
     body:"A hot or burning feeling can be the first sign of a developing overuse injury — a muscle strain, tendon irritation, or early bone stress — before it becomes clearly painful. Catching it at this stage, before it turns into a defined injury, is worth taking seriously rather than pushing through.",
-    action:"Ease off that area now rather than continuing to load it. Rest, ice if it helps, and watch it closely over the next day. If it develops into sharp, specific, or worsening pain, come back through and describe what it's turned into.",
+    action:"Ease off that area now rather than continuing to load it. Rest, ice if it helps, and watch it closely over the next day. If it develops into sharp, specific, or worsening pain, come back here and answer the questions again. Hot, red, and swollen, or a fever: see a doctor today.",
+    strength:"Weak. We found no good source for this feeling as an early sign (Dec 27, 2026), so this is a careful rule, not a proven one.",
+    checked:"2026-12-27",
     source:{title:"Most Common Running Injuries", host:"Marathon Handbook", url:"https://marathonhandbook.com/most-common-running-injuries/"}
   },
   out_uncertain_pain:{
@@ -750,7 +1443,11 @@ const OUTCOMES = {
     strength:"Good for arms, legs, and belly (NHS). The lines for the back are NHS advice too. The line for a weak arm is standard medical advice.",
     checked:"2026-12-27",
     source:{title:"Sprains and strains", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sprains-and-strains/"},
-    moreSources:[{title:"Stomach ache", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/stomach-ache/"},{title:"Slipped disc", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/slipped-disc/"}]
+    moreSources:[{title:"Stomach ache", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/stomach-ache/"},{title:"Slipped disc", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/slipped-disc/"}],
+    go:[
+      {label:"Pressure in the chest, or a cold sweat", id:"out_chest_cardiac"},
+      {label:"One leg or arm is tight, and hurts more and more", id:"out_compartment"}
+    ]
   },
   out_chest_muscular:{
     severity:'mid', band:'Probably a muscle or rib. Be careful.', title:"Sharp chest pain in one spot that hurts when you press it",
@@ -771,6 +1468,7 @@ const OUTCOMES = {
     symptoms:"Pressure, squeezing, fullness, or tightness in the chest. You may also feel it, or only feel it, in an arm, your back, neck, jaw, or stomach. You may have trouble breathing, a cold sweat, or nausea, or feel faint. It may go away and come back.",
     body:"This can be a heart problem, and it can happen to fit people. In US marathons and half marathons from 2010 to 2023, narrowed heart arteries were the most common known cause when a runner's heart stopped. It may turn out to be something else, but only a medical check can tell.",
     action:"Stop moving. Sit or lie down. Call 911 or your local emergency number now, even if you aren't sure, and even if it eases when you rest. Tell someone near you what you feel. Go by ambulance if you can, because the crew can start treatment on the way.",
+    unordered:true,
     steps:[
       "Don't try to walk it off or finish the race.",
       "Stay with someone. If you're alone on a trail, call for help and make yourself easy to find.",
@@ -783,7 +1481,10 @@ const OUTCOMES = {
       {title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
       {title:"Cardiac Arrest During Long-Distance Running Races", host:"JAMA (2025), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/40159341/"}
     ],
-    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   }
 };
 
@@ -805,12 +1506,13 @@ const NODES = {
       {label:"Calf (back of lower leg)", next:'p_calf'},
       {label:"Ankle", next:'q_ankle'},
       {label:"Foot", next:'p_foot'},
+      {label:"On my skin", next:'sk_root'},
       {label:"More than one place / all over", next:'q_generic'}
     ]
   },
   // A heart problem can be felt only in the arm, back, neck, jaw, or stomach, so ask before treating it as a muscle.
   q_upper:{
-    text:"Do you also have any of these right now: pressure or tightness in your chest, more trouble breathing than your effort explains, a cold sweat, or feeling like you might pass out?",
+    text:"Do you also have any of these, now or whenever you work hard: pressure or tightness in your chest, more trouble breathing than your effort explains, a cold sweat, or feeling like you might pass out?",
     opts:[
       {label:"Yes, one or more of those", next:'out_chest_cardiac'},
       {label:"No, but one arm is suddenly weak or numb", next:'out_stroke'},
@@ -837,7 +1539,10 @@ const NODES = {
     opts:[
       {label:"Yes", next:'h_root'},
       {label:"No. I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
-      {label:"No, my head hurts or I feel dizzy or sick", next:'q1'},
+      {label:"No, my head hurts", next:'hd_root'},
+      {label:"No, it's my eyes", next:'e_root'},
+      {label:"No, it's a nosebleed", next:'out_nosebleed'},
+      {label:"No, I feel dizzy or sick", next:'q1'},
       {label:"No, it's my skin (burning, rubbing, or raw)", next:'q_friction'}
     ]
   },
@@ -880,6 +1585,7 @@ const NODES = {
   p_calf:{
     text:"Which one is closest?",
     opts:[
+      {label:"I felt a sudden pop, snap, or kick in the calf or heel", next:'achilles'},
       {label:"The pain keeps getting worse after I stopped. The leg feels tight or hard, or the foot tingles or is numb", next:'out_compartment'},
       {label:"One calf is swollen, warm, or sore to touch, and I didn't pull a muscle", next:'out_leg_clot'},
       {label:"It cramps, and the rest of me feels fine", next:'out_eamc'},
@@ -915,6 +1621,7 @@ const NODES = {
   p_foot:{
     text:"Is it on the bottom of your foot, or the top/front?",
     opts:[
+      {label:"My feet were cold or wet for hours, and are white, wrinkled, hard, or numb", next:'ft_cold'},
       {label:"Bottom of the foot", next:'p_foot_bottom'},
       {label:"Top of the foot, or the toes", next:'p_foot_top'}
     ]
@@ -1015,10 +1722,13 @@ const NODES = {
     ]
   },
   q5:{
-    text:"Are you shaky, and does this feel connected to not having fueled in a while?",
+    text:"Which one fits best?",
     opts:[
-      {label:"Yes, and I'm behind on fueling", next:'out_hypoglycemia'},
-      {label:"No clear connection to fueling", next:'out_uncertain'}
+      {label:"I'm shaky or weak, and I haven't eaten for a while", next:'out_hypoglycemia'},
+      {label:"I'm sick to my stomach, throwing up, or have diarrhea", next:'out_vomiting'},
+      {label:"My head hurts", next:'hd_root'},
+      {label:"Very thirsty, with a dry mouth and dark yellow pee", next:'out_dehydration'},
+      {label:"None of those", next:'out_uncertain'}
     ]
   },
   q_eac:{
@@ -1046,6 +1756,9 @@ const NODES = {
     opts:[
       {label:"Yes, that helps", next:'out_eac'},
       {label:"I feel hot, and I'm sweating a lot", next:'out_heat_exhaustion'},
+      {label:"No, I'm sick to my stomach, throwing up, or have diarrhea", next:'out_vomiting'},
+      {label:"No, my head hurts", next:'hd_root'},
+      {label:"No, I'm very thirsty, with a dry mouth and dark yellow pee", next:'out_dehydration'},
       {label:"No, I don't feel better", next:'out_uncertain'}
     ]
   },
@@ -1136,6 +1849,7 @@ const NODES = {
       {label:"A scorpion or a spider", next:'out_scorpion_spider'},
       {label:"Another sting, or I don't know what, and now there is trouble breathing, a tight throat, a swollen face, hives in other places, dizziness, belly cramps, or throwing up", next:'out_anaphylaxis'},
       {label:"A bee, wasp, or hornet, or I didn't see it. Only sore and swollen near the spot", next:'out_sting'},
+      {label:"A tick", next:'out_tick'},
       {label:"A dog, a bat, or another animal", next:'out_animal_bite'}
     ]
   },
@@ -1156,6 +1870,81 @@ const NODES = {
       {label:"No", next:'out_uncertain'}
     ]
   },
+  hd_root:{
+    text:"Do you (or they) have any of these?",
+    list:[
+      "The worst headache ever, or it came on in seconds",
+      "Confused, very sleepy, passed out, or had a seizure",
+      "Trouble speaking, seeing, or walking, or weak or numb on one side",
+      "A stiff neck, a fever, bright light that hurts, or a rash that doesn't fade when you press on it",
+      "Throwing up again and again"
+    ],
+    opts:[
+      {label:"Yes, at least one", next:'out_headache_danger'},
+      {label:"No, but I hit my head in the last 3 months", next:'out_headache_danger'},
+      {label:"No, and I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
+      {label:"No, but I drank a lot, or my hands or face are puffy", next:'out_hyponatremia'},
+      {label:"None of those", next:'out_headache'}
+    ]
+  },
+  e_root:{
+    text:"What is wrong with the eyes? Pick the first line that fits.",
+    opts:[
+      {label:"Both eyes hurt, water, and feel gritty, hours after sun on snow, sand, or water", next:'out_eye_sore'},
+      {label:"I see badly, and I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'out_alt_down'},
+      {label:"I suddenly can't see, there is a dark shadow or flashes, it hurts badly, or something is stuck in the eye", next:'out_eye_danger'},
+      {label:"One side of the face droops, one arm or leg is weak or numb, or the words come out wrong", next:'out_stroke'},
+      {label:"Everything looks white or foggy, late in a long run, with no pain", next:'out_eye_cloudy'},
+      {label:"It feels like sand in the eye, it got scratched, or it is sore from sun or snow", next:'out_eye_sore'},
+      {label:"I see things that aren't there", next:'out_hallucinations'},
+      {label:"Something else, or I'm not sure", next:'out_eye_danger'}
+    ]
+  },
+  bl_root:{
+    text:"Where is the blood coming from?",
+    opts:[
+      {label:"A wound. It spurts, keeps flowing, or something is stuck in it", next:'out_bleeding'},
+      {label:"The nose", next:'out_nosebleed'},
+      {label:"The ear or nose, after a hit to the head", next:'out_head_danger'},
+      {label:"A small cut or scrape", next:'out_trail_skin'},
+      {label:"My poop, or I threw up blood", next:'out_gut_bleed'},
+      {label:"My pee is red, brown, or like cola", next:'rhabdomyolysis'}
+    ]
+  },
+  g_root:{
+    text:"Pick the first line that fits.",
+    opts:[
+      {label:"Confused, very sleepy, or passed out", next:'out_emergency'},
+      {label:"Pressure in the chest, a cold sweat, or pain in the arm, back, neck, or jaw", next:'out_chest_cardiac'},
+      {label:"Blood in my poop or in what I threw up, or black poop", next:'out_gut_bleed'},
+      {label:"I drank a lot, or my hands or face are puffy", next:'out_hyponatremia'},
+      {label:"Hives, a swollen face, or trouble breathing, or it started soon after a sting, a new food, or a medicine", next:'out_anaphylaxis'},
+      {label:"I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
+      {label:"Strong belly pain is the main problem", next:'out_uncertain_pain'},
+      {label:"I feel hot", next:'out_heat_exhaustion'},
+      {label:"I just feel sick, throw up, or have diarrhea", next:'out_vomiting'}
+    ]
+  },
+  sk_root:{
+    text:"What does the skin look or feel like?",
+    opts:[
+      {label:"White, gray, hard, or numb from the cold", next:'out_frostbite'},
+      {label:"Feet are wet, white, and wrinkled, or were cold and wet for hours", next:'out_wet_feet'},
+      {label:"Burned by the sun", next:'out_sunburn'},
+      {label:"There is a tick in it", next:'out_tick'},
+      {label:"A bite or a sting", next:'bite_root'},
+      {label:"Itching or hives", next:'a_root'},
+      {label:"Rubbed, raw, or a blister", next:'q_friction'},
+      {label:"Cut or scraped", next:'out_trail_skin'}
+    ]
+  },
+  ft_cold:{
+    text:"Touch the skin. Which one fits?",
+    opts:[
+      {label:"Hard or waxy, white or gray, and numb, and it was freezing outside", next:'out_frostbite'},
+      {label:"Soft, wrinkled, swollen, or numb, and wet for hours", next:'out_wet_feet'}
+    ]
+  },
   storm_root:{
     text:"Was someone hit by lightning?",
     opts:[
@@ -1168,7 +1957,9 @@ const NODES = {
     opts:[
       {label:"My pee is, or was, brown, red, or the color of tea or cola", next:'rhabdomyolysis'},
       {label:"After a long effort, I pee very little, or I haven't peed for 12 hours", next:'rhabdomyolysis'},
-      {label:"There is blood in my poop, or my poop is black", next:'out_gut_bleed'}
+      {label:"There is blood in my poop, or my poop is black", next:'out_gut_bleed'},
+      {label:"Diarrhea with no blood", next:'out_vomiting'},
+      {label:"My pee is dark yellow, and I'm thirsty", next:'out_dehydration'}
     ]
   },
   c1:{
@@ -1198,6 +1989,11 @@ const DECISION_TREES = [
   { id:'storm', title:"Thunder or lightning", blurb:"What to do now, and what to do if someone is hit.", root:'storm_root' },
   { id:'bite', title:"Bitten or stung", blurb:"Snake, bee, scorpion, spider, or animal. Start here even if you didn't see what it was.", root:'bite_root' },
   { id:'allergy', title:"Allergic reaction, itching, hives, or swelling", blurb:"It can start with a sting, a food, a medicine, or the run itself. You may have no rash.", root:'a_root' },
+  { id:'bleeding', title:"Bleeding", blurb:"A wound, a nosebleed, or blood where it shouldn't be.", root:'bl_root' },
+  { id:'gut', title:"Throwing up, diarrhea, or a sick stomach", blurb:"Common in long races. A few causes are dangerous, so check them first.", root:'g_root' },
+  { id:'headache', title:"Headache", blurb:"Most are harmless. A few need help right away.", root:'hd_root' },
+  { id:'eyes', title:"Eyes hurt, or you can't see well", blurb:"Foggy sight late in a race, something in the eye, or sudden loss of sight.", root:'e_root' },
+  { id:'skin', title:"Something on your skin", blurb:"Cold and white, wet and wrinkled, sunburn, a tick, or a rub.", root:'sk_root' },
   { id:'toilet', title:"Pee or poop looks wrong", blurb:"Dark pee, no pee, or blood. These matter even if you feel fine.", root:'t_root' },
   { id:'cramping', title:"Muscle cramping", blurb:"Usually simple, but worth a quick check to make sure it isn't part of something bigger.", root:'c1' }
 ];
@@ -1205,9 +2001,10 @@ const DECISION_TREES = [
 // Same shared OUTCOMES data, reachable directly by name for anyone who
 // already knows what it's called and just wants to jump straight there.
 const DIRECT_INDEX = [
-  'out_emergency','out_chest_cardiac','out_hypothermia','out_hyponatremia','out_heat_exhaustion',
+  'out_emergency','out_heat_stroke','out_bleeding','out_chest_cardiac','out_hypothermia','out_hyponatremia','out_heat_exhaustion',
   'out_anaphylaxis','out_head_danger','out_concussion','out_faint_effort','out_effort_warning','out_lung_clot','out_leg_clot',
   'out_alt_down','out_alt_mild','out_stroke','out_lightning','out_lightning_strike','out_snake_bite','out_scorpion_spider','out_sting','out_animal_bite','out_asthma','out_gut_bleed','out_hip_bone','out_compartment','out_ankle_sprain',
+  'out_headache_danger','out_headache','out_eye_danger','out_eye_cloudy','out_eye_sore','out_nosebleed','out_vomiting','out_dehydration','out_frostbite','out_wet_feet','out_tick','out_sunburn',
   'blisters','chafing','black-toenails','bruised-ball-of-foot','it-band','plantar-fasciitis',
   'shin-splints','achilles','runners-knee','stress-fracture','side-stitch',
   'rhabdomyolysis','doms','hot_spot_warning'

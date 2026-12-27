@@ -17,6 +17,7 @@ Object.assign(OUTCOMES, {
     symptoms:"The water is above your knees, it is fast, brown, or very cold, you hear rocks rolling, or you already tried and had to turn back.",
     body:"Fast water knocks people down at knee height, and cold water can take your muscle control within 10 minutes. Rivers rise after rain and on warm days when snow melts.",
     action:"Don't cross if the water is too high, too fast, or too cold. If you tried and turned back, don't try again now. Go back, take another way, or wait. It is better to miss a cutoff, or to spend a night out, than to be swept away. This is true even if a friend on the other side needs help.",
+    unordered:true,
     steps:[
       "Trapped by water, or someone was swept away: call 911 now. Don't go in after them.",
       "Test the speed: throw in a stick, and walk beside it. If you can't keep up at a walk, don't cross.",
@@ -29,13 +30,17 @@ Object.assign(OUTCOMES, {
     strength:"Good. National Park Service advice for Alaska rivers. The lines about brown water, fallen trees, agreeing as a group, not trying again, and not standing up are common advice. Floating with your feet downstream comes from Yosemite National Park, and not going in after someone from the Red Cross.",
     checked:"2026-12-27",
     source:{title:"Safe River Crossings", host:"National Park Service (2024)", url:"https://home.nps.gov/articles/safe-river-crossings.htm"},
-    moreSources:[{title:"Public Information Statement: cold water", host:"National Weather Service, Gray, Maine (2019)", url:"https://www.weather.gov/gyx/HazardOfColdWaterActivities"},{title:"Water Safety", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"},{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"}]
+    moreSources:[{title:"Public Information Statement: cold water", host:"National Weather Service, Gray, Maine (2019)", url:"https://www.weather.gov/gyx/HazardOfColdWaterActivities"},{title:"Water Safety", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"},{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"}],
+    go:[
+      {label:"Someone was swept away, or I'm trapped", id:"out_emergency_water"}
+    ]
   },
   out_overdue:{
     severity:'high', band:"Don't wait", title:"Someone hasn't come back: when and how to call 911",
     symptoms:"A runner or hiker is late, doesn't answer, and you are worried. Above all if it's dark or cold, if they have no phone, or if they are ill or alone.",
     body:"You don't have to wait 24 hours. Searchers would rather be called too early than too late. A person who is hurt or lost gets cold quickly at night.",
     action:"Take five minutes to call and text them, call anyone who was with them, and check any shared location. Then call 911 now if it's dark or soon will be, the weather is bad, they are ill, hurt, or a child, or they are two hours or more late. Calling from somewhere else? Ask for the sheriff or police of the county where they went. You don't have to be sure.",
+    unordered:true,
     steps:[
       "Only a little late, in daylight, with no other worry: check for the car at the trailhead, and set a time to call. Make it at least two hours before dark.",
       "Have this ready: name, age, health problems, medicines, and how much experience they have.",
@@ -56,6 +61,7 @@ Object.assign(OUTCOMES, {
     symptoms:"New avalanches nearby. Cracks that shoot across the snow. A \"whumpf\" sound, or snow that drops under you. A lot of new snow, rain on snow, strong wind, or fast warming.",
     body:"Any one of these means that the snow can slide today. Avalanches start on slopes steeper than about 30 degrees. They can also hit you on flat ground below such a slope. Trees don't make a slope safe.",
     action:"See even one of these signs, or the forecast says High or Extreme: stay off every slope steeper than 30 degrees, and don't walk or stop below one. Turn around. If the way back goes under a steep slope, take another way over gentle ground.",
+    unordered:true,
     steps:[
       "Before you go, read the avalanche forecast for your area at avalanche.org.",
       "High means that people are very likely to set off an avalanche. In 2021, four skiers died in Utah in a place that seemed safer because it was less steep.",
@@ -92,13 +98,18 @@ Object.assign(OUTCOMES, {
     checked:"2026-12-27",
     source:{title:"Companion Rescue", host:"Avalanche.org (2022)", url:"https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/"},
     moreSources:[{title:"Spot Probing", host:"Avalanche.org", url:"https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/probing/spot-probing/"},{title:"Avalanche accident: companion rescue (2026)", host:"WSL Institute for Snow and Avalanche Research SLF, Switzerland", url:"https://www.slf.ch/fileadmin/user_upload/SLF/Lawinen/Lawinenkunde_und_Praevention/KAT/2026_KAT_Merkblatt_Lawinenunfall_EN.pdf"},{title:"What Is New in Altitude- and Cold-Related Illnesses of Travel: Appraisal and Summary of the Updated Guidelines from the Wilderness Medical Society", host:"International Journal of Environmental Research and Public Health (2025)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11855094/"},{title:"Be Prepared for an Avalanche", host:"Ready.gov (2021)", url:"https://www.ready.gov/sites/default/files/2021-01/ready_avalanche_info-sheet.pdf"}],
-    learn:[{name:"Find an avalanche safety class", host:"Avalanche.org", url:"https://avalanche.org/"},{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Find an avalanche safety class", host:"Avalanche.org", url:"https://avalanche.org/"},{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_emergency_water:{
     severity:'high', band:'Call 911 now', title:"Someone was swept away, or you are trapped by water",
     symptoms:"A person is in fast water, or you can't get out because water is on both sides.",
     body:"People who go in to help often drown too. Cold water can take a person's muscle control within 10 minutes.",
     action:"Call 911 now, and say exactly where you are. Don't go in after them.",
+    unordered:true,
     steps:[
       "Reach with a pole or a branch, or throw a rope or anything that floats. Lie down when you reach out. Never tie the rope to yourself.",
       "One person moves downstream on safe ground and keeps the swimmer in sight. Another stands still and points at them.",
@@ -113,13 +124,18 @@ Object.assign(OUTCOMES, {
     checked:"2026-12-27",
     source:{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"},
     moreSources:[{title:"CPR with rescue breaths vital to resuscitation after drowning", host:"American Heart Association (2024)", url:"https://www.heart.org/en/news/2024/11/12/cpr-with-rescue-breaths-vital-to-resuscitation-after-drowning"},{title:"Public Information Statement: cold water", host:"National Weather Service, Gray, Maine (2019)", url:"https://www.weather.gov/gyx/HazardOfColdWaterActivities"},{title:"Water Safety", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"}],
-    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_lost:{
     sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','trekking'],
     severity:'mid', band:'Stop and reset', title:"Lost or off course: stop, stay calm, and think",
     body:"You can get lost even on a marked course. Hurrying on can make it worse. Searchers find you faster if you stay in one place.",
     action:"Stop. Drink, eat, and look around before you move. Go back only as far as the last marker you're sure of. If it's getting dark, or you are hurt, very tired, or not sure of the way, stay where you are and call 911 now. Don't wait until your phone or your light is empty.",
+    unordered:true,
     steps:[
       "After dark, stay put until daylight. Moving in the dark, you can fall or get more lost.",
       "Get out of the wind. Put on every layer. Sit on your pack or on branches, not on the ground.",
@@ -132,12 +148,17 @@ Object.assign(OUTCOMES, {
     strength:"Good for staying put (US Forest Service) and for what to do while you wait (Washington Trails Association). Calling without your own signal comes from the FCC. The battery tips are common rescue advice.",
     checked:"2026-12-27",
     moreSources:[{title:"If You Get Lost", host:"US Forest Service", url:"https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"},{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"},{title:"Text to 911: What You Need to Know", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"},{title:"Wireless 911 Service", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/wireless-911-service"}],
-    source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"}
+    source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"},
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"I'm hurt, ill, or can't go on", id:"out_get_help"}
+    ]
   },
   out_cold:{
     severity:'mid', band:'Act now, while you still can', title:"Getting cold or wet: get out of the wind, layer up, and go down",
     body:"Wet clothes and wind can make you dangerously cold in a short time, even in summer. The first signs are shivering, clumsy hands, and getting quiet or grumpy. Stumbling or mumbling means that the cold has reached your brain. That is already an emergency. In a review of trail running deaths in news reports (2025), cold weather was the most common outside cause.",
     action:"Get out of the wind now. Put on every dry layer you have, with something waterproof on top. Eat. If you still walk and talk normally and you know the way, keep moving, away from high or open ground, to the nearest shelter, aid station, or road. If you stumble, mumble, aren't sure of the way, or can't get warm, stop and call 911 now. Don't wait until you feel worse.",
+    unordered:true,
     steps:[
       "You were under water, and you cough or are short of breath? Get to a hospital, even if you feel better.",
       "Wet and cold, with no rain or wind layer, and high ground ahead: don't go up. Turn back or go down.",
@@ -154,7 +175,12 @@ Object.assign(OUTCOMES, {
     moreSources:[
       {title:"Trail Running Safety: A Review of Serious Adverse Events Reported in Online News Articles", host:"Wilderness & Environmental Medicine (2025)", url:"https://repository.up.ac.za/server/api/core/bitstreams/55430fce-09b0-4fba-b86d-6b3e0fef1d94/content"}
     ],
-    learn:[{name:"How To Avoid, Recognize and Treat Hypothermia", host:"Washington Trails Association", url:"https://www.wta.org/go-outside/trail-smarts/how-to/how-to-avoid-prevent-and-recognize-hypothermia"}]
+    learn:[{name:"How To Avoid, Recognize and Treat Hypothermia", host:"Washington Trails Association", url:"https://www.wta.org/go-outside/trail-smarts/how-to/how-to-avoid-prevent-and-recognize-hypothermia"}],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"Skin is white, hard, or numb", id:"out_frostbite"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ]
   },
   out_fuel_plan:{
     prerace:true,
@@ -190,6 +216,7 @@ Object.assign(OUTCOMES, {
     symptoms:"You can't walk out, or it isn't safe to try. You may be alone.",
     body:"Help can take hours outdoors. The earlier you call, the better, even if you aren't sure that it's bad enough. The two things that matter most are staying warm and being easy to find.",
     action:"Call 911 now, and say where you are first. No signal: try 911 anyway, because any phone company's network must carry the call. If the call fails, try a text to 911, or the satellite SOS on your phone, watch, or tracker.",
+    unordered:true,
     steps:[
       "Bleeding a lot: press hard with a clean cloth, and don't let go. If an arm or leg still bleeds heavily, use a tourniquet if there is one, 2 to 3 inches from the wound, on the side toward the body, not on a joint. Don't loosen it.",
       "Cold or wet, but you walk and talk normally and know the way? Keep moving down, out of the wind, toward people. Ill high in the mountains? Go down.",
@@ -207,7 +234,12 @@ Object.assign(OUTCOMES, {
     strength:"Good. The FCC on calling without your own signal, and rescue groups and the National Park Service on waiting for help. The bleeding line comes from the Red Cross. The lines about moving on when cold, trying a more open spot, races, and the battery are common advice.",
     checked:"2026-12-27",
     source:{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"},
-    moreSources:[{title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},{title:"Wireless 911 Service", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/wireless-911-service"},{title:"Text to 911: What You Need to Know", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"},{title:"Wilderness Safety", host:"Yosemite National Park, National Park Service", url:"https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm"}]
+    moreSources:[{title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},{title:"Wireless 911 Service", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/wireless-911-service"},{title:"Text to 911: What You Need to Know", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"},{title:"Wilderness Safety", host:"Yosemite National Park, National Park Service", url:"https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm"}],
+    go:[
+      {label:"Bleeding a lot", id:"out_bleeding"},
+      {label:"Lost", id:"out_lost"},
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"}
+    ]
   },
   out_exit_plan:{
     sports:['ultra','trail-run','road-run','tri','road-bike','gravel','mtb','sky','skimo'],
@@ -215,7 +247,10 @@ Object.assign(OUTCOMES, {
     severity:'low', title:"Stopping early: how to leave the course safely",
     body:"In the same 2022 South African marathon, most runners who didn't finish (63% of those surveyed) hiked back to the nearest aid station, and 19% were then taken out by shuttle (Maleka and colleagues, 2026). Knowing your exit points ahead of time makes a stop safer.",
     action:"Stopping now: go to the nearest aid station or road, and tell race staff that you are out, so that nobody searches for you. Hurt, ill, cold, or can't go on: call 911. For next time: before race day, mark the aid stations and the nearest road or exit on your route. Tell your crew or a friend your exit plan and check-in times. If you want to stop, head to the nearest aid station rather than pushing further along the course.",
-    source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"}
+    source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"},
+    go:[
+      {label:"I'm hurt, ill, cold, or can't go on", id:"out_get_help"}
+    ]
   }
 });
 
@@ -247,6 +282,8 @@ Object.assign(NODES, {
     text:"Are you (or they) confused, very sleepy, stumbling, mumbling, or not able to walk? Or has the shivering stopped while still cold?",
     opts:[
       {label:"Yes", next:'out_hypothermia'},
+      {label:"No, but some skin is white, gray, hard, or numb", next:'out_frostbite'},
+      {label:"No, but my feet have been wet for hours", next:'out_wet_feet'},
       {label:"No. Cold, wet, shivering, or clumsy hands, but thinking clearly and able to walk", next:'out_cold'}
     ]
   },
@@ -256,6 +293,8 @@ Object.assign(NODES, {
       {label:"Confused, very drowsy, or acting strangely", next:'out_emergency'},
       {label:"I drank a lot (it counts even if I still feel thirsty), and I feel sick, shaky, dizzy, bloated, or puffy", next:'out_hyponatremia'},
       {label:"Hot and flushed, sweating heavily, but thinking clearly", next:'out_heat_exhaustion'},
+      {label:"Very thirsty, with a dry mouth and dark yellow pee, and not puffy", next:'out_dehydration'},
+      {label:"Sick to my stomach, throwing up, or diarrhea", next:'g_root'},
       {label:"I haven't been eating regularly", next:'out_fuel_plan'}
     ]
   },

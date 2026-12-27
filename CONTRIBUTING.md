@@ -28,7 +28,8 @@ To suggest something new (a question, an outcome, a whole category), open a new 
 Content lives in `data/physical.js`, `data/mental.js`, `data/gear.js` and `data/training.js`.
 
 - `OUTCOMES`: keyed by id. Fields: `severity` (`low` | `mid` | `high`), optional `band` (the label above the outcome), `title`, optional `symptoms`, `body`, `action`, optional `prevention`, `source` (`title`, `host`, `url`).
-  - `steps`: a list. A plain text is a numbered step. `{when, do}` is one of several cases, shown as a bullet with `when` in bold. `stepsTitle` changes the heading.
+  - `steps`: a list. A plain text is a numbered step. `{when, do}` is one of several cases, shown as a bullet with `when` in bold. `stepsTitle` changes the heading. `unordered:true` gives plain bullets, for tips and warnings that have no order.
+  - `go`: buttons to pages that may fit better or also fit (`{label, id}`). `id` is an answer page, or the first question of a topic. `goTitle` changes the heading.
   - `moreSources`: more sources, same fields as `source`.
   - `learn`: links that teach a skill (`name`, `host`, `url`), only from organizations that write the guidance or a clinician. A teaching link is never the source of a claim.
   - `strength`: one or two sentences on how good the evidence is. Say here what is only common practice or our own rule.
