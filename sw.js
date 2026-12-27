@@ -5,7 +5,7 @@
    Bump CACHE_VERSION whenever index.html or any shell file changes so
    returning users pick up the new content. */
 
-const CACHE_VERSION = 'tk-v46';
+const CACHE_VERSION = 'tk-v47';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const NETWORK_TIMEOUT_MS = 3000;
@@ -76,7 +76,8 @@ self.addEventListener('fetch', (event) => {
         const copy = res.clone();
         caches.open(RUNTIME_CACHE).then((c) => c.put(request, copy));
       }
-      return res;
+      // If the site itself is down (an error from the server), use the saved copy, not the error page.
+      return res && res.status >= 500 ? null : res;
     });
     const fromCache = () => caches.match(request, { ignoreSearch: true }).then((cached) =>
       cached || (request.mode === 'navigate' ? caches.match('./index.html', { ignoreSearch: true }) : Response.error())

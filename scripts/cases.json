@@ -105,7 +105,7 @@
       "out_chest_cardiac"
     ],
     "before": "helped",
-    "now": "helped"
+    "now": "not-app"
   },
   {
     "id": "hypothermia-gansu-100k",
@@ -254,12 +254,11 @@
     "using_the_app": "someone with them",
     "knew": "Three hikers hit by lightning. One did not respond and breathed slowly. The storm went on.",
     "path": [
-      "q1",
-      "out_emergency"
+      "storm_root",
+      "out_lightning_strike"
     ],
     "before": "partly",
-    "now": "partly",
-    "missing": "lightning"
+    "now": "not-app"
   },
   {
     "id": "head-injury-creek-slip-moved",
@@ -301,11 +300,10 @@
     "knew": "A runner without a phone was not back 12 hours later, after dark. Seen from home.",
     "path": [
       "gl_root",
-      "out_lost"
+      "out_overdue"
     ],
     "before": "missed",
-    "now": "missed",
-    "missing": "someone who has not come back"
+    "now": "helped"
   },
   {
     "id": "anaphylaxis-jogging-after-seafood",
@@ -331,12 +329,11 @@
     "using_the_app": "someone with them",
     "knew": "High avalanche danger was forecast, and fresh avalanches were in view before the climb.",
     "path": [
-      "sb_root",
-      "out_sb_plan"
+      "av_root",
+      "out_avalanche_avoid"
     ],
     "before": "missed",
-    "now": "missed",
-    "missing": "avalanche danger"
+    "now": "helped"
   },
   {
     "id": "rattlesnake-bite-ridge-run",
@@ -347,13 +344,11 @@
     "using_the_app": "the athlete",
     "knew": "Sudden sharp pain in the leg on a ridge, blamed on a cactus. Then tingling in the face and hands.",
     "path": [
-      "loc_root",
-      "q_generic",
-      "out_uncertain_pain"
+      "bite_root",
+      "out_snake_bite"
     ],
     "before": "missed",
-    "now": "missed",
-    "missing": "snake bites"
+    "now": "not-app"
   },
   {
     "id": "sickling-training-run-collapse",
@@ -379,11 +374,10 @@
     "using_the_app": "someone with them",
     "knew": "Two tries to cross a fast stream had failed.",
     "path": [
-      "gl_root",
-      "out_exit_plan"
+      "river_root",
+      "out_river"
     ],
     "before": "missed",
-    "now": "missed",
-    "missing": "river crossings"
+    "now": "helped"
   }
 ]

@@ -42,7 +42,9 @@ How content is chosen, sourced, and reviewed is in [METHODOLOGY.md](METHODOLOGY.
 ## Offline and updates
 
 - `sw.js` precaches the app shell and the data files on install.
-- The app's own files (pages, scripts, styles, content) use **network-first**. If the network doesn't answer within 3 seconds, or there is no signal, users get the last cached copy.
+- The app's own files (pages, scripts, styles, content) use **network-first**. If the network doesn't answer within 3 seconds, or there is no signal, or the server answers with an error, users get the last cached copy.
+- The first visit needs a signal. The home page says whether the app is saved on the phone and how to prepare for a trip (`offlineHelp` and `checkOffline` in `app.js`).
+- Source links, videos, and Suggest open other sites, so they need a signal.
 - Google Fonts use **cache-first**.
 - `CACHE_VERSION` is bumped when shell files change, so old caches are cleared. A new content file must also be added to `SHELL_ASSETS`, or it isn't there offline.
 - The install is a PWA (`manifest.json`). iPhone: Share, then Add to Home Screen. Android: install prompt or the APK (see ANDROID.md).
@@ -224,6 +226,8 @@ classDiagram
 - Every tree has a category.
 - Every path through every tree renders without errors.
 - Every accident case in `scripts/cases.json` can still be walked to an answer (see METHODOLOGY).
+
+`scripts/check-offline.js` checks that every file loads with no network (run `node build-site.mjs` first).
 
 ## Hosting
 

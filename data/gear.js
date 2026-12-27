@@ -2,7 +2,7 @@
    Every outcome cites a source. Keep ids stable when editing.
    To suggest a change, open contribute.html. */
 
-const GEAR_IDS = new Set(['start-bike','sbb_root','out_sb_bike','out_sb_run','out_sb_plan','out_sb_essentials','sb_root','start-backcountry','out_blue_bag_where','out_water_treat','out_filter_sawyer','out_filter_platypus','out_filter_general','out_catholes','out_waste_bag','gs_root','gear-sanitation','out_lost','out_cold','out_fuel_plan','out_fuel_ultra','out_pacing_early','out_exit_plan','gl_root','gc_root','gf_root','gp_root','gx_root']);
+const GEAR_IDS = new Set(['start-bike','sbb_root','out_sb_bike','out_sb_run','out_sb_plan','out_sb_essentials','sb_root','start-backcountry','out_blue_bag_where','out_water_treat','out_filter_sawyer','out_filter_platypus','out_filter_general','out_catholes','out_waste_bag','gs_root','gear-sanitation','river_root','out_river','out_emergency_water','out_overdue','av_root','out_avalanche_avoid','out_avalanche_buried','gear-storm','gear-river','gear-avalanche','out_get_help','out_lost','out_cold','out_fuel_plan','out_fuel_ultra','out_pacing_early','out_exit_plan','gl_root','gc_root','gf_root','gp_root','gx_root']);
 
 Object.assign(OUTCOMES, {
   out_fuel_ultra:{
@@ -12,11 +12,126 @@ Object.assign(OUTCOMES, {
     action:"Set a schedule for eating, not a feel-based one. Start near the low end of the range for your effort and build up only if your stomach handles it. Practice the amount and the foods you plan to use on your long training runs, so race day has no surprises.",
     source:{title:"International Society of Sports Nutrition Position Stand: nutritional considerations for single-stage ultra-marathon training and racing", host:"Journal of the International Society of Sports Nutrition (2019), doi:10.1186/s12970-019-0312-9", url:"https://doi.org/10.1186/s12970-019-0312-9"}
   },
+  out_river:{
+    severity:'high', band:"Don't cross if you aren't sure", title:"Water across your way: when not to cross",
+    symptoms:"The water is above your knees, it is fast, brown, or very cold, you hear rocks rolling, or you already tried and had to turn back.",
+    body:"Fast water knocks people down at knee height, and cold water can take your muscle control within 10 minutes. Rivers rise after rain and on warm days when snow melts.",
+    action:"Don't cross if the water is too high, too fast, or too cold. If you tried and turned back, don't try again now. Go back, take another way, or wait. It is better to miss a cutoff, or to spend a night out, than to be swept away. This is true even if a friend on the other side needs help.",
+    steps:[
+      "Trapped by water, or someone was swept away: call 911 now. Don't go in after them.",
+      "Test the speed: throw in a stick, and walk beside it. If you can't keep up at a walk, don't cross.",
+      "Water often drops overnight. Early morning is the best time for streams fed by snow or ice. After rain, wait until the level goes down.",
+      "Never cross above rapids, a waterfall, or trees lying in the water.",
+      "If you do cross: choose a straight, wide, shallow place. Undo the hip and chest straps of your pack. Keep your shoes on. Face upstream, use a pole, and cross at a slight angle downstream. Keep two points on the ground.",
+      "Agree first who turns back and when. Anyone can say no for the whole group.",
+      "If you fall in: get out of your pack at once. Float on your back with your feet pointing downstream, and work toward the bank. Don't try to stand up in fast water."
+    ],
+    strength:"Good. National Park Service advice for Alaska rivers. The lines about brown water, fallen trees, agreeing as a group, not trying again, and not standing up are common advice. Floating with your feet downstream comes from Yosemite National Park, and not going in after someone from the Red Cross.",
+    checked:"2026-12-27",
+    source:{title:"Safe River Crossings", host:"National Park Service (2024)", url:"https://home.nps.gov/articles/safe-river-crossings.htm"},
+    moreSources:[{title:"Public Information Statement: cold water", host:"National Weather Service, Gray, Maine (2019)", url:"https://www.weather.gov/gyx/HazardOfColdWaterActivities"},{title:"Water Safety", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"},{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"}]
+  },
+  out_overdue:{
+    severity:'high', band:"Don't wait", title:"Someone hasn't come back: when and how to call 911",
+    symptoms:"A runner or hiker is late, doesn't answer, and you are worried. Above all if it's dark or cold, if they have no phone, or if they are ill or alone.",
+    body:"You don't have to wait 24 hours. Searchers would rather be called too early than too late. A person who is hurt or lost gets cold quickly at night.",
+    action:"Take five minutes to call and text them, call anyone who was with them, and check any shared location. Then call 911 now if it's dark or soon will be, the weather is bad, they are ill, hurt, or a child, or they are two hours or more late. Calling from somewhere else? Ask for the sheriff or police of the county where they went. You don't have to be sure.",
+    steps:[
+      "Only a little late, in daylight, with no other worry: check for the car at the trailhead, and set a time to call. Make it at least two hours before dark.",
+      "Have this ready: name, age, health problems, medicines, and how much experience they have.",
+      "Where they planned to go, where they parked, and when they left. Car model, color, and plate.",
+      "What they wear and carry: colors, shoes, light, phone, food, and warm clothes. Find a recent photo.",
+      "If you go to the trailhead, look for the car and tell 911 what you see. Don't start your own search or touch anything unless 911 tells you to.",
+      "Keep your phone free and charged. If they come back, call 911 again and say so."
+    ],
+    prevention:"Before every run alone, tell someone your route, your car, and a time. Agree: \"If you haven't heard from me by then, call 911.\"",
+    strength:"Good. Advice from public safety offices and a trail association. One sheriff's page sends adults who aren't at risk to a non-emergency number. Someone overdue outdoors may be in danger, so we say 911. Two hours late, and two hours before dark, are our own rules. We found no study on how long to wait (Dec 27, 2026).",
+    checked:"2026-12-27",
+    source:{title:"Wilderness Search & Rescue", host:"North Carolina Department of Public Safety", url:"https://www.ncdps.gov/our-organization/emergency-management/em-operations/em-resources/search-rescue/wilderness-search"},
+    moreSources:[{title:"Missing Persons", host:"Larimer County Sheriff, Colorado", url:"https://larimer.gov/sheriff/services/information/missing-persons"},{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"}]
+  },
+  out_avalanche_avoid:{
+    sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','climbing','trekking','snowshoe'],
+    severity:'high', band:'Turn around', title:"Steep snow above or below you: when to turn around",
+    symptoms:"New avalanches nearby. Cracks that shoot across the snow. A \"whumpf\" sound, or snow that drops under you. A lot of new snow, rain on snow, strong wind, or fast warming.",
+    body:"Any one of these means that the snow can slide today. Avalanches start on slopes steeper than about 30 degrees. They can also hit you on flat ground below such a slope. Trees don't make a slope safe.",
+    action:"See even one of these signs, or the forecast says High or Extreme: stay off every slope steeper than 30 degrees, and don't walk or stop below one. Turn around. If the way back goes under a steep slope, take another way over gentle ground.",
+    steps:[
+      "Before you go, read the avalanche forecast for your area at avalanche.org.",
+      "High means that people are very likely to set off an avalanche. In 2021, four skiers died in Utah in a place that seemed safer because it was less steep.",
+      "Considerable is dangerous too. Without avalanche training, stay off steep snow on those days as well.",
+      "Measure the slope with a phone app or an inclinometer. Not sure, or close to 30 degrees? Treat it as too steep.",
+      "Everyone in the group can say no, and no one has to explain it.",
+      "No beacon, probe, shovel, and training in the group: stay out of avalanche terrain."
+    ],
+    strength:"Strong. Avalanche.org and Ready.gov agree on the signs and the 30 degrees. The advice for Considerable days is our own cautious rule.",
+    checked:"2026-12-27",
+    source:{title:"Recognize Red Flags", host:"Avalanche.org", url:"https://avalanche.org/avalanche-tutorial/red-flags.php"},
+    moreSources:[{title:"Identify Terrain", host:"Avalanche.org", url:"https://avalanche.org/avalanche-tutorial/avalanche-terrain.php"},{title:"High Danger (Level 4)", host:"Avalanche.org", url:"https://avalanche.org/avalanche-encyclopedia/human/resources/north-american-public-avalanche-danger-scale/high-danger-level-4/"},{title:"Be Prepared for an Avalanche", host:"Ready.gov (2021)", url:"https://www.ready.gov/sites/default/files/2021-01/ready_avalanche_info-sheet.pdf"},{title:"Slab Triggered While Skinning - Perceived 'Safer' Area", host:"American Alpine Club accident report", url:"https://americanalpineclub.org/publications/accidents/slab-triggered-while-skinning-perceived-safer-area/"}]
+  },
+  out_avalanche_buried:{
+    sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','climbing','trekking','snowshoe'],
+    severity:'high', band:'Search now', title:"Someone is buried by an avalanche: search now",
+    body:"Most people who are buried have less than 15 minutes of air. You are their best chance, because rescue teams take longer than that.",
+    action:"Check that no more snow is coming. Then start to search at once. If there are enough of you, one person calls 911 or sends an SOS while the others search. If you are alone, a call must not slow down the search.",
+    steps:[
+      "Everyone with a beacon: switch it from send to search now, also people who only stand and watch.",
+      "Look at the last place where you saw them. Search downhill from there.",
+      "A hand or a foot: dig there at once. A pole, a glove, or a pack: leave it as a marker, and search around it and below it.",
+      "Follow the beacon signal, then probe until you hit something. Leave the probe in.",
+      "No beacon signal: push probes, poles, or branches in around anything you found, then where snow piled up: above trees and rocks, in dips, and at the bottom. No shovel: use hands, a pack, or a board.",
+      "Dig fast, starting downhill of the probe, in toward the person.",
+      "Free the head and chest first. Clear snow out of the mouth and nose.",
+      "Not breathing normally: start CPR, with rescue breaths if you know how.",
+      "Breathing: keep them flat and warm, and use the page called \"Dangerously cold\". Go to the next person if more are missing.",
+      "Not responding but breathing, or throwing up: roll them gently onto their side, still lying level.",
+      "Keep phones about 30 feet (10 m) away from a beacon that is searching.",
+      "No phone signal: use the page called \"Hurt, ill, or can't go on\"."
+    ],
+    strength:"Strong for searching at once. Sources differ on when to call: Ready.gov says call first, and wilderness doctors say that the call must not slow down the search. Where to push probes in comes from Avalanche.org. Using poles, branches, or hands is common advice for people without the gear.",
+    checked:"2026-12-27",
+    source:{title:"Companion Rescue", host:"Avalanche.org (2022)", url:"https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/"},
+    moreSources:[{title:"Spot Probing", host:"Avalanche.org", url:"https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/probing/spot-probing/"},{title:"Avalanche accident: companion rescue (2026)", host:"WSL Institute for Snow and Avalanche Research SLF, Switzerland", url:"https://www.slf.ch/fileadmin/user_upload/SLF/Lawinen/Lawinenkunde_und_Praevention/KAT/2026_KAT_Merkblatt_Lawinenunfall_EN.pdf"},{title:"What Is New in Altitude- and Cold-Related Illnesses of Travel: Appraisal and Summary of the Updated Guidelines from the Wilderness Medical Society", host:"International Journal of Environmental Research and Public Health (2025)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11855094/"},{title:"Be Prepared for an Avalanche", host:"Ready.gov (2021)", url:"https://www.ready.gov/sites/default/files/2021-01/ready_avalanche_info-sheet.pdf"}],
+    learn:[{name:"Find an avalanche safety class", host:"Avalanche.org", url:"https://avalanche.org/"},{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
+  out_emergency_water:{
+    severity:'high', band:'Call 911 now', title:"Someone was swept away, or you are trapped by water",
+    symptoms:"A person is in fast water, or you can't get out because water is on both sides.",
+    body:"People who go in to help often drown too. Cold water can take a person's muscle control within 10 minutes.",
+    action:"Call 911 now, and say exactly where you are. Don't go in after them.",
+    steps:[
+      "Reach with a pole or a branch, or throw a rope or anything that floats. Lie down when you reach out. Never tie the rope to yourself.",
+      "One person moves downstream on safe ground and keeps the swimmer in sight. Another stands still and points at them.",
+      "Shout to them: \"Get out of your pack. On your back, feet first.\"",
+      "Out of the water and not breathing normally: start CPR. If you were trained, begin with 2 rescue breaths. If not, push hard and fast in the center of the chest. Alone, and nobody has called yet: give 2 minutes of care first, then call 911.",
+      "Out of the water and breathing: get them out of the wind, and wrap them up over their wet clothes. Take wet clothes off only inside a warm place. Confused or very sleepy: use the page called \"Dangerously cold\".",
+      "Coughing or short of breath after being under water: they need a hospital, even if they feel better.",
+      "Trapped between rivers: go to the highest dry ground. Stay warm and wait. Water often drops overnight, but it can still rise first. Watch it, and move higher if it does.",
+      "No phone signal: use the page called \"Hurt, ill, or can't go on\"."
+    ],
+    strength:"Standard water rescue rules: reach or throw, don't go. The Red Cross and the National Park Service give the parts about not going in and floating on your back. The rest is common rescue advice.",
+    checked:"2026-12-27",
+    source:{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"},
+    moreSources:[{title:"CPR with rescue breaths vital to resuscitation after drowning", host:"American Heart Association (2024)", url:"https://www.heart.org/en/news/2024/11/12/cpr-with-rescue-breaths-vital-to-resuscitation-after-drowning"},{title:"Public Information Statement: cold water", host:"National Weather Service, Gray, Maine (2019)", url:"https://www.weather.gov/gyx/HazardOfColdWaterActivities"},{title:"Water Safety", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"}],
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
   out_lost:{
     sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','trekking'],
-    severity:'mid', band:'Stop and reset', title:"Lost or off course: stop and reset",
-    body:"Getting lost despite trail markings is a common reason runners don't finish. In a 2022 marathon in South Africa, about 19% of runners who didn't finish said they got lost, even with markings (Maleka and colleagues, 2026).",
-    action:"Stop moving forward. If you're safe, stay where you can be found. Retrace only as far as the last marker you're sure of. Use your GPS track or route file, and call for help or signal if you have service or an emergency device. If you're hurt, cold, or can't find any markers, treat it as an emergency and call for help now.",
+    severity:'mid', band:'Stop and reset', title:"Lost or off course: stop, stay calm, and think",
+    body:"You can get lost even on a marked course. Hurrying on can make it worse. Searchers find you faster if you stay in one place.",
+    action:"Stop. Drink, eat, and look around before you move. Go back only as far as the last marker you're sure of. If it's getting dark, or you are hurt, very tired, or not sure of the way, stay where you are and call 911 now. Don't wait until your phone or your light is empty.",
+    steps:[
+      "After dark, stay put until daylight. Moving in the dark, you can fall or get more lost.",
+      "Get out of the wind. Put on every layer. Sit on your pack or on branches, not on the ground.",
+      "No signal: try to call 911 anyway, because any phone company's network must carry the call. If the call fails, try a text to 911. Not every place takes texts.",
+      "Save your battery: screen dark, other apps closed. Don't switch the phone off if you have called for help. Answer every call, also from numbers you don't know.",
+      "Make yourself easy to see and hear: bright clothes, a flashing light, and shouts or a whistle when you hear someone.",
+      "Tense and relax your muscles to stay warm. Stumbling, mumbling, or very sleepy: use the page called \"Dangerously cold\"."
+    ],
+    prevention:"Tell someone your route and when you'll be back. Carry a light, a warm layer, and a charged phone, also on a short run.",
+    strength:"Good for staying put (US Forest Service) and for what to do while you wait (Washington Trails Association). Calling without your own signal comes from the FCC. The battery tips are common rescue advice.",
+    checked:"2026-12-27",
+    moreSources:[{title:"If You Get Lost", host:"US Forest Service", url:"https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"},{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"},{title:"Text to 911: What You Need to Know", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"},{title:"Wireless 911 Service", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/wireless-911-service"}],
     source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"}
   },
   out_cold:{
@@ -24,6 +139,7 @@ Object.assign(OUTCOMES, {
     body:"Wet clothes and wind can make you dangerously cold in a short time, even in summer. The first signs are shivering, clumsy hands, and getting quiet or grumpy. Stumbling or mumbling means that the cold has reached your brain. That is already an emergency. In a review of trail running deaths in news reports (2025), cold weather was the most common outside cause.",
     action:"Get out of the wind now. Put on every dry layer you have, with something waterproof on top. Eat. If you still walk and talk normally and you know the way, keep moving, away from high or open ground, to the nearest shelter, aid station, or road. If you stumble, mumble, aren't sure of the way, or can't get warm, stop and call 911 now. Don't wait until you feel worse.",
     steps:[
+      "You were under water, and you cough or are short of breath? Get to a hospital, even if you feel better.",
       "Wet and cold, with no rain or wind layer, and high ground ahead: don't go up. Turn back or go down.",
       "Tell someone near you. Watch each other's speech, hands, and walking. Cold makes it hard to notice your own signs.",
       "If you have to stop, sit on your pack, not on the ground, and huddle with others.",
@@ -69,22 +185,62 @@ Object.assign(OUTCOMES, {
     action:"Slow down on purpose now, not later. Check your effort for the next hour. Eat on your schedule, even if you aren't hungry. Drink when you feel thirsty. Pick your next checkpoint and aim to hold effort until you reach it.",
     source:{title:"Pacing strategy in male elite and age-group 100 km ultra-marathoners", host:"Open Access Journal of Sports Medicine (2015) / PMC", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4376307"}
   },
+  out_get_help:{
+    severity:'high', band:'Call for help now', title:"Hurt, ill, or can't go on: how to get help, also with no signal",
+    symptoms:"You can't walk out, or it isn't safe to try. You may be alone.",
+    body:"Help can take hours outdoors. The earlier you call, the better, even if you aren't sure that it's bad enough. The two things that matter most are staying warm and being easy to find.",
+    action:"Call 911 now, and say where you are first. No signal: try 911 anyway, because any phone company's network must carry the call. If the call fails, try a text to 911, or the satellite SOS on your phone, watch, or tracker.",
+    steps:[
+      "Bleeding a lot: press hard with a clean cloth, and don't let go. If an arm or leg still bleeds heavily, use a tourniquet if there is one, 2 to 3 inches from the wound, on the side toward the body, not on a joint. Don't loosen it.",
+      "Cold or wet, but you walk and talk normally and know the way? Keep moving down, out of the wind, toward people. Ill high in the mountains? Go down.",
+      "Tell them: your location (from a map app, a mile marker, or the last aid station), what happened, how many people, and what you wear.",
+      "The line drops: call again. They may not be able to call you back.",
+      "Nothing works: leave the text sending, and try again from a more open or higher spot close by, if that is safe.",
+      "With others: one person stays with the hurt person. One or two go for help, with the location and the problem written down.",
+      "Alone, and you can't walk safely or don't know the way: stay in one place. If nobody knows where you are and no call went through, be as easy to see and hear as you can, near a trail or an open place if one is close.",
+      "Get out of the wind. Put on every layer, and cover your head. Sit on your pack or on branches, not on the ground. Eat something if you can.",
+      "Be easy to find: bright clothes, a light, a whistle or shouts. Three of anything, again and again, means that you need help.",
+      "Save your battery: screen dark, other apps closed.",
+      "In a race: ask every runner who passes to tell the next aid station your number and where you are."
+    ],
+    prevention:"Carry a warm layer, a light, a whistle, and a charged phone. Where there is no signal, a satellite device is the most reliable way to call.",
+    strength:"Good. The FCC on calling without your own signal, and rescue groups and the National Park Service on waiting for help. The bleeding line comes from the Red Cross. The lines about moving on when cold, trying a more open spot, races, and the battery are common advice.",
+    checked:"2026-12-27",
+    source:{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"},
+    moreSources:[{title:"How to Apply a Tourniquet", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet"},{title:"Wireless 911 Service", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/wireless-911-service"},{title:"Text to 911: What You Need to Know", host:"Federal Communications Commission", url:"https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911"},{title:"Wilderness Safety", host:"Yosemite National Park, National Park Service", url:"https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm"}]
+  },
   out_exit_plan:{
     sports:['ultra','trail-run','road-run','tri','road-bike','gravel','mtb','sky','skimo'],
     prerace:true,
-    severity:'low', title:"Plan your exit before you need it",
+    severity:'low', title:"Stopping early: how to leave the course safely",
     body:"In the same 2022 South African marathon, most runners who didn't finish (63% of those surveyed) hiked back to the nearest aid station, and 19% were then taken out by shuttle (Maleka and colleagues, 2026). Knowing your exit points ahead of time makes a stop safer.",
-    action:"Before race day, mark the aid stations and the nearest road or exit on your route. Tell your crew or a friend your exit plan and check-in times. If you want to stop, head to the nearest aid station rather than pushing further along the course.",
+    action:"Stopping now: go to the nearest aid station or road, and tell race staff that you are out, so that nobody searches for you. Hurt, ill, cold, or can't go on: call 911. For next time: before race day, mark the aid stations and the nearest road or exit on your route. Tell your crew or a friend your exit plan and check-in times. If you want to stop, head to the nearest aid station rather than pushing further along the course.",
     source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"}
   }
 });
 
 Object.assign(NODES, {
   gl_root:{
-    text:"Where are you right now?",
+    text:"What is happening?",
     opts:[
-      {label:"Off course, or not sure where I am", next:'out_lost'},
-      {label:"On course, but I need to stop or leave the course", next:'out_exit_plan'}
+      {label:"I'm lost, or not sure where I am", next:'out_lost'},
+      {label:"Someone I'm waiting for hasn't come back", next:'out_overdue'},
+      {label:"I'm hurt, ill, cold, or can't go on", next:'out_get_help'},
+      {label:"I feel OK, but I need to stop or leave the course", next:'out_exit_plan'}
+    ]
+  },
+  river_root:{
+    text:"What is happening?",
+    opts:[
+      {label:"Someone was swept away, or we are trapped by water", next:'out_emergency_water'},
+      {label:"I want to cross, or I tried and turned back", next:'out_river'}
+    ]
+  },
+  av_root:{
+    text:"What is happening?",
+    opts:[
+      {label:"Someone is buried or missing in the snow", next:'out_avalanche_buried'},
+      {label:"I'm going onto steep snow, or below it", next:'out_avalanche_avoid'}
     ]
   },
   gc_root:{
@@ -116,7 +272,10 @@ Object.assign(NODES, {
 NODES.gf_root.opts.push({label:"I'm planning my first long race and want to know how much to eat", next:'out_fuel_ultra'});
 
 DECISION_TREES.push(
-  { id:'gear-lost', sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','trekking'], category:'gear', title:"Lost, or need to get off the course", blurb:"Find out whether you're off route, or whether you need to stop safely.", root:'gl_root' },
+  { id:'gear-lost', category:'gear', title:"Lost, someone is overdue, or you need to stop", blurb:"For the person out there, and for the person waiting at home.", root:'gl_root' },
+  { id:'gear-storm', category:'gear', title:"Thunder or lightning", blurb:"What to do now, and what to do if someone is hit.", root:'storm_root' },
+  { id:'gear-river', category:'gear', title:"A river or stream blocks the way", blurb:"When not to cross, and what to do instead.", root:'river_root' },
+  { id:'gear-avalanche', sports:['ultra','trail-run','hiking','sky','skimo','mountaineering','climbing','trekking','snowshoe'], category:'gear', title:"Steep snow or an avalanche", blurb:"When to turn around, and what to do if someone is buried.", root:'av_root' },
   { id:'gear-cold', category:'gear', title:"Getting cold or wet", blurb:"Cold can turn dangerous quickly, especially after you stop moving.", root:'gc_root' },
   { id:'gear-fuel', category:'gear', title:"Fueling, fluids, or heat", blurb:"Most long-day problems start with what's going in, or how hot you're getting.", root:'gf_root' },
   { id:'gear-pacing', category:'gear', title:"Pacing: went out too fast, or slowing late", blurb:"Plan the pace and the fuel together.", root:'gp_root' }
@@ -296,6 +455,8 @@ Object.assign(NODES, {
   sb_root:{
     text:"What do you need to know before a trail or backcountry trip?",
     opts:[
+      {label:"I'm going where there is steep snow", next:'out_avalanche_avoid'},
+      {label:"I have to cross a river", next:'out_river'},
       {label:"How do I plan my trip?", next:'out_sb_plan'},
       {label:"What should I pack?", next:'out_sb_essentials'},
       {label:"I need clean water", next:'out_water_treat'},
@@ -382,4 +543,4 @@ Object.assign(NODES, {
   }
 });
 
-const GEAR_DIRECT = ['out_lost','out_cold','out_fuel_plan','out_fuel_ultra','out_pacing_early','out_exit_plan'];
+const GEAR_DIRECT = ['out_get_help','out_lost','out_overdue','out_cold','out_river','out_emergency_water','out_avalanche_avoid','out_avalanche_buried','out_fuel_plan','out_fuel_ultra','out_pacing_early','out_exit_plan'];

@@ -75,9 +75,12 @@ node --check data/physical.js && node --check data/mental.js
 node --check data/gear.js && node --check data/training.js
 node --check data/sports.js && node --check data/sports-content.js && node --check data/glossary.js
 node scripts/check-content.js
+node build-site.mjs && node scripts/check-offline.js
 ```
 
 `scripts/check-content.js` loads the data the same way the app does, walks every path through every tree, and fails if a link is broken, an outcome has no source, or an outcome can't be reached.
+
+`scripts/check-offline.js` runs the real `sw.js` against a stand-in for the browser and checks that every file still loads with no network, with a network that never answers, and with a site that is down. After a change to `sw.js`, also try airplane mode on a real phone.
 
 ## Deploy
 

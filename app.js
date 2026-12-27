@@ -17,7 +17,7 @@ const CATEGORIES = [
   { id:'mental', name:'Mental & Psychological', tone:'mid', desc:'Race-day nerves, low moments, quitting, motivation, and self-talk.', ready:true,
     intro:"Mental struggles are part of endurance sport, and many are treatable. These pages separate normal pressure from patterns that need more support.",
     direct: MENTAL_DIRECT },
-  { id:'gear', name:'Gear & Logistics', tone:'low', desc:'Getting lost, cold and wet, fueling and heat, pacing, and getting off course safely.', ready:true,
+  { id:'gear', name:'Gear & Logistics', tone:'low', desc:'Lost or overdue, cold and wet, storms, rivers, steep snow, fueling and heat, and pacing.', ready:true,
     intro:"Most gear problems are really planning problems. Find the situation you're in and the next step is clear.",
     direct: GEAR_DIRECT },
   { id:'training', name:'Training', tone:'low', desc:'Plateaus, tapering for a race, and running down or sleeping badly.', ready:true,
@@ -41,6 +41,36 @@ function renderDisclaimer(){
 function crisisLine(cat){
   if(!cat || cat.id !== 'mental') return '';
   return `<div class="tk-crisis"><strong>If you're thinking about hurting yourself:</strong> call or text 988 (US), or call 911 if you're in immediate danger. Outside the US, use your local emergency number.</div>`;
+}
+
+// Is a full copy of the app on this phone? The service worker (sw.js) saves one. "Saved" is only shown after
+// every file it lists was found, because people may count on this where there is no signal.
+function offlineHelp(){
+  return `<details class="offline-help">
+    <summary>Use it with no phone service: <span id="offline-status">checking&hellip;</span></summary>
+    <ol>
+      <li>At home, open tk.jcady.org on the phone you will carry.</li>
+      <li>Add it to your Home Screen. iPhone: tap Share, then Add to Home Screen. Android: open the browser menu, then Install app or Add to Home screen.</li>
+      <li>Open it once from the new icon while you still have a signal. Wait until the line above says it is saved.</li>
+      <li>Test it: switch on airplane mode, close the app, and open it again.</li>
+      <li>Open it again with a signal in the week before each trip. You get the newest pages, and the phone is less likely to clear them.</li>
+    </ol>
+    <p>With no signal, every question and answer works. Source links, videos, and Suggest an update don't. The app can't call for help. For that you need a phone signal or a satellite device.</p>
+  </details>`;
+}
+
+async function checkOffline(){
+  let text = "this browser can't save it";
+  try {
+    if('serviceWorker' in navigator && 'caches' in window){
+      const wanted = ['index.html','styles.css','app.js','theme.js','data/physical.js','data/mental.js','data/gear.js','data/training.js','data/sports-content.js','data/glossary.js','data/sports.js'];
+      const found = await Promise.all(wanted.map(f => caches.match(new URL(f, location.href).href, { ignoreSearch:true })));
+      const reg = await navigator.serviceWorker.getRegistration();
+      text = found.every(Boolean) && reg && reg.active ? 'saved on this phone' : 'not saved yet. Keep this page open with a signal';
+    }
+  } catch(e) { text = "couldn't check"; }
+  const el = document.getElementById('offline-status');
+  if(el) el.textContent = text;
 }
 
 function footer(){
@@ -96,8 +126,9 @@ function renderHub(){
   </div>
   <div class="tk-body">
     <div class="wrap">
+      <button type="button" class="tk-btn block urgent" data-nav="direct" data-cat="physical" data-id="out_emergency">Someone collapsed, won't wake up, or is confused</button>
       <div class="tk-section-title">Pick a category</div>
-      <div class="tk-section-sub">All four are live.</div>
+      <div class="tk-section-sub">Not sure? Start with Physical &amp; Medical.</div>
       <div class="cat-grid">
         ${CATEGORIES.map(c => `
           <div class="cat-card tone-${c.tone} ${c.ready?'':'disabled'}" ${c.ready?`data-nav="category" data-id="${c.id}"`:''}>
@@ -112,6 +143,7 @@ function renderHub(){
           <span class="tag">Search &rarr;</span>
         </div>
       </div>
+      ${offlineHelp()}
       <div class="tk-section-sub">Know something that should be here? <a href="contribute.html">Suggest an update &rarr;</a></div>
       </div>
     </div>
@@ -218,6 +250,11 @@ function renderOutcome(){
   const cat = CATEGORIES.find(c => c.id === (tree ? tree.category : state.categoryId));
   const band = outcome.band || (outcome.severity === 'high' ? 'Seek medical attention' : outcome.severity === 'mid' ? 'Caution — monitor closely' : 'Generally manageable');
   const level = { low:1, mid:2, high:3 }[outcome.severity] || 1;
+  const signsPart = outcome.symptoms ? `<h5>What it typically feels like</h5><p>${escapeHtml(outcome.symptoms)}</p>` : '';
+  const whyPart = `<h5>What's likely going on</h5><p>${escapeHtml(outcome.body)}</p>`;
+  const actionHtml = `<div class="action-box"><h5>Do this now</h5><p>${escapeHtml(outcome.action)}</p></div>`;
+  const stepsPart = outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5>${stepsHtml(outcome.steps)}` : '';
+  // In an emergency, what to do comes first. The signs and the reasons can wait.
   const bars = [1,2,3].map(i => `<span class="${i <= level ? 'on-' + outcome.severity : ''}"></span>`).join('');
   return `
   <div class="wrap tk-body" style="padding-top:18px;">
@@ -229,14 +266,7 @@ function renderOutcome(){
       <div class="outcome-body">
         <div class="tk-eyebrow">${escapeHtml(cat.name)} &middot; likely cause</div>
         <h2>${escapeHtml(outcome.title)}</h2>
-        ${outcome.symptoms ? `<h5>What it typically feels like</h5><p>${escapeHtml(outcome.symptoms)}</p>` : ''}
-        <h5>What's likely going on</h5>
-        <p>${escapeHtml(outcome.body)}</p>
-        <div class="action-box">
-          <h5>Do this now</h5>
-          <p>${escapeHtml(outcome.action)}</p>
-        </div>
-        ${outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5>${stepsHtml(outcome.steps)}` : ''}
+        ${outcome.severity === 'high' ? actionHtml + stepsPart + signsPart + whyPart : signsPart + whyPart + actionHtml + stepsPart}
         ${outcome.diagram ? `<figure class="diagram">${outcome.diagram}</figure>` : ''}
         ${outcome.prerace ? `<div class="uera-box">
           <h5>Racing soon?</h5>
@@ -334,7 +364,7 @@ function attachEvents(){
         state.screen = NODES[chosen.next] ? 'tree-question' : 'tree-outcome';
       }
       else if(nav === 'direct'){
-        state = { screen:'tree-outcome', categoryId:state.categoryId, treeId:null, nodeId:el.dataset.id, step:1 };
+        state = { screen:'tree-outcome', categoryId:el.dataset.cat || state.categoryId, treeId:null, nodeId:el.dataset.id, step:1 };
       }
       state.sport = keepSport;
       render();
@@ -349,6 +379,7 @@ function render(){
   app.innerHTML = views[state.screen]();
   window.scrollTo(0, 0);
   attachEvents();
+  if(state.screen === 'hub') checkOffline();
 }
 
 state.sport = loadSport();
@@ -356,6 +387,10 @@ render();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
+    // Look again once the first copy is saved, so that the line on the home screen is right without a reload.
+    navigator.serviceWorker.ready.then(checkOffline);
+    // An installed app may ask the browser to keep its copy when space runs low.
+    if(window.matchMedia('(display-mode: standalone)').matches && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     navigator.serviceWorker.register('sw.js').catch(() => {
       // Service workers need http(s); file:// still works, just not installable or offline.
     });
