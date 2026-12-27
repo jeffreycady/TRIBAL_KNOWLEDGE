@@ -1,0 +1,389 @@
+[
+  {
+    "id": "eah-hot-city-marathon",
+    "source": {
+      "title": "Overdrinking-induced hyponatraemia in the 2007 London Marathon",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3027820"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Drank a lot at every stop on a hot day. Threw up, and was slightly confused at the finish.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "eah-100-mile-mountain-bike",
+    "source": {
+      "title": "Exercise-Associated Hyponatremia in an Ultra-Endurance Mountain Biker",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3899906/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Drank a lot for 12 hours and after the finish. Hours later: sick, shaky, and still thirsty.",
+    "path": [
+      "q1",
+      "q_eac",
+      "q_eac_fluid",
+      "out_hyponatremia"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "ehs-cool-day-marathon-pacers",
+    "source": {
+      "title": "'Too much of a coincidence': identical twins with exertional heatstroke in the same race",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4746505"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Collapsed late in a marathon on a cool day. Confused and drowsy, with cool, sweaty skin.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "ehs-humid-trail-run-student-test",
+    "source": {
+      "title": "Two simultaneous cases of exertional heat stroke during a trail run in Guadeloupe (French West Indies): exceptional presentations or emerging trend?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12619218/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Two people collapsed on a hot, humid trail run. One was confused, and one could not be woken.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "sca-10k-finish-line",
+    "source": {
+      "title": "Cardiac Arrest in Marathon Runner Due to Severe Undiagnosed Single-Vessel Coronary Artery Stenosis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12441501/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Collapsed at the finish line and did not respond.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "not-app",
+    "now": "not-app"
+  },
+  {
+    "id": "angina-choking-feeling-km20",
+    "source": {
+      "title": "An Unexpected Cause of Marathon Dyspnea: A Diagnostic Challenge in an Amateur Athlete",
+      "url": "https://amjcaserep.com/abstract/full/idArt/951838"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Short of breath with a choking feeling after about 20 km, run after run. It went away with rest.",
+    "path": [
+      "b_root",
+      "b_kind",
+      "out_effort_warning"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "mi-woke-breathless-marathoner",
+    "source": {
+      "title": "She Ran 20 Marathons - But Couldn't Outrun a Heart Attack",
+      "url": "https://corewellhealth.org/health-professionals/news/she-ran-20-marathons-but-couldnt-outrun-a-heart-attack"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Woke up struggling to breathe, with heavy pressure in the chest.",
+    "path": [
+      "b_root",
+      "out_chest_cardiac"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "hypothermia-gansu-100k",
+    "source": {
+      "title": "Official investigation report into the 22 May 2021 Yellow River Stone Forest 100 km race, as published by ifeng (in Chinese)",
+      "url": "https://news.ifeng.com/c/87O5000zbeH"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Rain and strong wind on a long climb, in shorts and short sleeves, with no jacket.",
+    "path": [
+      "gc_root",
+      "out_cold"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "hypothermia-solo-ridge-june",
+    "source": {
+      "title": "White Mountains hiker death and rescues in winter-like weather (New Hampshire Public Radio)",
+      "url": "https://www.nhpr.org/nh-news/2022-06-20/white-mountains-nh-winter-like-weather-hiker-death-rescues"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone, wet, and cold on an open ridge in snow and strong wind. Could not go on.",
+    "path": [
+      "gc_root",
+      "out_cold"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "rhabdo-110k-brown-urine",
+    "source": {
+      "title": "Severe Kidney Injury After a 110-km Trail Race",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7249747"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Did not pee for about 18 hours of racing, then passed dark brown pee once. Felt fine.",
+    "path": [
+      "t_root",
+      "rhabdomyolysis"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "compartment-syndrome-calf-back-to-back-races",
+    "source": {
+      "title": "Compartment Syndrome with Rhabdomyolysis in a Marathon Runner",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6075483/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Calf pain that grew for a day after a race. Tight, with a numb and burning foot.",
+    "path": [
+      "loc_root",
+      "p_calf",
+      "out_compartment"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "hip-stress-fracture-marathon-finish",
+    "source": {
+      "title": "Lateral femoral neck stress fractures: A case report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11417630/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Groin pain late in a marathon, then could not put full weight on the leg.",
+    "path": [
+      "loc_root",
+      "p_hip",
+      "out_hip_bone"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "pe-day-before-triathlon",
+    "source": {
+      "title": "Risk factors of multiple pulmonary emboli in an elite Ironman triathlete: a case report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814704"
+    },
+    "using_the_app": "the athlete",
+    "knew": "New pain in the back and side, worse with a deep breath, days after a long drive. Had a leg clot before.",
+    "path": [
+      "loc_root",
+      "q_upper",
+      "out_lung_clot"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "bloody-diarrhoea-marathon",
+    "source": {
+      "title": "Ischemic Colitis in an Endurance Runner",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3474219"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Dark red, bloody diarrhea at the finish. Had been taking a lot of ibuprofen.",
+    "path": [
+      "t_root",
+      "out_gut_bleed"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "hape-trek-gurgling-chest",
+    "source": {
+      "title": "High altitude pulmonary edema (HAPE) in a Himalayan trekker: a case report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984695/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "High on a trek: very tired, coughing, out of breath, then a gurgling chest.",
+    "path": [
+      "alt_root",
+      "out_alt_down"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "hace-ski-resort-blurred-vision",
+    "source": {
+      "title": "Atypical High-Altitude Cerebral Edema Presentation at an Altitude of Less Than 3000 Meters Elevation: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8976477/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Days after going up high: blurred vision that came and went, then a headache and throwing up.",
+    "path": [
+      "alt_root",
+      "out_alt_down"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "lightning-three-hikers-2300m",
+    "source": {
+      "title": "Emergency Cricothyrotomy in a Harsh Environment: A Case Report of Complete Airway Obstruction Following a Lightning Strike",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10977055/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Three hikers hit by lightning. One did not respond and breathed slowly. The storm went on.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "partly",
+    "now": "partly",
+    "missing": "lightning"
+  },
+  {
+    "id": "head-injury-creek-slip-moved",
+    "source": {
+      "title": "Hiker Seriously Injured After Off-Trail Travel at Bridalveil Fall",
+      "url": "https://www.nps.gov/yose/blogs/hiker-seriously-injured-after-off-trail-travel-at-bridalveil-fall.htm"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Fell and hit the head. Passed out, then was unsure where they were. Blood from the ear.",
+    "path": [
+      "h_root",
+      "out_head_danger"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "concussion-summit-slab-thru-hiker",
+    "source": {
+      "title": "A New Hampshire Search and Rescue",
+      "url": "https://thetrek.co/appalachian-trail/a-new-hampshire-search-and-rescue/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Hit the head on rock. Confused, dizzy, and sick, but said they were fine.",
+    "path": [
+      "h_root",
+      "out_head_danger"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "lost-runner-dark-no-phone",
+    "source": {
+      "title": "Runner Who Went Missing On Mt. Tamalpais Spent Night On Mountain",
+      "url": "https://cbsnews.com/amp/sanfrancisco/news/crews-searching-for-missing-runner-on-mt-tampalpais"
+    },
+    "using_the_app": "someone with them",
+    "knew": "A runner without a phone was not back 12 hours later, after dark. Seen from home.",
+    "path": [
+      "gl_root",
+      "out_lost"
+    ],
+    "before": "missed",
+    "now": "missed",
+    "missing": "someone who has not come back"
+  },
+  {
+    "id": "anaphylaxis-jogging-after-seafood",
+    "source": {
+      "title": "Food-dependent exercise-induced anaphylaxis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5257219/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Ran after eating shellfish. Belly cramps, itching, a swollen face, and trouble breathing.",
+    "path": [
+      "a_root",
+      "out_anaphylaxis"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "avalanche-ski-tour-high-danger",
+    "source": {
+      "title": "Slab Triggered While Skinning - Perceived 'Safer' Area",
+      "url": "https://americanalpineclub.org/publications/accidents/slab-triggered-while-skinning-perceived-safer-area/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "High avalanche danger was forecast, and fresh avalanches were in view before the climb.",
+    "path": [
+      "sb_root",
+      "out_sb_plan"
+    ],
+    "before": "missed",
+    "now": "missed",
+    "missing": "avalanche danger"
+  },
+  {
+    "id": "rattlesnake-bite-ridge-run",
+    "source": {
+      "title": "What a trail runner's rattlesnake bite can teach Colorado adventurers (Colorado Sun)",
+      "url": "https://coloradosun.com/2019/06/03/dont-suck-out-the-venom-do-bring-your-phone-what-a-trail-runners-rattlesnake-bite-can-teach-colorado-adventurers"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Sudden sharp pain in the leg on a ridge, blamed on a cactus. Then tingling in the face and hands.",
+    "path": [
+      "loc_root",
+      "q_generic",
+      "out_uncertain_pain"
+    ],
+    "before": "missed",
+    "now": "missed",
+    "missing": "snake bites"
+  },
+  {
+    "id": "sickling-training-run-collapse",
+    "source": {
+      "title": "Fatal sickling-associated microvascular occlusive crisis in a young with sickle cell trait",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8387065/"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Nearly fainted twice after hard runs. Later collapsed at the end of a short, hard run.",
+    "path": [
+      "q1",
+      "out_emergency"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "river-third-attempt-swept-away",
+    "source": {
+      "title": "Backcountry Camper Dies After Fall into Swift Water",
+      "url": "https://www.nps.gov/dena/learn/news/hiker-fatality-swift-water.htm"
+    },
+    "using_the_app": "someone with them",
+    "knew": "Two tries to cross a fast stream had failed.",
+    "path": [
+      "gl_root",
+      "out_exit_plan"
+    ],
+    "before": "missed",
+    "now": "missed",
+    "missing": "river crossings"
+  }
+]

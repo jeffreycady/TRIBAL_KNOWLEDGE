@@ -13,18 +13,23 @@ const OUTCOMES = {
     body:"Confusion, slurred speech, strange behavior, or passing out during or after hard exercise can mean heat stroke, very low blood sodium, a heart problem, or another emergency. You can't tell which one just by looking, and you don't have to. Get help first.",
     action:"Call 911 or your local emergency number now, or send someone to the nearest aid station. Don't leave the person alone. Then find the line below that matches what you see.",
     stepsTitle:"Find the line that matches",
+    stepsTitle:"Find the lines that match",
     steps:[
-      "They don't respond, and they aren't breathing normally (gasping is not normal breathing): start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart, and use it as soon as it arrives.",
-      "They don't respond, but they are breathing normally: roll them onto their side so they don't choke. Keep watching their breathing.",
-      "They are confused or acting strangely, and it's hot or they were working hard: treat it as heat stroke. Cool the whole body now, while you wait for help. The fastest way is cold water up to the neck, in a tub or in a tarp held up at the edges. Someone must hold their head above the water the whole time.",
-      "No tub or tarp: pour cold water over the whole body, or cover as much skin as you can with ice or cold wet cloths. Change the cloths often, and fan the skin. Keep cooling for about 15 minutes, or until they think clearly again.",
-      "They are confused or very sleepy, and they are cold or wet: don't cool them. Use the page called \"Dangerously cold\".",
-      "Don't give food or drink to anyone who is confused, very sleepy, or can't swallow well."
+      {when:"They don't respond, and they aren't breathing normally (gasping is not normal breathing):", do:"start CPR. Push hard and fast in the center of the chest. Send someone for an AED, the machine that can restart a heart, and use it as soon as it arrives."},
+      {when:"They don't respond, but they are breathing normally:", do:"roll them onto their side so they don't choke. Keep watching their breathing. Then read the next two lines."},
+      {when:"They are chilled or soaked by rain, snow, wind, or cold water:", do:"don't cool them, even if they were working hard. Keep them flat, wrap them up, and use the page called \"Dangerously cold\"."},
+      {when:"Not chilled by the weather, and they were working hard or it's hot:", do:"if they are confused, acting strangely, or don't respond, treat it as heat stroke. Do this even on a cool day, and even if their skin feels cool and sweaty. Cool the whole body now, while you wait for help. The fastest way is cold water up to the neck, in a tub or in a tarp held up at the edges. Someone must hold their head above the water the whole time. No tub or tarp: pour cold water over the whole body, or cover as much skin as you can with ice or cold wet cloths. Change the cloths often, and fan the skin. If they don't respond, cool them this way too, lying on their side, not in a tub. Keep cooling until they think clearly again or help takes over."},
+      {when:"They fell hard or hit their head:", do:"keep them still. Don't carry them or help them walk, unless the place itself is dangerous. If they are throwing up or can't breathe freely, roll them onto their side, with the head, neck, and back kept in one line."},
+      {when:"There are hives, or the face or throat is swelling:", do:"use their epinephrine pen now, if they have one."},
+      {when:"They drank a lot, or they look puffy or keep throwing up:", do:"tell the medical team \"possible low blood sodium\"."},
+      {when:"They went down early in a short, very hard effort, or they carry sickle cell trait:", do:"tell the medical team \"possible sickling\"."},
+      {when:"Everyone:", do:"don't give food or drink to a person who is confused, very sleepy, or can't swallow well."}
     ],
     strength:"Strong agreement among experts. It comes from national first aid guidelines (2024) and an expert group's advice for race medical teams (2021). Most studies on cooling are small.",
     checked:"2026-12-27",
     source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
     moreSources:[
+      {title:"Case report: two marathon runners with heat stroke on a cool day", host:"BMJ Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4746505/"},
       {title:"Prehospital management of exertional heat stroke at sports competitions", host:"International Olympic Committee expert group, British Journal of Sports Medicine (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8639927/"}
     ],
     learn:[
@@ -34,19 +39,35 @@ const OUTCOMES = {
   },
   out_heat_exhaustion:{
     severity:'mid', title:"Likely heat exhaustion",
-    symptoms:"Feeling hot, flushed, or overheated, often with nausea, heavy sweating, weakness, dizziness, headache — while still thinking and speaking clearly. Can happen even when it's not especially hot outside, particularly during hard effort.",
-    body:"Feeling hot or overheated with nausea and normal, clear thinking is the classic picture of heat exhaustion — uncomfortable and worth taking seriously, but distinct from heat stroke as long as mental status stays normal. It can progress to heat stroke if ignored.",
-    action:"Stop exercising and get out of the heat. Move to shade or cooler air and remove extra clothing or gear. Cool your skin actively with water or wet cloths, and rest. Sip fluids once nausea allows, without forcing large amounts. Re-check how you are thinking every few minutes. If you become confused, stop responding normally, faint, or your condition gets worse, call emergency services now: this can be heat stroke, which is a medical emergency.",
-    source:{title:"ACSM Expert Consensus Statement on Exertional Heat Illness: Recognition, Management, and Return to Activity", host:"Current Sports Medicine Reports (2023), doi:10.1249/JSR.0000000000001058", url:"https://doi.org/10.1249/JSR.0000000000001058"}
+    symptoms:"You feel hot, weak, dizzy, or sick to your stomach. You sweat a lot. Your head may hurt. You are still thinking and speaking clearly. It can happen on a mild day during hard effort.",
+    body:"Your body is having trouble getting rid of heat. Thinking clearly is a good sign, but that can change within minutes. If this goes on, it can turn into heat stroke, which can kill. Confusion is the sign that it has changed.",
+    action:"Stop. Get into shade or cool air. Take off extra clothing and gear. Pour cool water on your skin and fan it. Lie down. Sip a cool drink if you are thirsty. Have someone stay with you. Call 911 if you get confused, pass out, or keep throwing up.",
+    steps:[
+      "Every few minutes, have someone ask you simple questions: your name, where you are, what day it is.",
+      "Wrong or strange answers: treat it as heat stroke. Call 911, and cool the whole body with cold water right away. Cool, sweaty skin doesn't rule it out.",
+      "If you have been drinking a lot, and your hands are puffy or your stomach sloshes, don't drink more. Read the page on low blood sodium.",
+      "Go to the medical tent or a clinic to be checked. If you aren't clearly better after 30 minutes of cooling and rest, go to an emergency department.",
+      "Don't go back to running today."
+    ],
+    strength:"Strong agreement among experts on cooling and watching for confusion. The CDC tells workers to get checked every time. The 30 minutes is our own limit.",
+    checked:"2026-12-27",
+    source:{title:"Heat-related Illnesses", host:"CDC / NIOSH (2026)", url:"https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"},
+    moreSources:[
+      {title:"Prevention and Treatment of Heat Illness: Guidelines From the Wilderness Medical Society", host:"American Family Physician (2025)", url:"https://www.aafp.org/pubs/afp/issues/2025/1200/practice-guidelines-heat-illness.html"},
+      {title:"ACSM Expert Consensus Statement on Exertional Heat Illness", host:"Current Sports Medicine Reports (2023), summary read", url:"https://doi.org/10.1249/JSR.0000000000001058"}
+    ],
+    learn:[{name:"How to cool someone with heat stroke, with and without a tub", host:"Korey Stringer Institute", url:"https://koreystringer-institute.media.uconn.edu/wp-content/uploads/sites/3814/2024/08/ColdWaterImmersionGuide_ResourceUpdate_8.pdf"}]
   },
   out_hyponatremia:{
     severity:'high', title:"Possible low blood sodium from drinking too much",
-    symptoms:"You have been drinking a lot, and you may not feel thirsty. You feel sick to your stomach, bloated, dizzy, or weak, or your head hurts. Your hands or feet are puffy, or your rings, watch, or shoes feel tight.",
+    symptoms:"You have been drinking a lot. You may not feel thirsty, but some people still do. You feel sick to your stomach, bloated, dizzy, or weak, or your head hurts. Your hands or feet are puffy, or your rings, watch, or shoes feel tight.",
     body:"You may have taken in more fluid than your body can get rid of. The extra fluid thins out the salt in your blood. The medical name is exercise-associated hyponatremia. Water can cause it. Sports drinks can cause it too, because they hold much less salt than your blood does. Drinking more makes it worse. In bad cases the brain swells, and people have died.",
-    action:"Stop drinking. That means water, sports drinks, and every other fluid. Stop moving and sit down. Tell the aid station or medical team: \"I may have low blood sodium from drinking too much.\" Call 911 now if there is confusion, vomiting, a very bad headache, trouble breathing, or a seizure, or if the person is hard to wake up.",
+    action:"Stop drinking. That means water, sports drinks, and every other fluid, except the small salty broth below. Stop moving and sit down. Tell the aid station or medical team: \"I may have low blood sodium from drinking too much.\" Call 911 now if there is confusion, vomiting, a very bad headache, trouble breathing, or a seizure, or if the person is hard to wake up.",
     steps:[
-      "Don't start drinking again until you have peed and you feel better.",
+      "Don't start drinking again until you have peed and you feel better. Do this even if you feel thirsty.",
+      "If you also feel hot, sit in the shade and put cold water on your skin. That cools you without drinking.",
       "If you are thinking clearly and can swallow, eat something salty, or sip a small cup of very salty broth. The studies used 4 bouillon cubes in half a cup (125 ml) of water. This is early evidence.",
+      "It can start hours after you finish. If you feel sick or shaky later that day, go to an emergency department, and don't drive yourself. Any confusion at all: call 911.",
       "If someone wants to give you fluid through a needle (an IV), ask them to test your blood sodium first. Ordinary IV fluid can make this worse.",
       "Watch for confusion or a worse headache for the next 24 hours. Have someone stay with you. If either happens, get emergency help."
     ],
@@ -62,12 +83,302 @@ const OUTCOMES = {
       {name:"The basics on hyponatremia, by a doctor who studied Western States runners", host:"UltraRunning Magazine (2014)", url:"https://ultrarunning.com/featured/the-basics-on-hyponatremia/"}
     ]
   },
+  out_breath_emergency:{
+    severity:'high', band:'Get emergency help now', title:"Trouble breathing that needs emergency help now",
+    symptoms:"You can't say a full sentence without stopping for air. Or lips or face look blue or gray. Or you feel like you're about to pass out. Or there is a gurgling sound in the chest, or pink, frothy spit.",
+    body:"Many things can cause this, such as an asthma attack, a clot in the lung, a heart problem, or a bad allergic reaction. You don't need to know which one. All of them need help now.",
+    action:"Stop moving. Call 911 or your local emergency number now, or send someone to the nearest aid station. Sit up in whatever position makes breathing easiest. Don't stay alone.",
+    steps:[
+      "High in the mountains, or came up in the last few days? Fluid may be filling the lungs. Call, then go down at least 3,300 feet (1,000 m) now. Be carried, get a ride, or go very slowly. Use oxygen if there is any.",
+      "If you have asthma and have your own inhaler, use it now, the way it was prescribed.",
+      "If there is also itching, hives, or swelling of the face or throat, and you have an epinephrine pen, use it now.",
+      "If the person stops responding and isn't breathing normally, start CPR. Push hard and fast in the center of the chest."
+    ],
+    strength:"Strong. National first aid guidelines (2024).",
+    checked:"2026-12-27",
+    source:{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},
+    moreSources:[{title:"Exercise-Induced Asthma", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/articles/exercise-induced-asthma"}],
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
+  out_effort_warning:{
+    severity:'mid', band:'Stop running until a doctor checks you', title:"Tightness or choking that comes with effort and goes with rest",
+    symptoms:"A tight, squeezed, heavy, or choking feeling, or being much more short of breath than usual. It comes when you work hard. It goes away when you rest. It may happen at about the same point in each run.",
+    body:"This can be a warning sign that your heart isn't getting enough blood. It can happen without any chest pain, and to people who are fit. In one published case, a runner of about 50 felt choking and short of breath at around 20 km for months. The cause was a badly narrowed heart artery. It can also be something else, such as asthma, but the heart has to be checked first.",
+    action:"Don't run or train at all, not even easy, until a doctor has checked your heart. Call your doctor today and say: \"I get tightness or trouble breathing with effort, and it goes away with rest.\" Call 911 if this is the first time you feel pressure in your chest, or if it happens when you are resting, comes more often than before, lasts more than a few minutes, or comes with a cold sweat, nausea, or feeling faint.",
+    steps:[
+      "Write down when it happens, how long it lasts, and what makes it stop. Take that to the doctor.",
+      "Tell the doctor about high blood pressure, high cholesterol, smoking, or heart disease in your family.",
+      "Normal lung tests don't rule out a heart problem. Ask about heart tests too."
+    ],
+    strength:"Strong that these are heart warning signs. The runner's story is a single case report.",
+    checked:"2026-12-27",
+    source:{title:"Warning Signs of a Heart Attack", host:"American Heart Association", url:"https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"},
+    moreSources:[
+      {title:"Chest Pain After Exercising: Should You Be Concerned?", host:"Cleveland Clinic (2026)", url:"https://health.clevelandclinic.org/chest-pain-after-exercise"},
+      {title:"An Unexpected Cause of Marathon Dyspnea: A Diagnostic Challenge in an Amateur Athlete", host:"American Journal of Case Reports (2026)", url:"https://amjcaserep.com/abstract/full/idArt/951838"}
+    ]
+  },
+  out_lung_clot:{
+    severity:'high', band:'Get medical help now', title:"Sharp pain when you breathe in, or sudden trouble breathing: get checked now",
+    symptoms:"Pain in the chest, side, or upper back that gets worse when you take a deep breath or cough. Or trouble breathing that started suddenly. Your heart may beat fast even when you rest. You may cough up blood or feel faint.",
+    body:"This can be a blood clot in the lung (pulmonary embolism). A clot can form in a leg when you sit still for more than about 4 hours, such as on a long drive or flight, and then move to the lung. You can have a lung clot with no leg pain at all. A sore muscle or rib can also hurt when you breathe, but you can't tell the difference on your own.",
+    action:"Don't race or train. Go to an emergency department now. Don't drive yourself. Call 911 if you have trouble breathing, feel faint, cough up blood, or your heart is racing while you rest.",
+    steps:[
+      "Tell them if any of these fit you: a clot before, a long drive or flight in the past few weeks, recent surgery or injury, pregnancy, or birth control or hormones with estrogen.",
+      "Say if one leg is swollen, warm, or sore.",
+      "Feeling better after a rest or a massage doesn't rule this out."
+    ],
+    strength:"Strong. CDC guidance on clot warning signs.",
+    checked:"2026-12-27",
+    source:{title:"About Venous Thromboembolism (Blood Clots)", host:"CDC (2025)", url:"https://www.cdc.gov/blood-clots/about/"},
+    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}]
+  },
+  out_alt_down:{
+    severity:'high', band:'Go down now, and call for help', title:"Altitude illness: go down now",
+    symptoms:"In the lungs: out of breath while resting or much more easily than before, a cough, a gurgling chest, or pink, frothy spit. In the brain: confused, very sleepy, stumbling as if drunk, or trouble seeing. You may have only one of these.",
+    body:"Thin air can make fluid collect in the lungs or make the brain swell. Both can kill, sometimes within a day. It can look like a chest infection, asthma, a migraine, or just being tired. It can start days after you arrive, and it can happen to people who had no trouble at altitude before.",
+    action:"Go down now. Don't wait for morning, and don't go any higher. Call 911 or the local rescue number. Go down at least 3,300 feet (1,000 m), and keep going down if the signs aren't gone. If there is oxygen, use it.",
+    steps:[
+      "Use as little effort as you can on the way down. Get a ride or be carried if possible. Working hard makes fluid in the lungs worse.",
+      "Don't leave the person alone. If you are alone, call for help and say where you are. If you can still walk in a straight line, start down now. Take a lift or a ride if there is one.",
+      "Can't go down? Keep the person resting and warm, give oxygen if you have it, and keep calling for rescue.",
+      "Altitude tablets don't replace going down.",
+      "Get checked by a doctor today, even if you feel better lower down."
+    ],
+    strength:"Strong. CDC and Wilderness Medical Society guidelines agree. Trouble seeing as a first sign comes from a single case report.",
+    checked:"2026-12-27",
+    source:{title:"High-Altitude Travel and Altitude Illness", host:"CDC Yellow Book (2025)", url:"https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"},
+    moreSources:[
+      {title:"Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/afp/2020/0415/p505.html"},
+      {title:"Atypical High-Altitude Cerebral Edema Presentation at an Altitude of Less Than 3000 Meters Elevation: A Case Report", host:"Open Access Emergency Medicine (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8976477/"}
+    ]
+  },
+  out_alt_mild:{
+    severity:'mid', band:"Stop going up", title:"Headache or feeling sick at altitude: don't go higher",
+    symptoms:"A headache, often with feeling sick, dizzy, very tired, or not hungry. It usually starts 2 to 12 hours after you go up, often during the first night. You are thinking clearly, walking straight, and breathing normally at rest.",
+    body:"This is likely mild altitude sickness (acute mountain sickness). It usually gets better in 12 to 48 hours if you stay at the same height. If you keep going up, it can turn into something that kills.",
+    action:"Don't go any higher until you feel completely well. Rest where you are. Go down if you feel worse, or if you aren't better after a day. Going down 1,000 feet (300 m) or more usually helps fast.",
+    steps:[
+      "Any trouble seeing, even for a minute: go down now, and get checked today.",
+      "Tell someone how you feel, and have them check on you, also at night.",
+      "Every few hours, walk in a straight line. If you stumble, get confused, cough, or are out of breath while resting, go down now and get help.",
+      "Never sleep higher than you are now while you have any of these signs.",
+      "If it started more than 3 days after you arrived, and you haven't gone higher since, it may be something else. Still don't go higher, and see a doctor today."
+    ],
+    prevention:"Go up slowly, and give your body a few days before a hard effort up high.",
+    strength:"Strong. CDC and Wilderness Medical Society guidelines agree. \"After a day\" and the walking check are practical rules.",
+    checked:"2026-12-27",
+    source:{title:"High-Altitude Travel and Altitude Illness", host:"CDC Yellow Book (2025)", url:"https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"},
+    moreSources:[{title:"Acute Altitude Illness: Updated Prevention and Treatment Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/afp/2020/0415/p505.html"}]
+  },
+  out_asthma:{
+    severity:'mid', band:'Stop and let it settle', title:"Coughing or whistling breaths with running",
+    symptoms:"Coughing, a whistling sound when you breathe, a tight chest, or trouble pushing air out. It starts a few minutes into a run, or soon after you stop.",
+    body:"This may be asthma that is set off by exercise. The airways get narrow for a while. It usually starts to get better after about 30 minutes of rest. It can come back up to 12 hours later.",
+    action:"Stop and rest, sitting up. If you have your own inhaler, use it the way it was prescribed. Call 911 if you can't say a full sentence, your lips look blue or gray, or your inhaler doesn't help.",
+    steps:[
+      "High in the mountains, above about 8,000 feet (2,500 m)? This may not be asthma. Use the page called \"Altitude illness: go down now\".",
+      "Don't run again today. It can come back for up to 12 hours.",
+      "If this is new for you, don't run again until a doctor has seen you. A tight chest can come from the heart. If no doctor has told you that you have asthma, call 911 for a tight chest.",
+      "If there is itching, hives, or swelling too, use the page for allergic reactions."
+    ],
+    strength:"Good. A hospital's patient guide, and national first aid guidelines for using an inhaler.",
+    checked:"2026-12-27",
+    source:{title:"Exercise-Induced Asthma", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/articles/exercise-induced-asthma"},
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}]
+  },
+  out_anaphylaxis:{
+    severity:'high', band:'Get emergency help now', title:"Serious allergic reaction: use an epinephrine pen and call 911",
+    symptoms:"Itching, hives, or swelling, together with any of these: trouble breathing, a tight throat, swelling of the face, lips, or tongue, belly cramps, throwing up, dizziness, or passing out.",
+    body:"The medical name is anaphylaxis. It can get worse within minutes. You may have no rash at all. Trouble breathing or feeling faint after a sting, or after a food you are allergic to, counts. A sting, a food, or a medicine can set it off. Exercise can set it off too, sometimes only when you run within a few hours after eating a certain food, such as wheat or shellfish.",
+    action:"Stop moving. If you have an epinephrine pen (such as an EpiPen), use it now. Then call 911, even if you start to feel better, because it can come back hours later.",
+    steps:[
+      "Lie on your back with your legs raised. If breathing is hard, sit up instead. If you are throwing up, lie on your side.",
+      "Look at the time when you use the pen, and tell the ambulance crew.",
+      "If help is still on the way after 5 minutes, you aren't better, and you have a second pen, use it.",
+      "If the person stops responding and isn't breathing normally, start CPR.",
+      "Later: don't run again until an allergy doctor has seen you. After that, carry your pen on every run, and run with someone who knows how to use it."
+    ],
+    strength:"Strong. National first aid guidelines (2024) and the American Red Cross. That a rash can be missing is widely agreed, but isn't on those pages.",
+    checked:"2026-12-27",
+    source:{title:"Anaphylaxis Awareness and Response: What to Know and How to Help", host:"American Red Cross (2026)", url:"https://www.redcross.org/take-a-class/resources/articles/anaphylaxis-awareness-and-response"},
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"},{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"}]
+  },
+  out_hives:{
+    severity:'mid', band:'Stop and watch closely', title:"Itching or hives while running, and nothing else",
+    symptoms:"Itchy skin, or raised red or pale bumps, during or after a run. Breathing is normal. Nothing is swollen. Your stomach feels normal.",
+    body:"This can be a mild allergic reaction. In some people it's the first sign of a serious one, and running can make it worse.",
+    action:"Stop running now, and don't push through it. Stay with someone. Watch for trouble breathing, swelling, belly cramps, throwing up, or dizziness. If any of those start, use an epinephrine pen if you have one, and call 911.",
+    steps:[
+      "Write down what you ate in the last 4 hours, any medicine you took, and any sting.",
+      "See an allergy doctor before you run again. Tell them it happened with exercise.",
+      "Until then, don't run alone."
+    ],
+    strength:"Good. Based on an allergy doctor's guidance from one hospital.",
+    checked:"2026-12-27",
+    source:{title:"What Is Exercise-Induced Anaphylaxis?", host:"Cleveland Clinic (2022)", url:"https://health.clevelandclinic.org/exercise-induced-anaphylaxis"}
+  },
+  out_head_danger:{
+    severity:'high', band:'Get emergency help now', title:"Hit to the head with a danger sign: call 911 and keep them still",
+    symptoms:"Passed out, even for a moment. Very sleepy, or can't be woken up. Confused, or acting differently. Blood or clear fluid from the ear or nose. A headache that keeps getting worse. Throwing up more than once. Slurred speech, weakness, numbness, or a seizure. One pupil (the black part of the eye) bigger than the other. Neck pain.",
+    body:"The brain may be bleeding or swelling, or the skull or neck may be broken. The person may say they are fine. Believe the signs, not what they say.",
+    action:"Call 911 or your local emergency number now. Keep the person still, in the position you found them. Don't let them walk out, and don't carry them, unless the place itself is dangerous. Stay with them.",
+    steps:[
+      "Face in water, or in the way of danger such as falling rock: move them just far enough to be safe.",
+      "Ask them not to move their head or neck. They can answer you out loud.",
+      "Throwing up or choking: roll them onto their side, with the head, neck, and back kept in one line.",
+      "Keep them warm. Put layers over them.",
+      "Don't give painkillers. They can hide a sign that things are getting worse.",
+      "Keep watching their breathing. If they stop responding and aren't breathing normally, start CPR.",
+      "No phone signal: one person stays, and another goes for help with the location written down."
+    ],
+    strength:"Strong. The signs come from the CDC, the NHS, and the Red Cross. Their lists overlap but are not the same. Rolling a person who is throwing up is standard first aid.",
+    checked:"2026-12-27",
+    source:{title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"},
+    moreSources:[{title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},{title:"Head, Neck, and Spinal Injury", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/learn-first-aid/head-neck-spinal-injury"}]
+  },
+  out_concussion:{
+    severity:'mid', band:'Stop for today', title:"Hit to the head, no danger signs: stop, and have someone stay with you",
+    symptoms:"A headache, feeling foggy or slow, dizziness, or light and noise bothering you. You were awake the whole time. You may feel a little slow, but you can say your name, where you are, and what day it is.",
+    body:"This may be a concussion, which is a mild brain injury. Some signs start right away. Others start hours or days later, so you can feel fine at first.",
+    action:"Stop your run or race. Have an adult stay with you for at least the first 24 hours. Call 911 if you get confused, throw up more than once, have a headache that keeps getting worse, get very sleepy, or have weakness, slurred speech, a seizure, neck pain, one pupil bigger than the other, or blood or clear fluid from the ear or nose.",
+    steps:[
+      "See a doctor today if you take blood thinners, have thrown up, or feel dizzy. Otherwise, go in the next day or two.",
+      "Don't drive until you have fully recovered.",
+      "Don't drink alcohol until you feel better.",
+      "Don't go back to hard running until you feel normal and a doctor agrees."
+    ],
+    strength:"Strong. National health services in the US and the UK agree.",
+    checked:"2026-12-27",
+    source:{title:"Head injury and concussion", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/head-injury-and-concussion/"},
+    moreSources:[{title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}]
+  },
+  out_gut_bleed:{
+    severity:'mid', band:'Get medical care today', title:"Blood in your poop during or after a run",
+    symptoms:"Red or dark red blood in your poop, bloody diarrhea, or black, sticky poop.",
+    body:"Hard running sends blood away from the gut, and that can hurt the gut lining. Painkillers such as ibuprofen make bleeding more likely. A tiny amount of hidden blood is common after long races. Blood that you can see is different. It needs a doctor, because it can also come from an illness that has nothing to do with running.",
+    action:"Stop running. Get medical care today. Call 911 or go to an emergency department now if your poop is black and sticky, there is a lot of blood, it won't stop, you feel faint, or you have strong belly pain.",
+    steps:[
+      "Don't take ibuprofen, naproxen, or aspirin for pain. If a doctor prescribed one of them, call that doctor today.",
+      "Take note of how much blood you saw, what color it was, and when it started.",
+      "Don't run hard again until a doctor has found the cause."
+    ],
+    strength:"Good. One review of athletes (2023), built mostly on small studies, and NHS advice on when to get help.",
+    checked:"2026-12-27",
+    source:{title:"Gastrointestinal bleeding in athletes", host:"Annals of Gastroenterology (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10152804/"},
+    moreSources:[{title:"Bleeding from the bottom (rectal bleeding)", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/"}]
+  },
+  out_hip_bone:{
+    severity:'mid', band:'Stop running today', title:"Pain in the groin or front of the hip: possible stress fracture",
+    symptoms:"Pain deep in the groin, the front of the hip, or the front of the upper thigh. It gets worse when you run or put weight on that leg, and it eases when you rest. Hopping on that leg may hurt.",
+    body:"This can be a small crack in the top of the thigh bone (the femoral neck). It's often mistaken for a pulled muscle. If you keep running on it, the bone can break all the way through, and that can need surgery and cause lasting damage.",
+    action:"Stop running now. Don't test it with another run or a hop. Keep weight off the leg, and see a doctor in the next day or two. Ask: \"Could this be a stress fracture of the hip?\" If you can't put your full weight on the leg, take no more steps on it. Get help to leave the course, and go to an emergency department today.",
+    steps:[
+      "Ask about an MRI scan. An early X-ray misses most of these cracks.",
+      "Use crutches, or keep weight off the leg, until you know.",
+      "Tell the doctor about any recent jump in training, missed periods, or not eating enough for your training.",
+      "If someone says it's a muscle strain and it still hurts to walk after a few days, go back and ask for a scan."
+    ],
+    strength:"Limited. Case reports that also review other studies. They agree with each other.",
+    checked:"2026-12-27",
+    source:{title:"Young man with sudden severe hip pain secondary to femoral neck stress fracture", host:"BMJ Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5093804/"},
+    moreSources:[
+      {title:"Femoral neck stress fracture in a female athlete: a case report", host:"Journal of Chiropractic Medicine (2012)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC3706699/"}
+    ]
+  },
+  out_compartment:{
+    severity:'high', band:'Go to an emergency department now', title:"Leg pain that keeps getting worse after you stop",
+    symptoms:"The pain is much worse than normal soreness, and it keeps growing for hours. The lower leg feels tight, full, or hard. It hurts a lot when someone moves your foot or toes. The foot may tingle, burn, or feel numb. Painkillers don't help.",
+    body:"Pressure may be building up inside the muscle and cutting off its blood. The medical name is acute compartment syndrome. Muscles and nerves can be damaged for good if the pressure isn't relieved quickly. The only treatment is surgery.",
+    action:"Go to an emergency department now, or call 911. Say: \"The pain is getting worse, and my leg feels tight.\" Don't wait until morning.",
+    steps:[
+      "Numbness is a late sign. Don't wait for it.",
+      "Keep the leg level with your heart. Don't raise it, ice it, or wrap it.",
+      "Take off anything tight: compression sleeves, tape, socks, and shoes.",
+      "Don't use strong painkillers to get through the night. They can hide the warning.",
+      "If your pee is dark, tell them. Muscle breakdown can happen at the same time.",
+      "Different problem: pain that comes at the same point in each run and goes away when you stop. That isn't an emergency, but see a doctor about it."
+    ],
+    strength:"Strong. The American Academy of Orthopaedic Surgeons calls it a medical emergency. Keeping the leg level and free of ice is common medical advice that isn't on that page.",
+    checked:"2026-12-27",
+    source:{title:"Compartment Syndrome", host:"American Academy of Orthopaedic Surgeons, OrthoInfo", url:"https://www.orthoinfo.org/bodypart/kneelower-leg/compartment-syndrome"},
+    moreSources:[{title:"Compartment Syndrome with Rhabdomyolysis in a Marathon Runner", host:"Clinical Practice and Cases in Emergency Medicine (2018)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6075483/"}]
+  },
+  out_leg_clot:{
+    severity:'mid', band:'See a doctor today', title:"One leg swollen, warm, or sore: possible blood clot",
+    symptoms:"One calf or leg is swollen, warm, or sore to touch. The skin may look red or darker. The other leg feels normal. You can't think of a pulled muscle that explains it.",
+    body:"This can be a blood clot in a deep vein. It can happen to fit people, often after sitting still for a long time, such as the drive or flight home from a race. It can also happen after an injury. The clot can break off and move to the lung, and that can kill.",
+    action:"See a doctor today, or go to urgent care. Don't run on it, and don't massage it. Call 911 if you have trouble breathing, chest pain that gets worse when you breathe in, or a racing heart, or if you cough up blood or feel faint.",
+    steps:[
+      "Tell them about any long drive or flight, a clot before, recent surgery or injury, pregnancy, or birth control or hormones with estrogen.",
+      "Ask: \"Do I need an ultrasound of my leg?\""
+    ],
+    strength:"Strong for the warning signs (CDC). \"Don't massage it\" is common medical advice that isn't on the CDC page.",
+    checked:"2026-12-27",
+    source:{title:"About Venous Thromboembolism (Blood Clots)", host:"CDC (2025)", url:"https://www.cdc.gov/blood-clots/about/"},
+    learn:[{name:"Understanding your risk for blood clots with travel", host:"CDC (2024)", url:"https://www.cdc.gov/blood-clots/risk-factors/travel.html"}]
+  },
+  out_faint_effort:{
+    severity:'high', band:'Stop and get medical help now', title:"Passed out, or almost, while still moving. Get checked even if you feel fine now",
+    symptoms:"You passed out, or came very close to it, during hard effort. Not after you stopped. You are awake now.",
+    body:"Passing out after you stop is often harmless. Passing out while you are still moving is different. It can be the only warning of a heart problem. Sickle cell trait, which many people carry without knowing, can also make you slump to the ground, weak but still able to talk. That is an emergency too.",
+    action:"Stop for the day. Get medical help now: the aid station, the race medical team, or 911. Don't run again until a doctor has checked your heart, even if you feel completely fine.",
+    steps:[
+      "Confused, drowsy, or acting strangely? That can be heat stroke. Call 911, and cool the whole body with cold water now.",
+      "Sit or lie down. Don't stay alone.",
+      "Ask anyone who saw it what they saw. Write it down for the doctor.",
+      "Tell the doctor about anyone in your family who died suddenly or young.",
+      "Ask about a heart tracing (ECG), an ultrasound of the heart, and a sickle cell trait blood test.",
+      "If the person passes out again and isn't breathing normally, start CPR and send for an AED."
+    ],
+    strength:"Strong agreement among heart doctors that passing out during effort always needs heart tests.",
+    checked:"2026-12-27",
+    source:{title:"The Syncopal Athlete", host:"American College of Cardiology (2016)", url:"https://www.acc.org/latest-in-cardiology/articles/2016/04/29/19/06/the-syncopal-athlete"},
+    moreSources:[
+      {title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"},
+      {title:"Exertional Sickling", host:"Korey Stringer Institute", url:"https://koreystringer.institute.uconn.edu/exertional-sickling/"}
+    ],
+    learn:[{name:"Hands-only CPR, shown in 90 seconds", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
+  out_ankle_sprain:{
+    severity:'mid', band:'Stop, and test it carefully', title:"Rolled or twisted ankle that you can still stand on",
+    symptoms:"Pain, swelling, or a bruise, usually on the outside of the ankle. It started when your foot rolled. You can still take more than a few steps on it.",
+    body:"This is probably a sprain. That means that the bands that hold the joint together are stretched or torn. A small break can feel the same, so watch the signs below.",
+    action:"Stop running. If you can walk without the pain growing, walk slowly to the nearest aid station or road. Keep your shoe on for support until you are there. Then rest it, cool it, and raise it.",
+    steps:[
+      "First 2 to 3 days: rest it. Put ice in a cloth on it for up to 20 minutes, every 2 to 3 hours. Wrap it during the day. Raise it on a pillow.",
+      "First 2 days: no hot baths, no alcohol, and no massage. They can add swelling.",
+      "When it hurts less, start moving it gently so that it doesn't get stiff.",
+      "Get care today if you can't take more than a few steps, the pain or swelling is bad or growing, or it is very stiff.",
+      "Go to an emergency department now if you heard a crack, the ankle changed shape, the foot is numb or tingling, or the skin looks blue or gray, or feels cold.",
+      "Most sprains feel better after about 2 weeks. Running may have to wait up to 8 weeks."
+    ],
+    strength:"Good. NHS advice. Keeping the shoe on is practical advice for the trail, not from the NHS page.",
+    checked:"2026-12-27",
+    source:{title:"Sprains and strains", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sprains-and-strains/"}
+  },
+  out_cant_use:{
+    severity:'high', band:'Get medical help now', title:"Can't use the arm or leg after a fall: possible broken bone",
+    symptoms:"You can't put weight on it or use it. It looks bent or out of place. It is swollen, or it hurts too much to touch.",
+    body:"The bone may be broken, or a joint may be out of place. Walking on it can make it worse.",
+    action:"Stop, and don't put weight on it. Call 911 or send for help if you can't get out safely, if it looks bent or out of place, if bone shows, if it bleeds a lot, or if the fingers or toes are numb or a strange color. Otherwise, keep it still and go to an emergency department today.",
+    steps:[
+      "Keep it in the position you found it. Don't try to straighten it.",
+      "Bleeding a lot: press hard with a clean cloth, and keep pressing. If bone shows, press around it, not on it. Don't push it back in.",
+      "If the neck or back may be hurt, don't move. Call 911.",
+      "Stay warm while you wait. Put on every layer. You cool down fast when you stop."
+    ],
+    strength:"Standard first aid advice from one hospital.",
+    checked:"2026-12-27",
+    source:{title:"Fractures (broken bones): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641"}
+  },
   out_hypothermia:{
     severity:'high', band:'Get emergency help now', title:"Dangerously cold: call for help, keep them flat, and wrap them up",
-    symptoms:"Confused, very sleepy, clumsy, or slurring words. Hands fumble. Shivering has slowed down or stopped, but the person is still cold.",
+    symptoms:"Confused, very sleepy, stumbling, slurring words, or not able to walk. Shivering has slowed down or stopped, but the person is still cold.",
     body:"The body has become so cold that the brain and heart don't work normally. The medical name is hypothermia. When shivering stops in someone who is still cold, it's a bad sign. It doesn't mean they are warming up. Rough handling, or getting up to walk, can harm the heart.",
     action:"Call 911 or your local emergency number now, or send someone for help. Lay the person down flat, out of the wind. Move them gently. Don't let them stand or walk. Put clothing, packs, or a pad under them. Wrap the whole body, with the head and neck covered.",
     steps:[
+      "Alone? Call 911 now and give your location. Get out of the wind, put on everything you have, cover your head, and stay lying or sitting on your pack.",
       "Put something under them first, so they aren't lying on cold ground.",
       "Wrap dry layers around them, then a waterproof or foil layer on the outside to block wind and water. Cover the head and neck.",
       "Still outside in the cold: leave wet clothes on, and wrap over them. Inside a warm place: take wet clothes off gently.",
@@ -86,31 +397,58 @@ const OUTCOMES = {
   },
   out_hypoglycemia:{
     severity:'mid', title:"Likely low blood sugar",
-    symptoms:"Shakiness, lightheadedness, irritability — connected to having under-fueled for the effort.",
-    body:"Shakiness connected to under-fueling is a common, usually straightforward fix — but it can look similar to more serious things early on, so it's worth confirming it actually resolves.",
-    action:"Take in fast-acting carbs (gel, sugary drink, fruit) now. You should start feeling better within 15 minutes. If you don't improve, or you get worse, treat this as the more serious possibilities above — stop and seek help.",
-    source:{title:"Common Trail Running Injuries and How to Avoid Them", host:"CTS / Jason Koop", url:"https://trainright.com/trail-running-injuries-and-how-to-avoid-them/"}
+    symptoms:"Shaky, weak, light-headed, or in a bad mood. You haven't eaten in a while.",
+    body:"Your body may be short of sugar to burn. Eating usually fixes it quickly. Other problems can feel the same at first, so check that it really gets better.",
+    action:"Stop. Eat or drink 15 to 20 grams of sugar now: a gel, half a cup of juice or regular soda, or candy. The label shows the grams. If you aren't better in 10 to 15 minutes, have the same amount again and get medical help.",
+    steps:[
+      "Once you feel better, eat something more filling before you go on.",
+      "If you have diabetes, check your blood sugar and follow your own plan.",
+      "If the person is confused, very sleepy, has a seizure, or can't swallow well, don't give food or drink. Call 911."
+    ],
+    strength:"Strong for people with diabetes. For runners without diabetes it is borrowed from that advice. We found no studies of them (Dec 27, 2026).",
+    checked:"2026-12-27",
+    source:{title:"Treatment of Low Blood Sugar (Hypoglycemia)", host:"CDC (2024)", url:"https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"},
+    moreSources:[{title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}]
   },
   out_uncertain:{
-    severity:'mid', title:"Not a clear match — treat this cautiously",
-    body:"Feeling genuinely unwell mid-effort without a clean explanation is exactly the situation sports medicine literature says deserves an actual evaluation, not a guess. Several serious and several benign conditions can look similar in the first few minutes.",
-    action:"Stop. Don't push through it. Get to medical support if it's available (aid station, event medical), or have someone stay with you and reassess in 10–15 minutes. If anything moves toward confusion, worsening nausea, chest discomfort, or you're getting worse rather than better, treat it as an emergency.",
-    source:{title:"Exercise-Associated Collapse", host:"StatPearls / NCBI Bookshelf", url:"https://www.ncbi.nlm.nih.gov/books/NBK576425/"}
+    severity:'mid', title:"Not a clear match. Treat this carefully.",
+    body:"You feel unwell, and the answers don't point to one cause. Harmless and serious problems can feel the same in the first few minutes. A person should look at you, not only an app.",
+    action:"Stop. Don't push through it. If you are high in the mountains, don't go higher, and go down if you feel worse. Go to an aid station or medical tent if there is one, or have someone stay with you. Check again in 15 minutes. If you aren't clearly better, get medical care today. Call 911 for confusion, passing out, chest pressure, trouble breathing, or throwing up again and again.",
+    strength:"Practical advice, based on heart doctors' guidance for race medical tents. The 15 minutes is our own limit.",
+    checked:"2026-12-27",
+    source:{title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"}
   },
   out_eac:{
-    severity:'low', title:"Likely exercise-associated collapse (benign)",
-    symptoms:"Faint, unsteady, or dizzy right after stopping or finishing — improves with lying down.",
-    body:"Feeling faint or unsteady right after stopping — especially after a long effort — is usually exercise-associated collapse: blood pooling in your legs once your muscles stop actively pumping it back. It's the most common reason athletes need help at a finish line, and it's generally not dangerous.",
-    action:"Keep lying down with legs elevated above heart level. You should start improving within several minutes. Sip fluids once you're not lightheaded. If you don't improve, or mental status changes, that's no longer routine — seek medical attention.",
-    source:{title:"Exercise-Associated Collapse", host:"StatPearls / NCBI Bookshelf", url:"https://www.ncbi.nlm.nih.gov/books/NBK576425/"}
+    severity:'low', title:"Likely a harmless faint feeling after stopping",
+    symptoms:"You felt faint, dizzy, or wobbly soon after you stopped or finished. You are awake and thinking clearly. You feel better lying down.",
+    body:"While you run, your leg muscles push blood back up to your heart. When you stop suddenly, blood stays in your legs for a while, and you feel faint. The medical name is exercise-associated collapse. It's the most common reason runners need help at a finish line.",
+    action:"Lie down and raise your legs above your heart. You should feel better within several minutes. Sip a drink once you aren't dizzy and you feel thirsty. Get medical help if you aren't clearly better in 15 minutes. Call 911 for confusion, chest pressure, or trouble breathing.",
+    steps:[
+      "Get up slowly: sit first, then stand.",
+      "Has this happened after hard efforts before? Don't run hard again until a doctor has checked your heart. Ask about a blood test for sickle cell trait too.",
+      "Did it start before you stopped running? Then this page is wrong for you. Go back and choose \"Passed out, or almost passed out, while still moving\"."
+    ],
+    prevention:"Keep walking for a few minutes after you finish. Don't stop dead at the line.",
+    strength:"Good for the cause. Raising the legs comes from the 2011 review. The recovery times and the advice about earlier faints are our own cautious rules.",
+    checked:"2026-12-27",
+    source:{title:"What to Watch for in the Medical Tents: Non-Cardiac Emergencies and Challenges Faced in Race Medicine", host:"American College of Cardiology (2021)", url:"https://www.acc.org/latest-in-cardiology/articles/2021/10/05/16/42/what-to-watch-for-in-the-medical-tents"},
+    moreSources:[{title:"Exercise-associated collapse: an evidence-based review and primer for clinicians", host:"British Journal of Sports Medicine (2011), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/21948122/"}]
   },
   out_eamc:{
-    severity:'low', title:"Likely exercise-associated muscle cramping",
-    symptoms:"Cramping confined to specific muscles (calves, hamstrings, quads) — everything else feels normal.",
-    body:"Cramping confined to specific muscles during sustained effort is common and usually benign — most likely a combination of muscle fatigue and fluid/salt losses, not a sign of anything more serious.",
-    action:"Stop, gently stretch and massage the muscle. Take in fluid and sodium (salted snack, electrolyte drink). It usually resolves with rest — if it keeps recurring across an event, that's worth adjusting your electrolyte strategy, not just treating each cramp.",
-    prevention:"A tested electrolyte and fluid strategy for your expected duration and conditions, rather than reacting cramp by cramp.",
-    source:{title:"ACSM Position Stand: Exertional Heat Illness", host:"American College of Sports Medicine / PubMed", url:"https://pubmed.ncbi.nlm.nih.gov/17473783/"}
+    severity:'low', title:"Likely a normal muscle cramp",
+    symptoms:"One or a few muscles cramp hard, such as a calf, hamstring, or thigh. The rest of you feels normal.",
+    body:"This is common in long or hard efforts. It comes mostly from tired muscles and the nerves that control them. A lack of water or salt plays a much smaller part than people think.",
+    action:"Stop, and stretch the cramped muscle gently. Hold the stretch until the cramp lets go. That is the fastest and safest fix. Drink only if you feel thirsty.",
+    steps:[
+      "When it lets go, rest a little and rub the muscle. Then start again slowly.",
+      "Don't drink large amounts to stop a cramp. Drinking too much, even sports drinks, can make your blood sodium dangerously low.",
+      "Pain that keeps growing after you stop, or a tight leg or numb foot, is not a cramp. Go to an emergency department now.",
+      "Get medical help now if you also feel dizzy or sick, throw up, pass out, get confused, or have dark pee."
+    ],
+    prevention:"Train for the length and speed of your race. If one muscle keeps cramping, ask a doctor or physical therapist about it.",
+    strength:"Good. One expert review (2022) gives stretching its top grade. Proof for drinks, salt, and magnesium is weak or mixed.",
+    checked:"2026-12-27",
+    source:{title:"An Evidence-Based Review of the Pathophysiology, Treatment, and Prevention of Exercise-Associated Muscle Cramps", host:"Journal of Athletic Training (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277"}
   },
   blisters:{
     severity:'low', title:'Blisters',
@@ -201,12 +539,25 @@ const OUTCOMES = {
     source:{title:"Trail and Ultra Running Injuries and How to Heal Up!", host:"Run Infinite", url:"https://runinfinite.com/common-trail-and-ultra-running-injuries/"}
   },
   rhabdomyolysis:{
-    severity:'high', title:'Possible Rhabdomyolysis',
-    symptoms:"Muscle pain far beyond normal soreness, swelling, and weakness in the affected muscles — classically with dark, tea- or cola-colored urine. Can affect any large muscle group, including the back, shoulders, or thighs, not just legs. Symptoms often don't show up until 1–3 days after the effort that caused it, not right away.",
-    body:"Rhabdomyolysis is serious muscle-fiber breakdown, most often triggered by unusually intense or unaccustomed effort (a much bigger jump in volume or intensity than your body is used to), heat, or dehydration. Muscle contents leaking into the bloodstream can overwhelm the kidneys — this is not the same thing as ordinary next-day soreness.",
-    action:"If you have dark tea/cola-colored urine, are unable to move a limb, can't urinate for several hours, or have severe swelling alongside the pain — seek medical attention now, this needs a blood test to rule out. Don't wait to see if it passes.",
-    prevention:"Progress intensity and volume gradually, especially after time off, and take heat and hydration seriously on hard efforts.",
-    source:{title:"Signs and Symptoms of Rhabdomyolysis", host:"CDC", url:"https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"}
+    severity:'high', title:'Possible muscle breakdown: dark pee, very little pee, growing swelling, or extreme muscle pain',
+    symptoms:"Your pee is brown, red, or the color of tea or cola. Or your muscles hurt far more than normal, or are swollen or weak. You can have only one of these. Dark pee can come with no muscle pain at all. Very little pee, or swelling all over your body, can mean the kidneys are not working well. Your pee can look normal again by then. It can start hours or days after the effort.",
+    body:"Damaged muscle is leaking into your blood. The medical name is rhabdomyolysis. It can harm your kidneys. Very hard or very new effort, heat, and not drinking enough make it more likely. Painkillers such as ibuprofen and naproxen can harm the kidneys too.",
+    action:"Go to an emergency department today, even if you feel fine otherwise. Ask for a blood test for muscle breakdown (creatine kinase, or CK) and a kidney test. Don't wait to see if your pee clears up.",
+    steps:[
+      "Go now, not later, if you haven't peed for 12 hours after a long effort, your body is swelling, or a limb is very weak.",
+      "Don't try to flush it out with lots of water. On the way there, drink only if you are thirsty.",
+      "Don't take ibuprofen, naproxen, or aspirin.",
+      "One leg or arm feels tight, hard, or numb, and the pain keeps growing: say that first when you arrive. It may need surgery right away.",
+      "Don't exercise until a doctor says you can.",
+      "If you drank a lot, and you feel sick or puffy, say so. Low blood sodium can happen at the same time."
+    ],
+    prevention:"Build up hard efforts step by step, above all after time off. Don't take ibuprofen or similar painkillers to get through a race.",
+    strength:"Strong for dark pee, severe muscle pain, and weakness (CDC). Swelling, very little pee, and the 12 hours come from a sports doctor's article (2018). Pee that looks normal again comes from one case report.",
+    checked:"2026-12-27",
+    source:{title:"Signs and Symptoms of Rhabdomyolysis", host:"CDC (2026)", url:"https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html"},
+    moreSources:[{title:"Severe Kidney Injury After a 110-km Trail Race", host:"Case report, PubMed Central", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7249747/"},
+      {title:"Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial", host:"Emergency Medicine Journal (2017), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/28679502/"}],
+    learn:[{name:"Let's Break It Down: Rhabdomyolysis in Ultramarathons", host:"iRunFar (2018)", url:"https://www.irunfar.com/break-it-down-exertional-rhabdomyolysis-in-ultramarathons"}]
   },
   doms:{
     severity:'low', title:'Likely Normal Muscle Soreness',
@@ -223,17 +574,34 @@ const OUTCOMES = {
     source:{title:"Most Common Running Injuries", host:"Marathon Handbook", url:"https://marathonhandbook.com/most-common-running-injuries/"}
   },
   out_uncertain_pain:{
-    severity:'mid', title:"Doesn't clearly match a common pattern",
-    body:"Not every ache fits a textbook description, and that's okay — but pain that's new, unexplained, or doesn't match ordinary training soreness is worth getting a second opinion on rather than guessing.",
-    action:"Rest the area and watch it for the next day or two. If it's getting worse rather than better, is severe, or you're genuinely unsure, get it looked at by a medical professional rather than continuing to train through it.",
-    source:{title:"Exercise-Associated Collapse", host:"StatPearls / NCBI Bookshelf", url:"https://www.ncbi.nlm.nih.gov/books/NBK576425/"}
+    severity:'mid', band:'Stop, and check it', title:"Pain that doesn't match one cause",
+    symptoms:"The pain is new, or it doesn't feel like normal soreness, and the answers don't point to one cause.",
+    body:"Many different problems can feel like this. An app can't tell them apart. How bad the pain is, and whether it is growing, tells you how fast to get help.",
+    action:"Stop. If the pain is severe, constant, or getting worse, or you also feel ill, get medical care now. If it's mild and you feel well, rest the area for a day or two, and see a doctor if it isn't clearly better.",
+    stepsTitle:"Go to an emergency department now if",
+    steps:[
+      {when:"Arm or leg:", do:"it has changed shape, it is numb or tingling, or the skin looks blue or gray, or feels cold. Or you heard a crack."},
+      {when:"Belly:", do:"the pain started suddenly and is severe, you throw up blood, your poop is black and sticky, or you can't pee at all."},
+      {when:"Back or neck:", do:"a leg or arm is weak or numb, you can't control your pee or poop, or it started with a hard fall."}
+    ],
+    strength:"Good for arms, legs, and belly (NHS). The lines for back and neck are standard medical advice. We couldn't open the page for them on Dec 27, 2026.",
+    checked:"2026-12-27",
+    source:{title:"Sprains and strains", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sprains-and-strains/"},
+    moreSources:[{title:"Stomach ache", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/stomach-ache/"}]
   },
   out_chest_muscular:{
-    severity:'low', title:'Likely a muscular chest strain',
-    symptoms:"Sharp, localized pain that gets worse when you press directly on the spot or move/twist your chest — often after a specific movement or a recent change in training.",
-    body:"Chest wall muscle strain (including costochondritis, irritation where rib cartilage meets the breastbone) is the most common non-cardiac cause of chest pain during exercise, and it behaves differently from cardiac pain: it's reproducible by pressing on it or moving.",
-    action:"Rest from activities that worsen it for a few days, ice the area, and avoid the movement that aggravates it. If you're ever unsure, or it doesn't match this pattern cleanly, get it checked rather than assuming — chest pain is worth being conservative about.",
-    source:{title:"What To Know About Chest Pain After Exercise", host:"Cleveland Clinic", url:"https://health.clevelandclinic.org/chest-pain-after-exercise"}
+    severity:'mid', band:'Probably a muscle or rib. Be careful.', title:"Sharp chest pain in one spot that hurts when you press it",
+    symptoms:"A sharp pain in one small spot. It hurts more when you press on it, or when you twist or reach. It often starts after a certain movement, a fall, or a change in training.",
+    body:"Pain that you can bring back by pressing on it usually comes from a muscle, a rib, or the joint where a rib meets the breastbone. A heart problem is less likely, but pressing on it can't rule one out completely.",
+    action:"Rest from what makes it hurt for a few days. Call 911 if you also have pressure or squeezing, trouble breathing, a cold sweat, nausea, or feel faint, or if the pain spreads to your arm, back, neck, or jaw. If the pain gets worse when you breathe in, go to an emergency department now.",
+    steps:[
+      "See a doctor even if the pain goes away.",
+      "Call 911 if the pain came during or after exercise, and someone in your family died suddenly from a heart problem."
+    ],
+    strength:"Good. A 2008 study that combined 28 others found that soreness to touch makes a heart attack less likely, not impossible. It looked at people who were at low risk.",
+    checked:"2026-12-27",
+    source:{title:"Chest Pain After Exercising: Should You Be Concerned?", host:"Cleveland Clinic (2026)", url:"https://health.clevelandclinic.org/chest-pain-after-exercise"},
+    moreSources:[{title:"Signs and symptoms in diagnosing acute myocardial infarction and acute coronary syndrome", host:"British Journal of General Practice (2008), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/18307844/"}]
   },
   out_chest_cardiac:{
     severity:'high', title:"Possible heart problem: stop now and call for emergency help",
@@ -261,17 +629,17 @@ const NODES = {
   loc_root:{
     text:"Where do you feel it?",
     opts:[
-      {label:"Head or face", next:'q_generic'},
+      {label:"Head or face", next:'p_head'},
       {label:"Neck or jaw", next:'q_upper'},
       {label:"Chest", next:'q_chest'},
       {label:"Shoulder or arm", next:'q_upper'},
       {label:"Back", next:'q_upper'},
       {label:"Stomach or abdomen", next:'q_upper'},
-      {label:"Hip or groin", next:'q_generic'},
+      {label:"Hip or groin", next:'p_hip'},
       {label:"Thigh", next:'q_generic'},
       {label:"Knee", next:'p_knee'},
       {label:"Shin (front of lower leg)", next:'p_shin'},
-      {label:"Calf (back of lower leg)", next:'q_generic'},
+      {label:"Calf (back of lower leg)", next:'p_calf'},
       {label:"Ankle", next:'q_ankle'},
       {label:"Foot", next:'p_foot'},
       {label:"More than one place / all over", next:'q_generic'}
@@ -282,16 +650,73 @@ const NODES = {
     text:"Do you also have any of these right now: pressure or tightness in your chest, more trouble breathing than your effort explains, a cold sweat, or feeling like you might pass out?",
     opts:[
       {label:"Yes, one or more of those", next:'out_chest_cardiac'},
+      {label:"No, but the pain gets worse when I breathe in", next:'out_lung_clot'},
       {label:"No, none of those", next:'q_generic'}
     ]
   },
   q_generic:{
     text:"What does it feel like?",
     opts:[
+      {label:"I can't use it, or I can't put weight on it", next:'out_cant_use'},
+      {label:"The pain keeps getting worse after I stopped, and it feels tight, hard, or numb", next:'out_compartment'},
       {label:"Hot, burning, tingling, or rubbing", next:'q_friction'},
       {label:"Deep, severe pain — way more than normal soreness — with swelling, weakness, or dark urine", next:'rhabdomyolysis'},
       {label:"Just sore, tired, or achy — the normal kind after a hard effort", next:'doms'},
       {label:"None of these match, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  p_head:{
+    text:"Did you hit your head, or fall hard?",
+    opts:[
+      {label:"Yes", next:'h_root'},
+      {label:"No. I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
+      {label:"No, my head hurts or I feel dizzy or sick", next:'q1'},
+      {label:"No, it's my skin (burning, rubbing, or raw)", next:'q_friction'}
+    ]
+  },
+  h_root:{
+    text:"Look for these danger signs. Do you see even one?",
+    list:[
+      "Passed out, even for a moment",
+      "Confused, very sleepy, or acting differently",
+      "Blood or clear fluid from the ear or nose",
+      "A headache that keeps getting worse",
+      "Throwing up more than once",
+      "Slurred speech, weakness, numbness, or a seizure",
+      "One pupil (the black part of the eye) bigger than the other",
+      "Neck pain"
+    ],
+    opts:[
+      {label:"Yes, at least one", next:'out_head_danger'},
+      {label:"No, but the head was hit", next:'out_concussion'},
+      {label:"The head wasn't hit. Something else hurts", next:'loc_root_after_fall'}
+    ]
+  },
+  // After a fall with no hit to the head. It doesn't lead back to loc_root, so that no path can go in a circle.
+  loc_root_after_fall:{
+    text:"Which one fits best?",
+    opts:[
+      {label:"My back, chest, or belly hurts a lot", next:'out_emergency'},
+      {label:"I can't use it or put weight on it. It hurts too much, looks bent, or the bone may be broken", next:'out_cant_use'},
+      {label:"I can use it almost like normal. It's sore or scraped", next:'q_generic'}
+    ]
+  },
+  p_hip:{
+    text:"Which one is closest?",
+    opts:[
+      {label:"I can't put my full weight on that leg", next:'out_hip_bone'},
+      {label:"Deep in the groin or the front of the hip. Worse when I run or put weight on that leg", next:'out_hip_bone'},
+      {label:"The outside of the hip, the buttock, or a muscle I can press on. I can stand on that leg", next:'q_generic'},
+      {label:"On the skin (burning, rubbing, or raw)", next:'q_friction'}
+    ]
+  },
+  p_calf:{
+    text:"Which one is closest?",
+    opts:[
+      {label:"The pain keeps getting worse after I stopped. The leg feels tight or hard, or the foot tingles or is numb", next:'out_compartment'},
+      {label:"One calf is swollen, warm, or sore to touch, and I didn't pull a muscle", next:'out_leg_clot'},
+      {label:"It cramps, and the rest of me feels fine", next:'out_eamc'},
+      {label:"None of those", next:'q_generic'}
     ]
   },
   q_friction:{
@@ -303,17 +728,20 @@ const NODES = {
     ]
   },
   q_chest:{
-    text:"Is it a sharp pain in one spot that gets worse when you press on it or move/twist your chest? Or more like pressure, squeezing, or tightness that doesn't change when you press or move — especially if it's getting worse the longer you push, or comes with shortness of breath, dizziness, or nausea?",
+    text:"Which one is closest?",
     opts:[
-      {label:"Sharp, one spot, worse with pressing or moving", next:'out_chest_muscular'},
-      {label:"Pressure or squeezing, unaffected by pressing or moving, or with shortness of breath/dizziness/nausea", next:'out_chest_cardiac'}
+      {label:"Pressure, squeezing, or tightness. Or any chest pain with trouble breathing, dizziness, a cold sweat, or feeling sick", next:'out_chest_cardiac'},
+      {label:"Sharp, and worse when I breathe in", next:'out_lung_clot'},
+      {label:"Sharp, in one small spot, and worse when I press on it or twist", next:'out_chest_muscular'},
+      {label:"I'm not sure", next:'out_chest_cardiac'}
     ]
   },
   q_ankle:{
-    text:"Is it right at the back of your ankle, in the tendon — worse in the morning or on hills? Or did you twist or roll it?",
+    text:"Which one is closest?",
     opts:[
       {label:"Back of ankle, in the tendon, worse mornings/hills", next:'achilles'},
-      {label:"Twisted or rolled it", next:'out_uncertain_pain'},
+      {label:"I can't put weight on it", next:'out_cant_use'},
+      {label:"Twisted or rolled it, and I can still stand on it", next:'out_ankle_sprain'},
       {label:"Neither of those", next:'q_generic'}
     ]
   },
@@ -353,6 +781,7 @@ const NODES = {
     text:"Is it your toes, or the top of your foot?",
     opts:[
       {label:"Toes", next:'p_foot_toes'},
+      {label:"My foot is numb or burning, and the leg or foot feels tight and hurts more and more", next:'out_compartment'},
       {label:"Top of the foot", next:'q_generic'}
     ]
   },
@@ -369,6 +798,7 @@ const NODES = {
     opts:[
       {label:"Broad ache along the shin", next:'shin-splints'},
       {label:"Pinpoint spot, worsening, doesn't warm away", next:'stress-fracture'},
+      {label:"The pain keeps getting worse after I stopped, and the leg feels tight or hard, or the foot is numb", next:'out_compartment'},
       {label:"Neither of those", next:'q_generic'}
     ]
   },
@@ -381,18 +811,23 @@ const NODES = {
     ]
   },
   q1:{
-    text:"First: has someone passed out, or are they not breathing normally? If not: is this happening while you're still moving, or did it start after you stopped or finished?",
+    text:"What is happening?",
     opts:[
-      {label:"Someone has passed out, won't wake up, or isn't breathing normally", next:'out_emergency'},
-      {label:"It's happening now, mid-effort", next:'q2'},
-      {label:"It started after I stopped or finished", next:'q_eac'}
+      {label:"Someone collapsed and won't wake up, or isn't breathing normally", next:'out_emergency'},
+      {label:"Confused, very drowsy, slurring words, or acting strangely", next:'out_emergency'},
+      {label:"Passed out, or almost passed out, while still moving. Now fully awake, and answers questions normally", next:'out_faint_effort'},
+      {label:"Awake and feeling bad, and it started while moving", next:'q2'},
+      {label:"Awake and feeling bad, and it started after stopping or finishing", next:'q_eac'}
     ]
   },
   q2:{
-    text:"Are you (or they) thinking clearly — able to say your name, where you are, what's going on? Is there confusion, slurred speech, or acting strangely? And is there any chest pressure, squeezing, or tightness, even if it seems mild?",
+    text:"Say your name, where you are, and what day it is. Then pick the first line that fits, even if it seems mild.",
     opts:[
       {label:"Confusion, slurred speech, or acting strangely", next:'out_emergency'},
       {label:"Chest pressure, squeezing, or tightness", next:'out_chest_cardiac'},
+      {label:"The main problem is trouble breathing", next:'b_root'},
+      {label:"Itching, hives, or a swollen face, lips, or tongue came with it", next:'a_root'},
+      {label:"I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
       {label:"Thinking clearly, no chest symptoms, just feel bad", next:'q4'}
     ]
   },
@@ -404,7 +839,7 @@ const NODES = {
     ]
   },
   q4:{
-    text:"Have you been drinking a lot over several hours (water or sports drinks), more than you were thirsty for? And do you feel bloated, or are your hands or feet puffy, or your rings, watch, or shoes tight?",
+    text:"Have you been drinking a lot over several hours: more than you usually do, or big amounts at every stop? It counts even if you still feel thirsty. Now you feel sick, shaky, bloated, or dizzy, or your head hurts, or your face, hands, or feet look puffy.",
     opts:[
       {label:"Yes, that matches", next:'out_hyponatremia'},
       {label:"No, that doesn't match", next:'q3'}
@@ -418,32 +853,121 @@ const NODES = {
     ]
   },
   q_eac:{
-    text:"Now that you've stopped, are you (or they) alert and able to answer normally? Is there any chest pressure, squeezing, or tightness? And does lying down with legs raised start to help within a few minutes?",
+    text:"Now that you've stopped, which one fits you (or them) best?",
     opts:[
+      {label:"Confused, not fully awake, or acting strangely", next:'out_emergency'},
       {label:"Chest pressure, squeezing, or tightness", next:'out_chest_cardiac'},
-      {label:"Yes — alert, no chest symptoms, and elevating legs helps", next:'out_eac'},
-      {label:"No improvement, or not fully alert", next:'out_emergency'}
+      {label:"The main problem is trouble breathing", next:'b_root'},
+      {label:"Itching, hives, or a swollen face, lips, or tongue came with it", next:'a_root'},
+      {label:"Awake and answering normally, no chest pressure", next:'q_eac_fluid'}
+    ]
+  },
+  // Low blood sodium often starts after the finish, sometimes hours later, so ask here too.
+  q_eac_fluid:{
+    text:"Did you drink a lot during or after the effort: more than you usually do, or big amounts at every stop? It counts even if you still feel thirsty. Now you feel sick, shaky, bloated, or dizzy, or your head hurts, or your face, hands, or feet look puffy.",
+    opts:[
+      {label:"Yes, that matches", next:'out_hyponatremia'},
+      {label:"No, that doesn't match", next:'q_eac_legs'}
+    ]
+  },
+  q_eac_legs:{
+    text:"Lie down and raise your legs. Do you feel better within a few minutes?",
+    opts:[
+      {label:"Yes, that helps", next:'out_eac'},
+      {label:"I feel hot, and I'm sweating a lot", next:'out_heat_exhaustion'},
+      {label:"No, I don't feel better", next:'out_uncertain'}
+    ]
+  },
+  b_root:{
+    text:"Do you (or they) have any of these right now?",
+    list:[
+      "Can't say a full sentence without stopping for air, even after resting for a minute",
+      "Lips or face look blue or gray",
+      "About to pass out",
+      "A gurgling or bubbling sound in the chest, or pink, frothy spit"
+    ],
+    opts:[
+      {label:"Yes, at least one", next:'out_breath_emergency'},
+      {label:"Pressure, squeezing, or tightness in the chest right now", next:'out_chest_cardiac'},
+      {label:"Itching, hives, or a swollen face, lips, or tongue came with it", next:'out_anaphylaxis'},
+      {label:"I'm high in the mountains (above about 8,000 feet, or 2,500 m), or I came up in the last few days", next:'alt_root'},
+      {label:"None of those", next:'b_kind'}
+    ]
+  },
+  b_kind:{
+    text:"Which one is closest?",
+    opts:[
+      {label:"A tight or choking feeling in my throat, neck, or jaw, right now", next:'out_chest_cardiac'},
+      {label:"A tight, squeezed, or choking feeling, or bad breathlessness, that came while I was running and went away when I rested", next:'out_effort_warning'},
+      {label:"A sharp pain when I breathe in, or I got short of breath suddenly and don't know why", next:'out_lung_clot'},
+      {label:"Coughing, or a whistling sound when I breathe", next:'out_asthma'},
+      {label:"None of those, or I'm not sure", next:'out_uncertain'}
+    ]
+  },
+  a_root:{
+    text:"Did you get itchy skin or hives, and is there any of these too?",
+    list:[
+      "Trouble breathing, or a tight throat",
+      "Swelling of the face, lips, or tongue",
+      "Belly cramps, or throwing up",
+      "Dizziness, or passing out"
+    ],
+    opts:[
+      {label:"No itching or hives. I drank a lot, and my hands, feet, or face are puffy", next:'out_hyponatremia'},
+      {label:"No itching or hives. Only one leg is swollen", next:'out_leg_clot'},
+      {label:"Yes, at least one", next:'out_anaphylaxis'},
+      {label:"No, only itching or hives on my skin", next:'out_hives'},
+      {label:"No itching or hives. My body has been swelling more and more in the hours or days after a long effort", next:'rhabdomyolysis'}
+    ]
+  },
+  alt_root:{
+    text:"Do you (or they) have any of these, now or in the last day? It counts even if it came and went.",
+    list:[
+      "Out of breath while resting, or much more easily than the others",
+      "A new cough, or a gurgling sound in the chest",
+      "Confused, very sleepy, or acting strangely",
+      "Stumbling, or can't walk in a straight line",
+      "Trouble seeing"
+    ],
+    opts:[
+      {label:"Yes, at least one", next:'out_alt_down'},
+      {label:"No, but I have a headache, or I feel sick, dizzy, or very tired", next:'out_alt_mild'},
+      {label:"None of those", next:'out_uncertain'}
+    ]
+  },
+  t_root:{
+    text:"What looks wrong?",
+    opts:[
+      {label:"My pee is, or was, brown, red, or the color of tea or cola", next:'rhabdomyolysis'},
+      {label:"After a long effort, I pee very little, or I haven't peed for 12 hours", next:'rhabdomyolysis'},
+      {label:"There is blood in my poop, or my poop is black", next:'out_gut_bleed'}
     ]
   },
   c1:{
-    text:"Is this localized to specific muscles (calves, hamstrings, quads), with everything else feeling normal — or is it widespread, or alongside confusion, real nausea, or swelling?",
+    text:"Which one fits best?",
     opts:[
-      {label:"Localized muscle cramping only", next:'out_eamc'},
-      {label:"Widespread, or with other symptoms too", next:'c_redirect'}
+      {label:"One or a few muscles cramp, and the rest of me feels normal", next:'out_eamc'},
+      {label:"Cramps with something else: dizzy, sick, confused, puffy, dark pee, or cramps all over", next:'c_redirect'}
     ]
   },
   c_redirect:{
-    text:"That combination is bigger than simple cramping — it overlaps with heat illness and hyponatremia, which need a proper look rather than being treated as ordinary cramps. Pick whichever matches best:",
+    text:"That can be more than a normal cramp. Which one fits best?",
     opts:[
-      {label:"Also feeling faint, nauseous, or confused", next:'q1'},
-      {label:"Mainly severe, widespread muscle pain or swelling", next:'q_generic'}
+      {label:"Confused, very drowsy, or acting strangely", next:'out_emergency'},
+      {label:"Cramps all over, or dizzy, sick, faint, or puffy", next:'q1'},
+      {label:"Dark pee, or very bad muscle pain or swelling in many places", next:'rhabdomyolysis'}
     ]
   }
 };
 
 const DECISION_TREES = [
   { id:'location', title:"Something hurts, or feels off", blurb:"Point to where it is — you don't need to know the name of the injury to get here.", root:'loc_root' },
-  { id:'collapse', title:"Feeling faint, dizzy, nauseous, or like you might collapse", blurb:"The most important cluster to get right — several very different causes look similar at first, and the wrong response can make some of them worse.", root:'q1' },
+  { id:'collapse', title:"Someone collapsed, or you feel faint, dizzy, or sick", blurb:"The most important cluster to get right — several very different causes look similar at first, and the wrong response can make some of them worse.", root:'q1' },
+  { id:'breathing', title:"Trouble breathing, or a tight or choking feeling", blurb:"During a run, after it, or one that keeps coming back.", root:'b_root' },
+  { id:'altitude', title:"Feeling ill high in the mountains", blurb:"Above about 8,000 feet (2,500 m), or within a few days of going up.", root:'alt_root' },
+  { id:'head', title:"Hit your head, or had a bad fall", blurb:"Check for danger signs first, even if you (or they) say it's fine.", root:'h_root' },
+  { id:'allergy', title:"Itching, hives, or swelling", blurb:"It can start with a sting, a food, a medicine, or the run itself.", root:'a_root' },
+  { id:'toilet', title:"Pee or poop looks wrong", blurb:"Dark pee, no pee, or blood. These matter even if you feel fine.", root:'t_root' },
   { id:'cramping', title:"Muscle cramping", blurb:"Usually simple, but worth a quick check to make sure it isn't part of something bigger.", root:'c1' }
 ];
 
@@ -451,6 +975,8 @@ const DECISION_TREES = [
 // already knows what it's called and just wants to jump straight there.
 const DIRECT_INDEX = [
   'out_emergency','out_chest_cardiac','out_hypothermia','out_hyponatremia','out_heat_exhaustion',
+  'out_anaphylaxis','out_head_danger','out_concussion','out_faint_effort','out_effort_warning','out_lung_clot','out_leg_clot',
+  'out_alt_down','out_alt_mild','out_asthma','out_gut_bleed','out_hip_bone','out_compartment','out_ankle_sprain',
   'blisters','chafing','black-toenails','bruised-ball-of-foot','it-band','plantar-fasciitis',
   'shin-splints','achilles','runners-knee','stress-fracture','side-stitch',
   'rhabdomyolysis','doms','hot_spot_warning'

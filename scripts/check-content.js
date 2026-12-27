@@ -1,6 +1,7 @@
 /* Content checks for Tribal Knowledge.
    Loads the data the same way the app does, then fails on broken links,
-   missing sources, unreachable outcomes, or render errors.
+   missing sources, unreachable outcomes, render errors, or an accident case
+   whose path through the questions no longer works.
    Usage: node scripts/check-content.js */
 const fs = require('fs');
 const vm = require('vm');
@@ -70,10 +71,26 @@ for (const id of Object.keys(OUTCOMES)) {
   }
 }
 
+// 5) real accident cases: each path must still exist and end on the same page.
+// A case marked "missing" waits for a branch that isn't built yet, so it is counted but its path may end anywhere.
+const cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases.json'), 'utf8'));
+const roots = new Set(DECISION_TREES.map(t => t.root));
+for (const c of cases) {
+  if (!roots.has(c.path[0])) fail(`case ${c.id}: no topic starts at ${c.path[0]}`);
+  for (let i = 0; i < c.path.length - 1; i++) {
+    if (!NODES[c.path[i]] || !NODES[c.path[i]].opts.some(o => o.next === c.path[i + 1])) {
+      fail(`case ${c.id}: ${c.path[i]} no longer leads to ${c.path[i + 1]}`);
+    }
+  }
+  if (!OUTCOMES[c.path[c.path.length - 1]]) fail(`case ${c.id}: the path doesn't end on an answer page`);
+}
+const waiting = cases.filter(c => c.missing).length;
+
 if (failures.length) {
   console.error(`FAIL: ${failures.length} problem(s)`);
   failures.forEach(f => console.error('  - ' + f));
   process.exit(1);
 }
 console.log(`OK: ${Object.keys(OUTCOMES).length} outcomes, ${Object.keys(NODES).length} questions, ` +
-  `${DECISION_TREES.length} trees, ${screens} screens rendered.`);
+  `${DECISION_TREES.length} trees, ${screens} screens rendered, ` +
+  `${cases.length} accident cases walked (${waiting} wait for a missing branch).`);

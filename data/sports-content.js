@@ -23,6 +23,7 @@ Object.assign(OUTCOMES, {
     severity:'low', band:'Clean it and cover it', title:"Cuts, scrapes, or blisters from a trail fall or long run",
     body:"In a 2021 systematic review of trail runners (Viljoen and colleagues), skin injuries such as lacerations, abrasions, and blisters were the most common types reported. Injury rates varied widely across the studies, and much of the research covered skin and stomach problems.",
     steps:[
+      "Bleeding a lot: press hard with a clean cloth, and keep pressing. Call 911 if it won't stop.",
       "Rinse the cut or scrape with clean water.",
       "Remove any grit or dirt.",
       "Cover it with a clean bandage.",
@@ -46,7 +47,8 @@ Object.assign(NODES, {
   tk_root:{
     text:"What happened on the trail?",
     opts:[
-      {label:"I fell or got scraped", next:'out_trail_skin'},
+      {label:"I hit my head, or I fell hard", next:'h_root'},
+      {label:"I'm only scraped or cut", next:'out_trail_skin'},
       {label:"I got blisters on a long run", next:'out_trail_skin'}
     ]
   }

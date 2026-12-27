@@ -58,6 +58,16 @@ Rules that every outcome follows:
 - Contributions go through GitHub pull requests (see CONTRIBUTING.md). Every change cites a source.
 - `scripts/check-content.js` runs before each commit. It walks every path through every tree, fails if a link is broken or an outcome has no source or cannot be reached, and prints the counts.
 
+## Tested on real accidents
+
+`scripts/cases.json` holds published accident reports. Each one lists only what people could see or feel at the time (`knew`), the path that such a person would take, and a verdict: `helped`, `partly`, `missed`, or `not-app` (nothing an app says could have changed it). `before` is the verdict on the version that was live on December 27, 2026, before this work. `missing` names a branch that isn't built yet.
+
+- A reader who didn't write the answers walks each case, without using the diagnosis, and gives the verdict.
+- Leave out names, home towns, and exact ages.
+- When a case isn't helped, rework the page or add the branch, then walk every case again.
+- A second set of cases is kept out of this repository and out of sight of whoever writes the answers, because answers written with a case in mind will always pass it.
+- This shows how the app does on these cases. It isn't medical validation, and no clinician has reviewed the content yet.
+
 ## Known limits (as of this version)
 
 - No independent medical review yet. Medical review is planned.

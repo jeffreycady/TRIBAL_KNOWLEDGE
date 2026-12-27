@@ -53,6 +53,7 @@ function nodeCard(cat, id){
   return `<section class="item" id="${esc(id)}">
     <div class="item-head"><h4>Question</h4><span class="id-chip">${esc(id)}</span></div>
     <p>${esc(n.text)}</p>
+    ${n.list ? `<ul>${n.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="meta">Answers:</p>` : ''}
     <ul>${opts}</ul>
     ${itemActions(cat, id)}
   </section>`;
@@ -66,7 +67,7 @@ function outcomeCard(cat, id){
     <p class="meta">Severity: ${esc(o.severity)} · Status: open for community edits, not yet clinically reviewed</p>
     <p><strong>What's likely going on:</strong> ${esc(o.body)}</p>
     <p><strong>Do this now:</strong> ${esc(o.action)}</p>
-    ${o.steps ? `<ol>${o.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+    ${o.steps ? `<ol>${o.steps.map(x => `<li>${x.when ? `<strong>${esc(x.when)}</strong> ${esc(x.do)}` : esc(x)}</li>`).join('')}</ol>` : ''}
     ${o.learn ? `<p class="src">Learn how: ${o.learn.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a> (${esc(l.host)})`).join('; ')}</p>` : ''}
     ${src}
     ${itemActions(cat, id)}

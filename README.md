@@ -44,7 +44,7 @@ theme.js              Light and dark
 manifest.json         Install metadata (name, icons, colors)
 build-site.mjs        Picks the published files, writes the security headers
 wrangler.jsonc        Cloudflare address and settings
-scripts/              Content check (see Checks)
+scripts/              Content check and the accident cases it walks (see Checks)
 fdroid/, .github/     Android package files. Not in use yet (docs/FDROID.md)
 assets/               Cairn logo (jcady.org brand)
 icon-*.png            App icons, full-bleed for iOS/Android

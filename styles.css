@@ -94,6 +94,8 @@ h1,h2,h3,h4,h5{font-family:var(--tk-display);text-transform:uppercase;letter-spa
 .q-card{background:var(--panel);border-radius:var(--radius);border-left:5px solid var(--accent);padding:24px 22px;}
 .q-progress{font-family:var(--tk-mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;margin-bottom:14px;}
 .q-text{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 20px;}
+.q-list{margin:-6px 0 20px;padding-left:22px;font-size:17px;line-height:1.45;}
+.q-list li{margin:0 0 6px;}
 .q-opts{display:flex;flex-direction:column;gap:10px;}
 .q-opt{display:block;width:100%;text-align:left;background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:15px 16px;border-radius:12px;font-family:var(--tk-body);font-size:16px;line-height:1.4;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
 .q-opt:hover{border-color:var(--accent);background:var(--hover);}

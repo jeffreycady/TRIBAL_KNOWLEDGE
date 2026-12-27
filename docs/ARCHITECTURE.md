@@ -85,7 +85,7 @@ classDiagram
   class DecisionTree { id; category; title; blurb; root; sports? }
   class Node { id; text; opts[] }
   class Option { label; next }
-  class Outcome { id; severity; band?; title; body; steps?; action; prerace?; sports?; source }
+  class Outcome { id; severity; band?; title; body; steps?; stepsTitle?; action; prerace?; sports?; source; moreSources?; learn?; strength?; checked? }
   class Source { title; host; url }
   Category "1" --> "*" DecisionTree
   DecisionTree --> Node : root
@@ -223,6 +223,7 @@ classDiagram
 - Every node is reachable from some tree.
 - Every tree has a category.
 - Every path through every tree renders without errors.
+- Every accident case in `scripts/cases.json` can still be walked to an answer (see METHODOLOGY).
 
 ## Hosting
 
@@ -257,4 +258,3 @@ Why it works: free, no server code to run, custom headers, pull requests are the
 
 - The content check runs by hand, not on each push.
 - No independent medical review yet; it is planned. See the limits in [METHODOLOGY.md](METHODOLOGY.md).
-- The hub still says only two categories are live. All four are.

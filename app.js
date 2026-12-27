@@ -193,6 +193,7 @@ function renderTreeQuestion(){
       <div class="q-card">
         <div class="q-progress">${escapeHtml(tree.title).toUpperCase()} &middot; STEP ${state.step}</div>
         <p class="q-text">${escapeHtml(node.text)}</p>
+        ${node.list ? `<ul class="q-list">${node.list.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
         <div class="q-opts">
           ${node.opts.map((o,i) => `<button type="button" class="q-opt" data-nav="answer" data-idx="${i}">${escapeHtml(o.label)}</button>`).join('')}
         </div>
@@ -200,6 +201,14 @@ function renderTreeQuestion(){
     </div>
   </div>
   ${footer()}`;
+}
+
+// Plain steps get numbers. A step written as {when, do} is one of several cases, not a step in a row:
+// it gets a bullet, with the case in bold, so that people can find the line that matches.
+function stepsHtml(steps){
+  const cases = steps.some(x => x.when);
+  const items = steps.map(x => `<li>${x.when ? `<strong>${escapeHtml(x.when)}</strong> ${escapeHtml(x.do)}` : escapeHtml(x)}</li>`).join('');
+  return cases ? `<ul class="steps">${items}</ul>` : `<ol class="steps">${items}</ol>`;
 }
 
 // The answer page. It is reached through a tree, or straight from a category's list (then treeId is empty).
@@ -227,7 +236,7 @@ function renderOutcome(){
           <h5>Do this now</h5>
           <p>${escapeHtml(outcome.action)}</p>
         </div>
-        ${outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5><ol class="steps">${outcome.steps.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>` : ''}
+        ${outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || 'Step by step')}</h5>${stepsHtml(outcome.steps)}` : ''}
         ${outcome.diagram ? `<figure class="diagram">${outcome.diagram}</figure>` : ''}
         ${outcome.prerace ? `<div class="uera-box">
           <h5>Racing soon?</h5>

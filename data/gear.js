@@ -20,10 +20,25 @@ Object.assign(OUTCOMES, {
     source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"}
   },
   out_cold:{
-    severity:'mid', band:'Warm up now', title:"Getting cold: warm up before it becomes dangerous",
-    body:"A review of serious trail-running incidents (Viljoen and colleagues, 2025) found cold weather with possible hypothermia was the most common external cause of death in the news-based sample. Risk rises when the weather turns quickly, or when you stop moving while damp from sweat. The sample comes from news reports, so it likely undercounts events.",
-    action:"Put on your warm layer now, eat and drink, and keep moving if you can. Get out of wind and any wet clothing. Don't stand still for long while damp. If you become confused, very drowsy, or stop shivering, call for emergency help now.",
-    source:{title:"Serious adverse events in trail running: a review of fatal, missing and catastrophic cases", host:"Wilderness & Environmental Medicine (2025)", url:"https://repository.up.ac.za/server/api/core/bitstreams/55430fce-09b0-4fba-b86d-6b3e0fef1d94/content"}
+    severity:'mid', band:'Act now, while you still can', title:"Getting cold or wet: get out of the wind, layer up, and go down",
+    body:"Wet clothes and wind can make you dangerously cold in a short time, even in summer. The first signs are shivering, clumsy hands, and getting quiet or grumpy. Stumbling or mumbling means that the cold has reached your brain. That is already an emergency. In a review of trail running deaths in news reports (2025), cold weather was the most common outside cause.",
+    action:"Get out of the wind now. Put on every dry layer you have, with something waterproof on top. Eat. If you still walk and talk normally and you know the way, keep moving, away from high or open ground, to the nearest shelter, aid station, or road. If you stumble, mumble, aren't sure of the way, or can't get warm, stop and call 911 now. Don't wait until you feel worse.",
+    steps:[
+      "Wet and cold, with no rain or wind layer, and high ground ahead: don't go up. Turn back or go down.",
+      "Tell someone near you. Watch each other's speech, hands, and walking. Cold makes it hard to notice your own signs.",
+      "If you have to stop, sit on your pack, not on the ground, and huddle with others.",
+      "Send for help early, and give your location. Rescue can take hours.",
+      "Alone, and you can't go on: call 911 now and give your location. Sit on your pack, out of the wind, with every layer on and your head covered.",
+      "Confused, very sleepy, stumbling, mumbling, or no longer shivering: this is now an emergency. Use the page called \"Dangerously cold\"."
+    ],
+    prevention:"Carry a waterproof layer and a warm layer in the mountains, even when the race doesn't require them.",
+    strength:"Good for warming up (Wilderness Medical Society). Turning back early is our own rule. It comes from accident reports, not from a study.",
+    checked:"2026-12-27",
+    source:{title:"Accidental Hypothermia: Guidelines from the Wilderness Medical Society", host:"American Family Physician (2020)", url:"https://www.aafp.org/pubs/afp/issues/2020/1101/p571.html"},
+    moreSources:[
+      {title:"Trail Running Safety: A Review of Serious Adverse Events Reported in Online News Articles", host:"Wilderness & Environmental Medicine (2025)", url:"https://repository.up.ac.za/server/api/core/bitstreams/55430fce-09b0-4fba-b86d-6b3e0fef1d94/content"}
+    ],
+    learn:[{name:"How To Avoid, Recognize and Treat Hypothermia", host:"Washington Trails Association", url:"https://www.wta.org/go-outside/trail-smarts/how-to/how-to-avoid-prevent-and-recognize-hypothermia"}]
   },
   out_fuel_plan:{
     prerace:true,
@@ -73,18 +88,19 @@ Object.assign(NODES, {
     ]
   },
   gc_root:{
-    text:"Are you (or they) confused, very sleepy, clumsy, or slurring words? Or has the shivering stopped while still cold?",
+    text:"Are you (or they) confused, very sleepy, stumbling, mumbling, or not able to walk? Or has the shivering stopped while still cold?",
     opts:[
       {label:"Yes", next:'out_hypothermia'},
-      {label:"No, but I'm getting cold or wet", next:'out_cold'}
+      {label:"No. Cold, wet, shivering, or clumsy hands, but thinking clearly and able to walk", next:'out_cold'}
     ]
   },
   gf_root:{
     text:"Which sounds closer?",
     opts:[
-      {label:"I drank a lot (water or sports drinks), and I feel bloated or puffy", next:'out_hyponatremia'},
+      {label:"Confused, very drowsy, or acting strangely", next:'out_emergency'},
+      {label:"I drank a lot (it counts even if I still feel thirsty), and I feel sick, shaky, dizzy, bloated, or puffy", next:'out_hyponatremia'},
       {label:"Hot and flushed, sweating heavily, but thinking clearly", next:'out_heat_exhaustion'},
-      {label:"I haven't been eating or drinking on a schedule", next:'out_fuel_plan'}
+      {label:"I haven't been eating regularly", next:'out_fuel_plan'}
     ]
   },
   gp_root:{
