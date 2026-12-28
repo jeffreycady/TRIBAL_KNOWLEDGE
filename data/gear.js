@@ -895,3 +895,530 @@ DIRECT_INDEX.push(...BATCH4_PAGES);
 GEAR_DIRECT.push(...BATCH4_PAGES);
 // contribute.html uses this list to link each page to this file.
 [...BATCH4_PAGES, 'wild_root', 'road_root', 'late_root', 'gear-wildlife', 'gear-road', 'physical-wildlife', 'physical-road'].forEach(id => GEAR_IDS.add(id));
+
+// Open water, and broken gear or a dead light (batch 5). Kept together here, so this part can be added or taken out on its own.
+Object.assign(OUTCOMES, {
+  out_water_someone:{
+    severity:'high', band:"Call 911 now. Don't go in", title:"Someone is in trouble in the water: call, reach, or throw, and don't go in",
+    symptoms:"They don't move forward. They are upright in the water but can't swim or tread water. Or they lie still, face down. They may make no sound: a drowning person often can't shout or wave.",
+    body:"People who go in to help often drown too. You help most from land, a dock, or a boat.",
+    action:"Shout for a lifeguard. Call 911, or have someone call, and say exactly where you are. Point at the person, and never look away. Shout: \"Float on your back!\" Then reach or throw.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"They are close:", do:"lie down, and reach out with a pole, a branch, a paddle, or a jacket. If they pull you in, let go."},
+      {when:"They are too far to reach:", do:"throw something that floats: a ring, a cooler, a ball, a dry bag, or an empty bottle with the cap on. If you have a rope, throw it past them. Hold it in your hands, and never tie it to yourself."},
+      {when:"A current pulls them out from a beach:", do:"shout to them to float, then to swim along the beach, not straight back."},
+      {when:"They fell through ice:", do:"don't walk to the hole. Stay on land, and throw a rope or something that floats. Shout to them to turn back the way they came, put their arms on the ice, and kick."},
+      {when:"In a race:", do:"wave and shout to the nearest kayak or boat. Tell them the swim cap color and the last place you saw the person."},
+      {when:"They went under, and you can't see them:", do:"keep looking at that exact place, and line it up with something on the far shore. Tell the rescuers."},
+      {when:"They are out of the water:", do:"read the page called \"Pulled out of the water\"."},
+      {when:"No phone signal:", do:"use the page called \"Hurt, ill, or can't go on\". Send one person for help, and keep one here."}
+    ],
+    go:[
+      {label:"They are out of the water now", id:"out_drowned"},
+      {label:"Fast river: swept away or trapped", id:"out_emergency_water"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good. The Red Cross, the National Weather Service, and fire services agree: reach or throw, don't go. Not hearing a call for help, staying off the ice, lining up the last place you saw them, and the lines on races are common rescue advice.",
+    checked:"2026-12-28",
+    source:{title:"Water Safety", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"},
+    moreSources:[
+      {title:"Dangerous Currents (many people have died trying to rescue someone)", host:"National Weather Service", url:"https://www.weather.gov/safety/dangerous-currents"},
+      {title:"What to do in a water emergency", host:"Cheshire Fire and Rescue Service, UK", url:"https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/"},
+      {title:"What if you fall in? (ice)", host:"Minnesota Department of Natural Resources", url:"https://dnr.state.mn.us/safety/ice/survival.html"}
+    ]
+  },
+  out_drowned:{
+    severity:'high', band:'Call 911 now', title:"Pulled out of the water: check the breathing, and give breaths if you can",
+    symptoms:"Someone was under water, or swallowed or breathed in water. They may not respond, or they may cough and say that they are fine.",
+    body:"A drowning person needs air first. That is why rescue breaths matter more here than in other emergencies. Water in the lungs can also make breathing worse over the next few hours.",
+    action:"Awake and talking? Go to the lines below that start with \"Awake\". If not: have someone call 911 and look for an AED, the machine that can restart a heart. Lay the person on their back on firm ground. Are they breathing normally? Gasping doesn't count. If not, start CPR now: 2 breaths first, then 30 pushes, again and again.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Not breathing normally, and you can give breaths:", do:"tilt the head back, lift the chin, pinch the nose, and blow into the mouth until the chest rises. Give 2 breaths. Then push hard and fast 30 times in the center of the chest. Repeat."},
+      {when:"Not breathing normally, and you can't or don't want to give breaths:", do:"push hard and fast in the center of the chest, and don't stop. Breaths matter most here, so if anyone nearby can give them, ask them to."},
+      {when:"Alone, and nobody has called:", do:"put the phone on speaker and do both. If you can't, give 2 minutes of CPR first, and then call."},
+      {when:"An AED is there:", do:"start with breaths and pushes. Then dry the chest, and do what the machine says."},
+      {when:"They throw up:", do:"roll them onto their side, clear the mouth, roll them back, and go on. This is common."},
+      {when:"Never:", do:"push on the belly to get water out. It doesn't help, and it can make them throw up."},
+      {when:"Not responding, but breathing normally:", do:"roll them onto their side. Watch every breath. Did they dive, or did a wave throw them? Keep the head, neck, and back in one line if you can, but breathing comes first."},
+      {when:"Awake, but coughing a lot, breathing fast, confused, or very sleepy:", do:"call 911. Let them sit up."},
+      {when:"Awake, with only a small cough:", do:"they need a hospital or a doctor now, even if they feel better. Someone stays with them. They don't go back in the water, and they don't finish the race."},
+      {when:"Awake, with no cough and normal breathing:", do:"stay with them for the next 6 hours. If a cough, trouble breathing, confusion, or sleepiness starts, call 911."},
+      {when:"Cold:", do:"get them out of the wind, and wrap them up. Not breathing normally: start breaths and pushes at once, even if they look dead, and don't spend a minute checking. Keep going until help comes."}
+    ],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Short of breath from swimming, and never under water", id:"out_swim_breath"}
+    ],
+    strength:"Strong agreement that breaths matter after drowning (American Heart Association and American Academy of Pediatrics, 2024). The heart association says that pushes alone are reasonable if you can't give breaths. A wilderness medicine group (2024) says that pushes alone probably help little here, so give breaths if you can. The 6 hours come from the same group. UK groups teach 5 first breaths, and we use the US number, 2. Sending everyone with a cough to be checked is our own cautious rule. Drying the chest and the line about the neck are common advice.",
+    checked:"2026-12-28",
+    source:{title:"CPR with rescue breaths vital to resuscitation after drowning, new guidelines say", host:"American Heart Association (2024)", url:"https://www.heart.org/en/news/2024/11/12/cpr-with-rescue-breaths-vital-to-resuscitation-after-drowning"},
+    moreSources:[
+      {title:"CPR Start Sequence for Drowning", host:"American Red Cross guidelines (2023)", url:"https://guidelines.redcross.org/guidelines-database/drowning-process-resuscitation/"},
+      {title:"2024 Drowning Summary", host:"Wilderness Medical Society", url:"https://wms.imiscloud.com/magazine/1503/2024-Drowning-Summary/default.aspx"},
+      {title:"Debunking the Existence of Dry or Delayed/Secondary Drowning (what to watch for afterward)", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/articles/is-dry-drowning-real"},
+      {title:"Water Safety (alone: 2 minutes of care first)", host:"American Red Cross", url:"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/water-safety.html"},
+      {title:"Drowning", host:"St John Ambulance, UK", url:"https://www.sja.org.uk/first-aid-advice/drowning/"}
+    ],
+    learn:[{name:"Hands-only CPR: how to push, shown in 90 seconds (for drowning, add the breaths)", host:"American Heart Association video", url:"https://www.youtube.com/watch?v=hblmFtbyYKQ"}]
+  },
+  out_water_me:{
+    severity:'high', band:"Float first. Don't swim yet", title:"I'm in trouble in the water: float on your back, then call for help",
+    symptoms:"You can't get your breath, you panic, you are too tired, a muscle cramps, or a current pulls you away. Read this page before you swim, because you can't read it in the water. The one thing to remember: float first.",
+    body:"Cold water makes you gasp and breathe fast. You can't stop that by trying hard, but it gets weaker after a few minutes. Swimming hard in those minutes can make you drown. Floating keeps your mouth above the water until it passes.",
+    action:"Stop swimming. Lean back until your ears are in the water. Stretch out your arms and legs, and move your hands gently. Breathe out slowly. When you can breathe again, raise one arm and shout for help. Swim only when you are calm.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"You have a tow float, a wetsuit, or a life jacket:", do:"lie back and let it carry you. Hold the tow float on your chest."},
+      {when:"A kayak, a buoy, or a boat is near:", do:"raise one arm and shout. Hold on to it. You may rest there. Ask what the rule is before a race: in most races, holding on isn't cheating if you don't move forward."},
+      {when:"A current pulls you away from the beach:", do:"it won't pull you under. Don't swim straight back against it. Float, or swim along the beach until the pull stops. Then swim to shore at an angle. Can you stand? Then walk."},
+      {when:"You can't get out of the current:", do:"float, face the shore, wave, and shout."},
+      {when:"A muscle cramps:", do:"float on your back. Stretch it slowly. Swim on with the other limbs, toward land."},
+      {when:"Your wetsuit feels too tight to breathe:", do:"float, and pull the neck away from your throat. If it doesn't get better at once, get out."},
+      {when:"You cough, hear crackling in your chest, or get more and more short of breath:", do:"this can be fluid in your lungs. Stop swimming. Float on your back, raise one arm, and shout. Let someone bring you in. Can you stand? Then walk out."},
+      {when:"Pressure in your chest, or you feel that you may pass out:", do:"raise your arm and shout now. This can be your heart."},
+      {when:"River:", do:"on your back, feet first and up, so that you see and push off rocks. Don't stand up in fast water: a foot can get stuck."},
+      {when:"You are out:", do:"stay out today, even if you feel OK. Get dry and warm. If you breathed in water and still cough, get to a hospital."}
+    ],
+    go:[
+      {label:"Short of breath or coughing from swimming", id:"out_swim_breath"},
+      {label:"Fell into cold water or through ice", id:"out_ice"},
+      {label:"I'm out, and I breathed in water", id:"out_drowned"},
+      {label:"Pressure in the chest", id:"out_chest_cardiac"}
+    ],
+    prevention:"Practice floating in a pool until it is easy. In open water, go in slowly.",
+    strength:"Good. The UK lifeboat service teaches floating first, and the National Weather Service teaches floating or swimming along the beach. The lifeboat service says that the gasping passes in less than a minute. The National Weather Service says 2 to 3 minutes or more. The lines about cramps, standing up in a river, the wetsuit, and holding on in a race are common advice.",
+    checked:"2026-12-28",
+    source:{title:"Float to Live", host:"Royal National Lifeboat Institution, UK", url:"https://rnli.org/safety/float"},
+    moreSources:[
+      {title:"Rip current safety", host:"National Weather Service", url:"https://www.weather.gov/news/232606-ripcurrent-safety"},
+      {title:"Surviving a rip current", host:"National Weather Service", url:"https://www.weather.gov/safety/ripcurrent-surviving"},
+      {title:"Cold Water Hazards and Safety", host:"National Weather Service", url:"https://www.weather.gov/safety/coldwater"},
+      {title:"Water Safety (rivers)", host:"Yosemite National Park, National Park Service (2023)", url:"https://www.nps.gov/yose/planyourvisit/watersafety.htm"}
+    ],
+    learn:[{name:"How to float in water, shown in 35 seconds", host:"Royal National Lifeboat Institution video", url:"https://www.youtube.com/watch?v=XiN5hvoouMk"}]
+  },
+  out_ice:{
+    severity:'high', band:'Get out now', title:"Fell into cold water or through ice: breathe, kick, and roll away",
+    symptoms:"You broke through ice, or fell into very cold water. You gasp, and you can't slow your breathing.",
+    body:"The gasping comes first, and it gets weaker after a few minutes. Your hands and arms work at first, and they get weaker minute by minute. So get out while they still work. Passing out from cold usually takes half an hour or more, but your arms and legs can fail long before that, and then you can drown. So first get your breath, and then get out at once.",
+    action:"Keep your mouth above the water, and hold on to the edge until you can control your breathing. Turn back the way you came, because that ice held you. Put your arms flat on the ice. Kick hard until your body lies flat in the water. Then kick and pull yourself onto the ice, like a seal. Don't stand up. Roll away from the hole.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Clothes and pack:", do:"keep your clothes on: they hold some air and warmth. If your pack pulls you down, let it go."},
+      {when:"Your arms slip on the ice:", do:"use anything sharp: spikes, a pole tip, keys. Let the water run out of your clothes, and try again."},
+      {when:"The edge breaks:", do:"keep going, the way you came, until it holds you."},
+      {when:"You can't get out:", do:"stop trying before you are worn out. Put your arms on the ice and keep them still, so that they may freeze to it and hold you. Shout. Keep your legs together."},
+      {when:"Water, no ice, and land is close:", do:"swim there as soon as you can breathe. If it is far, hold on to anything that floats, and pull your knees up."},
+      {when:"You are out, and shelter is minutes away:", do:"go there now. Take off all the wet clothes inside, get dry, and put on dry things."},
+      {when:"You are out, and shelter is far:", do:"get out of the wind, and call 911. If you think clearly and have dry clothes, change now, while your hands work. If you have none, wring out what you can, put it back on with a waterproof layer on top, and move toward shelter. Confused, very sleepy, or stumbling: don't undress outside. Wrap up over the wet clothes, and stay put."},
+      {when:"Shoes and gloves freeze:", do:"keep moving your toes and fingers. If a part turns white, hard, or numb, it is frostbite."},
+      {when:"Someone else is out of the water:", do:"call 911. Lay them down, move them gently, and wrap them up over their wet clothes. Take those off only inside a warm place. Don't let them walk if they are confused, very sleepy, or stumbling. No hot shower."},
+      {when:"Under water, and still coughing:", do:"get to a hospital, even if you feel better."}
+    ],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"Skin is white, hard, or numb", id:"out_frostbite"},
+      {label:"Was under water", id:"out_drowned"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    prevention:"No ice is safe for sure. Ice over moving water, near inlets, and under snow is weaker. Go around it, or cross one at a time, with your pack straps open. Wear ice picks around your neck. Keep dry clothes in a waterproof bag.",
+    strength:"Good for getting out of the hole (Minnesota Department of Natural Resources) and for warming up (National Weather Service). Many groups teach \"1 minute, 10 minutes, 1 hour\" for these stages. The National Center for Cold Water Safety calls those times inaccurate and misleading: you can lose control of your breathing for much longer than 1 minute, and strength fades little by little. So we don't use them as a clock. Letting the pack go, freezing your arms to the ice, wringing out clothes and moving, and how to choose ice are common rescue advice.",
+    checked:"2026-12-28",
+    source:{title:"What if you fall in?", host:"Minnesota Department of Natural Resources", url:"https://dnr.state.mn.us/safety/ice/survival.html"},
+    moreSources:[
+      {title:"Cold Water Hazards and Safety", host:"National Weather Service", url:"https://www.weather.gov/safety/coldwater"},
+      {title:"Cold water dangers (stages and times)", host:"Minnesota Department of Natural Resources", url:"https://dnr.state.mn.us/safety/boatwater/cold-water.html"},
+      {title:"The 1-10-1 myth", host:"National Center for Cold Water Safety", url:"https://www.coldwatersafety.org/1-10-1-myth"}
+    ]
+  },
+  out_swim_breath:{
+    severity:'high', band:'Stop, and get out of the water', title:"Short of breath or coughing from a swim: stop, get out, and get checked today",
+    symptoms:"You are much more short of breath than your effort explains. You cough, or your chest crackles, whistles, or feels tight. You may cough up pink or bloody spit. It can start minutes into a swim, or show up hours later on the bike or the run.",
+    body:"Swimming can push fluid from your blood into your lungs, even if you didn't breathe in any water. It happens to fit, healthy people, and more often in cold water or a tight wetsuit. It is easy to take it for nerves, asthma, or a bad day. It can kill if you go on. The medical name is swimming-induced pulmonary edema.",
+    action:"In the water: stop, roll onto your back, raise one arm, and shout for help. Don't try to finish the swim. On land: stop, sit up, and open your wetsuit. Your race is over today, even if you feel better on land. Get to the medical tent or a hospital now.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Call 911: breathing.", do:"You can't say a full sentence, or it gets worse while you rest."},
+      {when:"Call 911: spit.", do:"It is pink, bloody, or full of foam."},
+      {when:"Call 911: color or mind.", do:"Lips or face look blue or gray, or you are confused or feel faint."},
+      {when:"Call 911: chest.", do:"Pressure, squeezing, or tightness that doesn't go away at once when you stop. The heart can cause this too."},
+      {when:"What to say:", do:"\"I got short of breath while swimming. I may have fluid in my lungs.\" Ask for oxygen, and ask them to measure the oxygen in your blood."},
+      {when:"You have asthma:", do:"use your own inhaler, the way it was prescribed. If it doesn't help fast, don't wait: this may not be asthma."},
+      {when:"You feel better:", do:"it may not be over. Don't go back to the race. In one triathlon, over three years, three athletes felt better on the bike climb and worse on the way down."},
+      {when:"It went away by itself:", do:"still go to the medical tent or a hospital now. Don't swim again until a doctor has tested your heart and lungs. It comes back in about 1 of 8 to 1 of 5 people, maybe more."}
+    ],
+    go:[
+      {label:"Pressure in the chest", id:"out_chest_cardiac"},
+      {label:"I was under water, or breathed in water", id:"out_drowned"},
+      {label:"Sharp pain when I breathe in, or one leg is swollen", id:"out_lung_clot"},
+      {label:"Hives, a swollen face, or it started after a sting or a food", id:"out_anaphylaxis"}
+    ],
+    prevention:"Never swim alone, above all if you had this before. Doctors who treat it advise a long, easy warm-up in the water, an easy start, a wetsuit that isn't tight, and not drinking a lot before the start.",
+    strength:"Good for the signs and for getting out (two reviews, 2018 and 2026). They rest mostly on case reports, not trials. It comes back in 13 to 22 of 100 people in most reports, and in more in some small groups. The advice on preventing it is expert opinion. One specialist says that you may slow down and rest at a kayak if the signs are mild. We say to stop, because it can get worse fast in the water.",
+    checked:"2026-12-28",
+    source:{title:"Swimming-induced pulmonary edema: current perspectives", host:"Open Access Journal of Sports Medicine (2018)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6067793/"},
+    moreSources:[
+      {title:"Swimming-Induced Pulmonary Edema", host:"JACC: Case Reports (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9481897/"},
+      {title:"Late-Presenting Swimming-Induced Pulmonary Edema: A Case Report Series from the Norseman Xtreme Triathlon", host:"Sports (2019)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6628402/"},
+      {title:"Swimming-Induced Pulmonary Edema: A Scoping Review (summary read)", host:"Wilderness & Environmental Medicine (2026)", url:"https://doi.org/10.1177/10806032251414379"}
+    ]
+  },
+  out_swim_cold:{
+    severity:'mid', band:'Get dry and dressed now', title:"Cold after a swim: get dry and dressed now, before you feel worse",
+    symptoms:"You are out of the water, and you shiver, or your hands are clumsy. Or you still feel fine after a cold swim.",
+    body:"Your body goes on cooling after you get out. Many people feel good at first, and get much colder after they are out. Those first minutes are the time to get dry.",
+    action:"Get out of the wind. Take off everything wet. Dry off, and put on dry layers: top first, then a hat, then the rest. Sit down somewhere warm, and drink something warm and sweet. Shivering is good. Let it happen.",
+    unordered:true,
+    steps:[
+      "Clumsy hands: ask someone to help you with zips and buttons.",
+      "No hot shower or bath until you are warm again. It can make you pass out.",
+      "Don't drive until you have stopped shivering and your hands work normally.",
+      "Going on in a race: you must be able to talk clearly, hold the brake, and get warmer in the first minutes. If not, stop.",
+      "Someone stays with you until you are warm.",
+      "Confused, very sleepy, stumbling, slurring words, or the shivering stops and you are still cold: this is an emergency. Lie down, and have someone call 911. Alone: call 911 yourself, now.",
+      "No dry clothes, or far from shelter: use the page called \"Fell into cold water or through ice\"."
+    ],
+    go:[
+      {label:"Confused, very sleepy, or stumbling from cold", id:"out_hypothermia"},
+      {label:"No dry clothes, or far from shelter", id:"out_ice"},
+      {label:"Short of breath or coughing from the swim", id:"out_swim_breath"},
+      {label:"Skin is white, hard, or numb", id:"out_frostbite"}
+    ],
+    prevention:"Lay out your dry clothes in order before you go in. Get out before you are cold, not when you are cold.",
+    strength:"Fair. That the body goes on cooling, and drying off first, are advice from the National Weather Service and US Masters Swimming. The order of clothes, driving, and going on in a race are common advice or our own rules.",
+    checked:"2026-12-28",
+    source:{title:"Cold Water Hazards and Safety", host:"National Weather Service", url:"https://www.weather.gov/safety/coldwater"},
+    moreSources:[
+      {title:"Is It Safe to Swim in Cold Water?", host:"US Masters Swimming", url:"https://www.usms.org/fitness-and-training/articles-and-videos/articles/is-it-safe-to-swim-in-cold-water"}
+    ]
+  },
+  out_sea_sting:{
+    severity:'mid', band:'Get out of the water', title:"Stung in the sea: jellyfish, stingray, or sea urchin",
+    symptoms:"Burning lines or welts from a jellyfish. Or a sudden bad pain in the foot or leg, with a cut or a hole, from a stingray or an urchin.",
+    body:"Most stings hurt a lot and get better. The danger is a strong reaction, a sting deep in the body, or panic in the water. Heat helps the pain of most of these stings.",
+    action:"Get out of the water now, and don't rub. Jellyfish: lift off what sticks to the skin, but not with bare hands. Use a glove, a stick, or the edge of a card. Then put the part in hot water, as hot as you can stand without burning (no hotter than 113°F, or 45°C), for at least 20 minutes.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Call 911:", do:"trouble breathing, a swollen face, chest pain, throwing up, feeling faint, bleeding that doesn't stop, a sting on the neck or face, or a sting over a large part of the body. Also if you don't know what stung you."},
+      {when:"A stingray's spine is stuck in you, anywhere:", do:"don't pull it out. Press around it. Chest, belly, or neck: call 911 now. Arm or leg: go to an emergency department now."},
+      {when:"Stingray, or a deep urchin wound:", do:"press on it if it bleeds. Rinse it, and use the hot water. Then get medical care today, because pieces can stay inside and get infected. Ask if you need a tetanus shot."},
+      {when:"Testing the water:", do:"have someone who wasn't stung feel it first. Numb skin can burn."},
+      {when:"No hot water:", do:"use a heat pack or a warm stone, wrapped in a thin cloth."},
+      {when:"Nothing to lift them off with:", do:"rinse with sea water."},
+      {when:"Vinegar:", do:"it is for box jellyfish. Ask a lifeguard which kind lives here. Never use pee."},
+      {when:"The next days:", do:"spreading redness, more swelling, pus, or a fever means a doctor today."}
+    ],
+    go:[
+      {label:"Trouble breathing, a swollen face, hives in other places, or dizziness", id:"out_anaphylaxis"},
+      {label:"Bleeding a lot", id:"out_bleeding"}
+    ],
+    prevention:"Ask the lifeguard before you swim. In shallow, sandy water, slide your feet along the bottom, so that stingrays move away.",
+    strength:"Good for hot water (American Red Cross). Advice on vinegar differs by the kind of jellyfish and the place. The highest temperature comes from MedlinePlus. We found no source that says what to do with a stingray's spine that is stuck, so that line follows first aid rules for any object stuck in a wound. Going to a doctor the same day for a stingray wound and sliding your feet are common advice.",
+    checked:"2026-12-28",
+    source:{title:"Jellyfish Stings", host:"American Red Cross", url:"https://www.redcross.org/take-a-class/resources/learn-first-aid/jellyfish-stings"},
+    moreSources:[
+      {title:"Marine animal stings or bites", host:"MedlinePlus, National Library of Medicine (2025)", url:"https://medlineplus.gov/ency/article/000032.htm"}
+    ]
+  },
+  out_swim_ill:{
+    severity:'mid', band:'See a doctor today', title:"Sick days or weeks after a swim, a river, or a muddy race",
+    symptoms:"Fever, chills, bad headache, sore muscles, red eyes, throwing up, or diarrhea, from a day to a month after you were in a lake, a river, mud, or flood water. Or a cut that got red and swollen after it was in water.",
+    body:"It can look like the flu. Germs from animals can live in fresh water and mud. In a jungle race in 2000, 80 of the 189 athletes who were asked got sick this way, about two weeks after the start. After two triathlons in 1998, dozens of athletes got sick, and 21 went to a hospital. Early treatment helps, but only if the doctor knows about the water.",
+    action:"See a doctor today. Say: \"I was in a lake, a river, or mud on this date, and now I have a fever.\" Ask about leptospirosis, because many doctors rarely see it. If you have diarrhea, ask for a test of your poop. Don't train.",
+    stepsTitle:"Go to an emergency department now if",
+    steps:[
+      {when:"A wound:", do:"it gets red, swollen, warm, or very painful after it was in sea water or brackish water (salt and fresh mixed), or it changes color. One rare germ in salt water can kill within a day or two. Don't wait."},
+      {when:"Head or neck:", do:"a stiff neck, or a very bad headache with fever. Confusion or a seizure: call 911."},
+      {when:"Skin or eyes:", do:"they turn yellow."},
+      {when:"Pee:", do:"you pee very little."},
+      {when:"Poop:", do:"it is bloody or black."},
+      {when:"Breathing:", do:"it is hard to breathe, or you cough up blood. Call 911."}
+    ],
+    go:[
+      {label:"A bad headache, a stiff neck, or confusion", id:"out_headache_danger"},
+      {label:"Throwing up or diarrhea, and no swim or mud", id:"out_vomiting"}
+    ],
+    prevention:"Don't swim with open cuts. Try not to swallow the water. Stay out for a few days after heavy rain, and out of water that looks like paint, has green scum, or smells bad. Rinse off with clean water soon after. If you feel sick after water like that, call Poison Control: 1-800-222-1222 (US). In a mud race, keep your mouth closed in the mud, and wash your hands before you eat.",
+    strength:"Good. CDC pages, and three outbreaks that CDC reported. Some people who catch leptospirosis have no symptoms. How to act in a mud race is common advice. Which waters are safe after rain, and for how long, depends on the place: the few days are common advice.",
+    checked:"2026-12-28",
+    source:{title:"Clinical Overview of Leptospirosis", host:"CDC (2026)", url:"https://www.cdc.gov/leptospirosis/hcp/clinical-overview/"},
+    moreSources:[
+      {title:"Leptospirosis in \"Eco-Challenge\" Athletes, Malaysian Borneo, 2000", host:"Emerging Infectious Diseases, CDC (2003)", url:"https://wwwnc.cdc.gov/eid/article/9/6/02-0751"},
+      {title:"Outbreak of Acute Febrile Illness Among Athletes Participating in Triathlons, Wisconsin and Illinois, 1998", host:"CDC, Morbidity and Mortality Weekly Report (1998)", url:"https://www.cdc.gov/mmwr/preview/mmwrhtml/00054153.htm"},
+      {title:"Outbreak of Campylobacteriosis Associated with a Long-Distance Obstacle Adventure Race, Nevada, October 2012", host:"CDC, Morbidity and Mortality Weekly Report (2014)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4584888/"},
+      {title:"About Vibrio Infection (wounds and salt water)", host:"CDC", url:"https://www.cdc.gov/vibrio/about/"},
+      {title:"Preventing Illnesses Caused by Harmful Algal Blooms", host:"CDC", url:"https://www.cdc.gov/harmful-algal-blooms/prevention/index.html"}
+    ]
+  },
+  out_swim_safe:{
+    severity:'low', band:'Before you go', title:"Before you swim in open water: a buddy, a float, and a slow start",
+    body:"Most sudden deaths and cardiac arrests in US triathlons happen in the swim: 90 of the 120 that weren't crashes, from 1985 to 2016. Almost half of the people examined after death had a heart or blood vessel problem, often one without known signs.",
+    action:"Never swim alone. Wear a bright cap and a tow float. Go in slowly, and wait until you breathe normally before you swim. Swim along the shore, where you can stand, not away from it.",
+    stepsTitle:"What to know and do",
+    steps:[
+      {when:"See a doctor first:", do:"if you ever had chest pressure, passed out, or got unusually short of breath with effort, or if you are over 40 and new to hard training."},
+      {when:"Cold water:", do:"at 50 to 60°F (10 to 15°C) the shock can be as strong as in near-freezing water, and gasping can start in water as warm as 77°F (25°C). Get used to it over several short swims, in the wetsuit you will race in."},
+      {when:"The wetsuit:", do:"it must let you take a full breath. Try it in open water before race day."},
+      {when:"Warm up:", do:"in the water if it is allowed. If not, splash your face and neck, and start slowly."},
+      {when:"A crowded start frightens you:", do:"start at the back or the side."},
+      {when:"Look for the exits:", do:"know where the kayaks and the buoys are, where you can get out, and which way a current pulls."},
+      {when:"Never:", do:"hold your breath on purpose for long, dive into water you don't know, or swim after alcohol."},
+      {when:"Thunder:", do:"get out at once."},
+      {when:"Tell someone on land:", do:"where you go in, where you get out, and when they should call for help."}
+    ],
+    go:[
+      {label:"What to do if I get into trouble in the water", id:"out_water_me"},
+      {label:"Thunder or lightning", id:"out_lightning"}
+    ],
+    strength:"Good for the deaths (a study of US triathlons, 2017). The advice comes from the UK lifeboat service and the National Weather Service. Seeing a doctor first if you are over 40, starting at the back, splashing your face, several short swims, alcohol, and thunder are common advice.",
+    checked:"2026-12-28",
+    source:{title:"Open water swimming safety", host:"Royal National Lifeboat Institution, UK", url:"https://rnli.org/safety/choose-your-activity/open-water-swimming"},
+    moreSources:[
+      {title:"Death and Cardiac Arrest in U.S. Triathlon Participants, 1985 to 2016: A Case Series (summary read)", host:"Annals of Internal Medicine (2017)", url:"https://doi.org/10.7326/M17-0847"},
+      {title:"Cold Water Hazards and Safety", host:"National Weather Service", url:"https://www.weather.gov/safety/coldwater"}
+    ],
+    learn:[{name:"How to float in water, shown in 35 seconds", host:"Royal National Lifeboat Institution video", url:"https://www.youtube.com/watch?v=XiN5hvoouMk"}]
+  },
+  out_light_dead:{
+    severity:'mid', band:'Stop before you walk on', title:"No light, and it is dark or getting dark: stop, and decide while you can still see",
+    symptoms:"Your headlamp died, or you lost it, or you never packed one.",
+    body:"Rescue teams are called out again and again for people who are not hurt, only stuck in the dark. In the dark you can lose the trail in a few steps, or fall. Your phone can light the way, but then it may be empty when you need to call.",
+    action:"Stop. Put on a warm layer. Look at your phone's battery. Then answer one question: can you clearly see and follow the trail, with no drops, and are you sure of the way? If not, stay where you are and call 911 now, while you still have battery. In a race with others behind you, wait for the next runner, and go with them.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"The light just died:", do:"sit down before you open it. Change the battery by the light of your phone. Warm the old battery in your armpit for a few minutes: a cold battery can give a little more. Try the lowest setting, or the red light."},
+      {when:"It isn't dark yet:", do:"turn back or take the shortest way out now. Don't go on to the top."},
+      {when:"With others who have a light:", do:"stay close together. One light in front, one at the back. Walk at the speed of the slowest person."},
+      {when:"The trail is wide and clear, and you know it:", do:"walk, don't run. Use the phone's light on low, and stop if the battery goes below about one third. Turn on airplane mode while you walk."},
+      {when:"Steep ground, cliffs, water, snow, or you can't find the trail:", do:"stay put. Don't feel your way down."},
+      {when:"You wait:", do:"get out of the wind. Put on every layer, and sit on your pack. After you call 911, keep airplane mode OFF, so that they can call you back."},
+      {when:"No signal:", do:"try 911 anyway, then a text to 911, or satellite SOS. Then wait for daylight. Give a signal again and again: 3 flashes or shouts, then a minute's pause."},
+      {when:"In a race:", do:"wait for the next runner, and go with them to the next aid station. Tell the staff that you have no light."}
+    ],
+    go:[
+      {label:"Lost, or not sure where I am", id:"out_lost"},
+      {label:"Hurt, cold, or can't go on", id:"out_get_help"},
+      {label:"Getting cold or wet", id:"out_cold"}
+    ],
+    prevention:"Pack a headlamp on every trail run and hike, even at noon, and a second small one or a spare battery. Check the charge the day before. Know when the sun sets, and set a time to turn back.",
+    strength:"Good for staying put after dark when you aren't sure of the way (US Forest Service). The rest comes from what rescue teams report, not from studies. The one third is our own limit. Warming a battery and giving 3 signals are common advice.",
+    checked:"2026-12-28",
+    source:{title:"If You Get Lost", host:"US Forest Service", url:"https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"},
+    moreSources:[
+      {title:"Winter hiking tips from Mountain Rescue: staying safe in the dark", host:"Ordnance Survey, UK", url:"https://osmaps.com/discover/guides/winter-hiking-tips-from-mountain-rescue/"},
+      {title:"Unprepared hikers rescued on Falling Waters Trail", host:"New Hampshire Fish and Game (2023)", url:"https://nhfishgame.com/2023/10/05/unprepared-hikers-rescued-on-falling-waters-trail/"},
+      {title:"How to Save Phone Battery Life in the Backcountry", host:"REI", url:"https://www.rei.com/learn/expert-advice/how-to-save-phone-battery.html"}
+    ]
+  },
+  out_phone_dead:{
+    severity:'mid', band:'Stop and check where you are', title:"Phone, watch, or GPS is dead or almost dead",
+    symptoms:"The screen is black, or the battery is almost empty, and you used it to find the way or to call for help.",
+    body:"Cold can switch a phone off even when the battery isn't empty. It may start again when it is warm.",
+    action:"Stop. Do you know exactly where you are and which way to go? If yes, go back the way you came, or out by the shortest way you know. If not, use the last battery to call 911 or to send your location, before it is empty.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"It is cold, and the phone went off:", do:"put it inside your clothes, against your body, for 10 to 15 minutes. Then try again. Keep it there."},
+      {when:"A little battery is left:", do:"write down or remember your location and the way out. Turn on low power mode, dim the screen, and close other apps. Use airplane mode when you don't need to call."},
+      {when:"You may need help soon:", do:"call now, not at 2%. Say where you are first, and that your phone is almost empty. Say where you will stay."},
+      {when:"The watch or GPS is dead, and you don't know the way:", do:"don't guess. Go back only to the last sign or marker you are sure of."},
+      {when:"Others are near:", do:"ask to call, to look at a map, or to walk out with them."},
+      {when:"Nobody, no phone, and not sure of the way:", do:"stay in one place. Make yourself easy to see and hear."},
+      {when:"Someone expects you:", do:"they may call for help when you are late. That is good. Stay on the route you told them about."}
+    ],
+    go:[
+      {label:"Lost, or not sure where I am", id:"out_lost"},
+      {label:"Hurt, ill, or can't go on", id:"out_get_help"},
+      {label:"Getting cold or wet", id:"out_cold"},
+      {label:"It is dark, and I have no light", id:"out_light_dead"}
+    ],
+    prevention:"Start with a full battery. Save the map on the phone before you go, and carry a paper map. Bring a small power bank and its cable on long days. In the cold, keep the phone close to your body.",
+    strength:"Fair. The battery tips come from an outdoor store's guide, and staying in one place comes from the US Forest Service. Warming a phone that went off, the 10 to 15 minutes, and calling early are common advice.",
+    checked:"2026-12-28",
+    source:{title:"How to Save Phone Battery Life in the Backcountry", host:"REI", url:"https://www.rei.com/learn/expert-advice/how-to-save-phone-battery.html"},
+    moreSources:[
+      {title:"If You Get Lost", host:"US Forest Service", url:"https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"}
+    ]
+  },
+  out_shoe_broken:{
+    severity:'mid', band:'Fix it, or stop and call', title:"A shoe came apart, froze, or got lost",
+    symptoms:"The sole hangs loose or fell off, a lace snapped, a shoe is gone, or your shoes froze hard.",
+    body:"A loose sole can make you fall. Fix it at the first sign, because a small gap opens fast. Old shoes can come apart suddenly, even if they look good.",
+    action:"Stop and sit down. Lost or frozen shoe? See the lines below. Loose sole: clean and dry the shoe, push the sole back on, and wrap it tightly, all the way around the shoe. Then take the shortest safe way out.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Dark, cold, or steep, and you can't walk safely:", do:"stop and call 911 now. Tell them your shoe size: a team can bring shoes."},
+      {when:"The sole is loose:", do:"wrap tape around the shoe and the sole, two or three times, at the toe and in the middle. No tape: use a spare lace, cord, a strap, or a strip of cloth. If you have foot spikes (microspikes), put them on: they hold the sole."},
+      {when:"The sole fell off:", do:"keep it, and tie it back on. If it is gone, put the insole back in, and wrap the shoe with cord or cloth. Tape alone is slippery."},
+      {when:"The side is torn, or the tape keeps coming off:", do:"tie cord, a strap, or a spare lace around the shoe and under the arch, and put strong tape over it. If you fall, or it comes off again, walk to the next aid station or road, and stop there unless you get other shoes."},
+      {when:"It gets slippery:", do:"tape has no grip on wet rock, ice, or snow. Go slowly, and use poles. Look at the wrap every 10 minutes."},
+      {when:"A lace snapped:", do:"tie the ends together, or use only the holes that are left. Cord works too."},
+      {when:"A shoe is gone:", do:"put on every sock you have, then a bag or a piece of clothing, and tie it on. Walk only if the ground lets you."},
+      {when:"Shoes are frozen:", do:"your toes are in danger. Can you feel them? If they are numb, white, or hard, read the frostbite page. If you can feel them, keep moving toward warmth. Don't take the shoes off outside, because you may not get them on again."},
+      {when:"In a race:", do:"ask runners for tape, and the next aid station for tape or spare shoes."}
+    ],
+    go:[
+      {label:"Toes are numb, white, or hard", id:"out_frostbite"},
+      {label:"Can't walk out: how to get help", id:"out_get_help"},
+      {label:"It is dark, and I have no light", id:"out_light_dead"}
+    ],
+    prevention:"Before a long day, bend each shoe and look for a gap between the sole and the rest. Don't take shoes that lay unused for years. Carry a few feet of strong tape, wrapped around a pole or a bottle, and a spare lace.",
+    strength:"Common practice from outdoor magazines, not studies. Telling them your shoe size is our own tip. It comes from a real rescue, where a team brought spare shoes to a walker whose boot came apart.",
+    checked:"2026-12-28",
+    source:{title:"How to Fix Hiking Boots and Shoes", host:"Backpacker", url:"https://www.backpacker.com/skills/how-to-repair-hiking-boots/?scope=anon"},
+    moreSources:[
+      {title:"Broken boot prompts call to mountain rescue for Scafell Pike walkers", host:"grough (2021)", url:"https://www.grough.co.uk/magazine/2021/10/14/broken-boot-prompts-call-to-mountain-rescue-for-scafell-pike-walkers"}
+    ]
+  },
+  out_gear_fix:{
+    severity:'low', band:'Fix it, then decide', title:"A pole, pack, jacket, or bottle broke",
+    body:"Most broken gear can be held together for a few hours with tape, cord, and a safety pin. The question that matters is a different one: is it still safe to go on without it?",
+    action:"Stop somewhere out of the wind. First decide: go on, turn back, or call. Turn back if the broken thing kept you warm, dry, upright, or supplied with water, and the way ahead is longer, higher, or colder than the way back.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"A pole snapped:", do:"lay a stick or a tent stake along the break, and wrap it tightly with tape. Don't put your full weight on it. On steep ground, use one good pole and go slowly."},
+      {when:"A pack strap or buckle broke:", do:"tie the strap with cord or a lace. Move weight out of the pack, or carry it in front."},
+      {when:"The zip on your rain jacket broke:", do:"close it with safety pins or tape, or tie a cord around your waist. Put your pack on over it."},
+      {when:"The jacket is ripped:", do:"a repair patch is best. If you have none, dry it, and tape it on both sides. Strong tape can damage a waterproof jacket, but today being dry matters more. A trash bag or foil blanket under it keeps the wind out."},
+      {when:"A bottle or water bag leaks:", do:"drink what you need, and pour the rest into something else. Dry it before you tape it. The tape may hold for a while."},
+      {when:"Foot spikes broke, and there is ice:", do:"turn back before the steep part. If you are on it, don't go on. Stay, and call for help."},
+      {when:"The water filter is slow or stopped:", do:"tap the button below."}
+    ],
+    go:[
+      {label:"Getting cold or wet", id:"out_cold"},
+      {label:"I have no water left", id:"out_no_water"},
+      {label:"My water filter is slow or stopped", id:"out_filter_general"},
+      {label:"Stopping early: how to leave safely", id:"out_exit_plan"}
+    ],
+    prevention:"A small kit weighs almost nothing: a few feet of strong tape, 10 feet of thin cord, two safety pins, and two zip ties. Try each repair once at home.",
+    strength:"Mostly common practice. A Norwegian hiking association and an outdoor store give some of the repairs. When to turn back is our own rule.",
+    checked:"2026-12-28",
+    source:{title:"How to repair hiking equipment and clothing on a hike", host:"Norwegian Trekking Association", url:"https://www.dnt.no/en/Trips/Tips-and-tricks/articles/Always-fix-everything/"},
+    moreSources:[
+      {title:"8 Duct Tape Hacks for the Outdoors", host:"REI", url:"https://www.rei.com/blog/camp/8-duct-tape-hacks-for-the-outdoors"}
+    ]
+  },
+  out_no_water:{
+    severity:'high', band:'Act now, while you think clearly', title:"No water left: get into the shade, and choose the shortest way to water or help",
+    symptoms:"Your bottles are empty or almost empty, or the spring or tap you counted on is dry.",
+    body:"In the heat, this can turn into an emergency within hours. Working hard in the sun uses up water much faster than resting in the shade. Saving your last water doesn't help you: water works in your body, not in the bottle.",
+    action:"Stop, and get into the shade. Drink what is left when you are thirsty. Then choose: is there sure water, a road, or people that you can reach soon and easily? If yes, go there slowly. If not, stay in the shade and call 911 now.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"Call 911 now:", do:"confused, stumbling, throwing up, fainted, or very hot. If someone is confused in the heat, call, and start cooling them at once. Read the page called \"Heat stroke\"."},
+      {when:"It is hot, and no water or help is close by:", do:"wait in the shade until late in the day, if you are safe there. Walk when it is cooler, if you have a light and know the way."},
+      {when:"Going down is easier than coming back up:", do:"in a canyon, every step down has to be climbed again. Go down only if you are sure there is water."},
+      {when:"Others pass by:", do:"ask for water, and tell them what is wrong. People share."},
+      {when:"You find water, and you can treat it:", do:"treat it, and drink."},
+      {when:"You find water, and you can't treat it:", do:"cool yourself with it: wet your shirt, hat, and neck. If help is far and you are in danger from the heat, drink it. Most germs make you sick later, and a doctor can usually treat that. Never drink sea water, water with green scum or a chemical smell, or water near a mine or a warning sign."},
+      {when:"You drank a lot today, and your hands or face are puffy:", do:"you don't need more water. Read the page about low blood sodium."},
+      {when:"You wait for help:", do:"stay in the shade near the trail. Put something bright where people can see it. Sit on your pack, not on hot ground. Keep your clothes on, and loosen them."},
+      {when:"No signal:", do:"try 911 anyway, then a text to 911 or satellite SOS. With others: send one or two who are strong, with the location written down, when it is cooler. Someone is confused or passed out: don't wait. Send now, by the safest way, and keep cooling them."}
+    ],
+    go:[
+      {label:"Confused, stumbling, or passed out in the heat", id:"out_heat_stroke"},
+      {label:"Hot and weak, but thinking clearly", id:"out_heat_exhaustion"},
+      {label:"I'm puffy, or I drank a lot", id:"out_hyponatremia"},
+      {label:"How to treat water", id:"out_water_treat"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    prevention:"Turn back when half of your water is gone. Ask a ranger which springs and taps are running today. Don't count on a spring because it is on the map. In summer, start before dawn, and be done by 10 AM.",
+    strength:"Good for not saving your water and for resting in the shade (National Park Service and Phoenix Fire Department). Drinking untreated water in danger is our own rule, and not everyone agrees: Colorado's wildlife office says never to drink it. We think that heat kills faster than a stomach germ. Saguaro National Park says to drink before you are thirsty. We say to drink when you are thirsty, because drinking far too much is dangerous too. How to choose between waiting and walking is common advice.",
+    checked:"2026-12-28",
+    source:{title:"Survive the Sun", host:"Tumacácori National Historical Park, National Park Service", url:"https://www.nps.gov/tuma/planyourvisit/survive-the-sun.htm"},
+    moreSources:[
+      {title:"Desert Survival", host:"Phoenix Fire Department", url:"https://phoenix.gov/fire/safety-information/outdoor/desert-survival"},
+      {title:"Hiking Safety Information (turn back at half)", host:"Saguaro National Park, National Park Service", url:"https://home.nps.gov/sagu/planyourvisit/hiking-safety-information.htm"},
+      {title:"Out of Water on the East Rim Trail", host:"Zion National Park, National Park Service (2016)", url:"https://www.nps.gov/zion/blogs/out-of-water-on-the-east-rim-trail.htm"},
+      {title:"Survival: Water (never drink it untreated)", host:"Colorado Parks and Wildlife", url:"https://cpw.state.co.us/learn/Pages/SurvivalWater.aspx"}
+    ]
+  }
+});
+
+Object.assign(NODES, {
+  water_root:{
+    text:"What is happening?",
+    opts:[
+      {label:"Someone in the water is in trouble", next:'out_water_someone'},
+      {label:"Someone was pulled out, or was under water", next:'out_drowned'},
+      {label:"I'm in the water and in trouble, or I want to know what to do then", next:'out_water_me'},
+      {label:"I fell into cold water, or through ice", next:'out_ice'},
+      {label:"Swept away by a river, or trapped by one", next:'out_emergency_water'},
+      {label:"I feel bad during or after a swim", next:'water_after'},
+      {label:"I'm planning a swim", next:'out_swim_safe'}
+    ]
+  },
+  water_after:{
+    text:"What is the main problem? Pick the first line that fits.",
+    opts:[
+      {label:"Confused, very sleepy, stumbling, or cold but no longer shivering", next:'out_hypothermia'},
+      {label:"I was under water, or breathed in water", next:'out_drowned'},
+      {label:"Pressure or squeezing in the chest, or I may pass out", next:'out_chest_cardiac'},
+      {label:"Short of breath, coughing, or a crackling chest, even hours after the swim", next:'out_swim_breath'},
+      {label:"Something stung me", next:'sea_root'},
+      {label:"Cold or shivering, and thinking clearly", next:'out_swim_cold'},
+      {label:"A fever, diarrhea, throwing up, or a red, swollen cut, hours to weeks later", next:'out_swim_ill'},
+      {label:"Something else", next:'q1'}
+    ]
+  },
+  sea_root:{
+    text:"Do you have any of these?",
+    list:["Trouble breathing, or a tight throat","A swollen face, lips, or tongue","Hives in other places","Dizziness, or passing out","Throwing up, or belly cramps"],
+    opts:[
+      {label:"Yes, at least one", next:'out_anaphylaxis'},
+      {label:"No, only pain, marks, or a wound where it stung me", next:'out_sea_sting'}
+    ]
+  },
+  broken_root:{
+    text:"What broke, died, or ran out?",
+    opts:[
+      {label:"My light, and it is dark or will be soon", next:'out_light_dead'},
+      {label:"My water: none left, or the spring is dry", next:'out_no_water'},
+      {label:"My phone, watch, or GPS", next:'out_phone_dead'},
+      {label:"My shoe or lace", next:'out_shoe_broken'},
+      {label:"My pole, pack, jacket, bottle, or foot spikes", next:'out_gear_fix'},
+      {label:"I'm cold because something broke or got wet", next:'gc_root'},
+      {label:"My water filter is slow or stopped", next:'fs_root'},
+      {label:"Something else, or I can't go on", next:'out_get_help'}
+    ]
+  }
+});
+
+// People also start from these older questions.
+const addBefore = (node, target, label, next) => {
+  const at = NODES[node].opts.findIndex(o => o.next === target);
+  NODES[node].opts.splice(at < 0 ? NODES[node].opts.length : at, 0, {label, next});
+};
+addBefore('b_kind', 'out_effort_warning', "It started during a swim, or in the hours after one", 'out_swim_breath');
+addBefore('bite_root', 'out_tick', "A jellyfish, a stingray, or something else in the sea", 'sea_root');
+// The hurt line comes first, so that someone hurt in the dark doesn't stop at the line about the light.
+NODES.gl_root.opts.unshift(...NODES.gl_root.opts.splice(NODES.gl_root.opts.findIndex(o => o.next === 'out_get_help'), 1));
+NODES.gl_root.text = "What is happening? Pick the first line that fits.";
+addBefore('gl_root', 'out_overdue', "It is dark, or will be soon, and I have no light", 'out_light_dead');
+addBefore('gf_root', 'out_heat_exhaustion', "I have no water left", 'out_no_water');
+addBefore('gc_root', 'out_cold', "No, but I fell into cold water outdoors", 'out_ice');
+addBefore('gc_root', 'out_cold', "No, but I just finished a swim, and dry clothes are here", 'out_swim_cold');
+addBefore('g_root', 'out_hyponatremia', "Fever or diarrhea, days or weeks after I was in a lake, a river, or mud", 'out_swim_ill');
+['out_vomiting', 'out_gut_bleed', 'out_headache_danger'].forEach(id => (OUTCOMES[id].go = OUTCOMES[id].go || []).push({label:"I was in a lake, a river, or mud in the last weeks", id:"out_swim_ill"}));
+['out_heat_exhaustion', 'out_dehydration'].forEach(id => (OUTCOMES[id].go = OUTCOMES[id].go || []).push({label:"I have no water left", id:"out_no_water"}));
+OUTCOMES.out_hypothermia.steps.push("Was under water, and not breathing normally: don't spend a minute checking. Start CPR at once, with 2 breaths first if you can.");
+addBefore('gs_root', 'pw_root', "I have no water left", 'out_no_water');
+// Someone who was under water needs breaths, so these buttons go to the page that says so.
+OUTCOMES.out_emergency.go.forEach(g => { if (g.id === 'out_emergency_water') g.id = 'out_drowned'; });
+// One wording for the breaths on both pages.
+OUTCOMES.out_emergency_water.steps = OUTCOMES.out_emergency_water.steps.map(t => t.startsWith("Out of the water and not breathing normally") ? "Out of the water and not breathing normally: start CPR, with 2 rescue breaths first if you can give them. Then push hard and fast in the center of the chest. Alone, and nobody has called yet: give 2 minutes of care first, then call 911." : t);
+OUTCOMES.out_emergency_water.go.unshift({label:"Out of the water: what to do now", id:"out_drowned"});
+
+['physical', 'gear'].forEach(category => DECISION_TREES.splice(category === 'physical' ? DECISION_TREES.findIndex(t => t.id === 'altitude') : DECISION_TREES.findIndex(t => t.id === 'gear-avalanche'), 0,
+  { id:category + '-water', category, title:"Swimming, open water, or a fall into water", blurb:"Someone in trouble, a fall through ice, or feeling bad after a swim. Read it before you go in.", root:'water_root' }
+));
+DECISION_TREES.splice(DECISION_TREES.findIndex(t => t.id === 'gear-storm'), 0,
+  { id:'gear-broken', category:'gear', title:"Dead light, no water, or broken gear", blurb:"Light, water, phone, shoes, poles: how to fix it, and when to turn back.", root:'broken_root' }
+);
+const BATCH5_WATER = ['out_water_someone','out_drowned','out_water_me','out_ice','out_swim_breath','out_swim_cold','out_sea_sting','out_swim_ill','out_swim_safe'];
+const BATCH5_GEAR = ['out_light_dead','out_no_water','out_phone_dead','out_shoe_broken','out_gear_fix'];
+DIRECT_INDEX.push(...BATCH5_WATER);
+GEAR_DIRECT.push(...BATCH5_WATER, ...BATCH5_GEAR);
+[...BATCH5_WATER, ...BATCH5_GEAR, 'water_root', 'water_after', 'sea_root', 'broken_root', 'physical-water', 'gear-water', 'gear-broken'].forEach(id => GEAR_IDS.add(id));

@@ -500,5 +500,232 @@
     ],
     "before": "partly",
     "now": "partly"
+  },
+  {
+    "id": "swim-breathless-then-bike-pink-spit",
+    "source": {
+      "title": "Late-Presenting Swimming-Induced Pulmonary Edema: A Case Report Series from the Norseman Xtreme Triathlon",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6628402/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Unusually short of breath minutes into the swim, but didn't breathe in water. Better on the climb, worse on the way down. Hours later: a tight chest, and coughing up pink spit.",
+    "path": [
+      "water_root",
+      "water_after",
+      "out_swim_breath"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "swim-breathless-crackling-chest",
+    "source": {
+      "title": "Swimming-Induced Pulmonary Edema: An Underrecognized Cause of Triathlon-Associated Medical Emergencies",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481897/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Short of breath ten minutes into a race swim. Slowed down and rested several times, but it got worse, with a cough and a crackling sound with each breath.",
+    "path": [
+      "water_root",
+      "water_after",
+      "out_swim_breath"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "rip-current-helper-went-in",
+    "source": {
+      "title": "Good Samaritan drowns after helping rescue young girl caught in rip current",
+      "url": "https://www.hawaiinewsnow.com/2026/08/08/good-samaritan-drowns-after-helping-rescue-young-girl-caught-rip-current/"
+    },
+    "using_the_app": "someone on the beach",
+    "knew": "A child was pulled out by a current in the evening. The lifeguards had gone home. A person on the beach wanted to swim out to help.",
+    "path": [
+      "water_root",
+      "out_water_someone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "ice-bridge-broke-winter-ultra",
+    "source": {
+      "title": "NC Ultra Runner Suffers Near Death Mishap on Iditarod Trail",
+      "url": "https://blueridgeoutdoors.com/?p=62007"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone in a winter race, pulling a sled. The ice over a fast river broke, and the runner fell into the water. A cabin was miles away.",
+    "path": [
+      "water_root",
+      "out_ice"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "skier-through-river-ice",
+    "source": {
+      "title": "Cross-Country Skier Rescued After Falling Through Ice On Mississippi River",
+      "url": "https://www.cbsnews.com/minnesota/news/cross-country-skier-rescued-mississippi-river"
+    },
+    "using_the_app": "someone nearby",
+    "knew": "Someone on land heard a skier who had fallen through river ice shout for help.",
+    "path": [
+      "water_root",
+      "out_water_someone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "fever-after-lake-triathlon",
+    "source": {
+      "title": "Outbreak of Acute Febrile Illness Among Athletes Participating in Triathlons, Wisconsin and Illinois, 1998",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00054153.htm"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Fever, chills, headache, sore muscles, and diarrhea, one to three weeks after a triathlon with a lake swim.",
+    "path": [
+      "g_root",
+      "out_swim_ill"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "shoes-frozen-on-a-high-peak",
+    "source": {
+      "title": "Colorado hiker rescued after frozen shoes leave him stranded on mountain",
+      "url": "https://www.fox10phoenix.com/news/colorado-hiker-frozen-solid"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone on a high peak in December, after dark. The shoes had got wet and frozen hard, and walking was no longer possible. There was a light.",
+    "path": [
+      "broken_root",
+      "out_shoe_broken"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "boot-sole-off-in-the-dark",
+    "source": {
+      "title": "Broken boot prompts call to mountain rescue for Scafell Pike walkers",
+      "url": "https://www.grough.co.uk/magazine/2021/10/14/broken-boot-prompts-call-to-mountain-rescue-for-scafell-pike-walkers"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Two walkers on the way down a mountain in the evening. The sole came off one boot, and they lost their sense of direction in the dark.",
+    "path": [
+      "broken_root",
+      "out_shoe_broken"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "no-lights-two-miles-from-the-car",
+    "source": {
+      "title": "Unprepared Hikers Rescued on Mount Lafayette in Franconia",
+      "url": "https://nhfishgame.com/2026/05/12/unprepared-hikers-rescued-on-mount-lafayette-in-franconia/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Three hikers, twelve hours into a day hike, two miles from the car. Dark, no lights, couldn't see the trail, and it was getting very cold.",
+    "path": [
+      "broken_root",
+      "out_light_dead"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "headlamp-died-on-the-way-down",
+    "source": {
+      "title": "Stranded hiker calls 911 with dying phone on mountain trail after dark, US officials say",
+      "url": "https://thestar.com.my/tech/tech-news/2024/03/07/stranded-hiker-calls-911-with-dying-phone-on-mountain-trail-after-dark-us-officials-say"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone on the way down a mountain trail at night. The headlamp stopped working, and the phone was almost empty.",
+    "path": [
+      "broken_root",
+      "out_light_dead"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "spring-dry-no-water-left",
+    "source": {
+      "title": "Out of Water on the East Rim Trail",
+      "url": "https://www.nps.gov/zion/blogs/out-of-water-on-the-east-rim-trail.htm"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Three hikers on a July afternoon in the desert. No water left, and the spring they counted on was dry. They were afraid that they couldn't get back.",
+    "path": [
+      "broken_root",
+      "out_no_water"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "phone-died-off-trail-in-spring-snow",
+    "source": {
+      "title": "Hiker with dead cell phone rescued after several hours lost in New Hampshire mountains",
+      "url": "https://www.foxweather.com/lifestyle/hiker-rescued-white-mountains-new-hampshire-may-2025"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Alone in deep snow in May. Off the trail, wet and cold, no light, and the phone map had emptied the battery.",
+    "path": [
+      "broken_root",
+      "out_phone_dead"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "no-water-below-the-summit-extreme-heat",
+    "source": {
+      "title": "Several Calls for Assistance During Extreme Heat in June",
+      "url": "https://www.nps.gov/zion/blogs/several-calls-for-assistance-during-extreme-heat-in-june.htm"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Mid-afternoon in extreme heat on a steep trail. No water left, still able to walk. Help was hours away.",
+    "path": [
+      "gf_root",
+      "out_no_water"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "mud-race-fever-and-diarrhea",
+    "source": {
+      "title": "Outbreak of Campylobacteriosis Associated with a Long-Distance Obstacle Adventure Race, Nevada, October 2012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4584888/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Swallowed muddy water in an obstacle race. Days later: diarrhea, cramps, fever, and throwing up.",
+    "path": [
+      "g_root",
+      "out_swim_ill"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "skater-through-thin-ice",
+    "source": {
+      "title": "Anchorage ice skater's mishap shows the best rescue might be one you can do yourself",
+      "url": "https://adn.com/outdoors-adventure/2023/10/25/anchorage-ice-skaters-mishap-shows-the-best-rescue-might-be-one-you-can-do-yourself"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Broke through thin ice while skating with friends. The edge broke several times. Got out with ice picks, and stood soaked on the shore near home.",
+    "path": [
+      "water_root",
+      "out_ice"
+    ],
+    "before": "not-app",
+    "now": "not-app"
   }
 ]
