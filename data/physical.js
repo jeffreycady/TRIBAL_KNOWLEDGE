@@ -2011,6 +2011,913 @@ const DIRECT_INDEX = [
 ];
 
 
+// Back, belly, pregnancy, periods, and pee (batch 6). Kept together here, so this part can be added or taken out on its own.
+Object.assign(OUTCOMES, {
+  out_back_danger:{
+    severity:'high',
+    band:"Emergency department now",
+    title:"Back pain with numbness, weakness, or trouble with pee or poop: go now",
+    symptoms:"You have back or leg pain, and one of these is new: numbness between your legs, around your genitals, or around your bottom. Trouble peeing, or you don't feel that you need to. You leak pee or poop. Both legs hurt, tingle, or are weak. One leg is getting weaker, or the foot drags. Sex feels different or numb.",
+    body:"Something may be pressing on the nerves at the bottom of your spine. The most common reason is a disc that slipped out of place. Doctors call it cauda equina syndrome. It is rare. Without quick surgery, the damage to the bladder, the bowel, and the legs can stay forever.",
+    action:"You fell hard or crashed today: lie still, and call 911. Everyone else: go to an emergency department now, also at night. Don't wait for a doctor's appointment. Don't drive yourself. Call 911 if you can't walk, or if nobody can take you.",
+    unordered:true,
+    steps:[
+      "Say this first: \"I have back pain, and I'm numb between my legs\", or \"and I can't pee\". Say what fits you, even if it is embarrassing.",
+      "Go even if it is mild, or comes and goes. It can start slowly.",
+      "Go even if someone told you before that it is a pulled muscle or sciatica. These signs are new, so you need a new check.",
+      "Ask: \"Do I need an MRI scan today?\"",
+      "Far from a road: stop, and call for help. Don't carry a pack.",
+      "Don't lift, run, or stretch it to test it."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Suddenly, one arm or one side of the body is weak or numb", id:"out_stroke"}
+    ],
+    strength:"Strong agreement among experts (orthopedic surgeons and the NHS). That a disc is the most common reason is common medical knowledge. In one report (2025), a strength athlete was told that it was a muscle strain. A year later the numbness came, and she needed emergency surgery.",
+    checked:"2026-12-29",
+    source:{title:"Cauda Equina Syndrome", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/bodypart/back/cauda-equina-syndrome"},
+    moreSources:[
+      {title:"Back pain", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/back-pain/"},
+      {title:"Sciatica", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sciatica/"},
+      {title:"Massive Lumbar Disc Extrusion and Cauda Equina Syndrome in a Female Athlete Following Deadlift Training", host:"Case report, Cureus (2025)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12854390/"}
+    ]
+  },
+  out_back_fever:{
+    severity:'high',
+    band:"Get medical care today. Fever and strong pain: emergency department",
+    title:"Back pain with a fever, feeling ill, or a recent skin infection",
+    symptoms:"Your back hurts, and you have a fever, chills, or sweats at night, or you feel ill. Or you had an infected wound or blister in the last weeks. The pain doesn't get better when you rest.",
+    body:"Two infections can feel like this. One is in the kidneys. The other is in the spine, and it is rare. Germs can get into the blood through a small wound, even through a blister. A flu can make your back ache too, but you can't tell the difference at home.",
+    action:"Get medical care today, also on a weekend. With a fever and strong back pain, or if you shiver hard, go to an emergency department now, because you may need an MRI scan.",
+    unordered:true,
+    steps:[
+      "Call 911: you are confused or very sleepy, or it is hard to breathe.",
+      "Go to an emergency department now: a leg gets weak or numb, you are numb between the legs, or you have trouble with pee or poop.",
+      "You are pregnant, or you gave birth in the last year: go to an emergency department now.",
+      "The fever went away again, but your back still hurts: get checked anyway.",
+      "Tell the doctor about any infected blister, cut, or skin wound, an injection in the back, or a surgery in the last weeks. Also if you have diabetes, or inject drugs.",
+      "It burns when you pee, or the pain is on one side under the ribs: say that too.",
+      "Ask: \"Could this be an infection in my spine or my kidney?\"",
+      "Back pain and weight loss for no reason, or you have had cancer: see a doctor this week, even with no fever."
+    ],
+    go:[
+      {label:"Numb between the legs, a weak leg, or trouble with pee or poop", id:"out_back_danger"},
+      {label:"It burns when I pee, or it hurts on one side", id:"out_kidney"},
+      {label:"I was in a lake, a river, or mud in the last weeks", id:"out_swim_ill"}
+    ],
+    strength:"Good. The NHS, a German health institute, and a review (2024). The review says that doctors miss an infection in the spine at first in more than half of the cases, and that few people have all the signs. In one report (2021), a young rower had back pain, an infected heel blister, and a fever for only one day. Going to an emergency department with a fever and strong pain is our own careful rule.",
+    checked:"2026-12-29",
+    source:{title:"Low back pain: When should you see a doctor?", host:"InformedHealth.org, IQWiG (2025)", url:"https://www.informedhealth.org/low-back-pain-when-should-you-see-a-doctor.html"},
+    moreSources:[
+      {title:"Back pain", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/back-pain/"},
+      {title:"A Clinical Review on Spinal Epidural Abscess", host:"HCA Healthcare Journal of Medicine (2024)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11404591"},
+      {title:"Delayed diagnosis of osteodiscitis in an adolescent athlete", host:"Case report, Journal of the Canadian Chiropractic Association (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8791545"}
+    ]
+  },
+  out_back_fall:{
+    severity:'high',
+    band:"Call 911 now",
+    title:"Hard fall or hit, and your back hurts: keep still, and call 911",
+    symptoms:"You fell hard, crashed, or were hit today. Your back or neck hurts a lot, or the bone in the middle hurts when it is touched.",
+    body:"A bone in the spine may be broken. If you move, it can hurt the nerves inside. Something in the chest or belly may also be bleeding.",
+    action:"Lie still, and call 911. Don't sit up to test it. Don't let anyone pull you up or carry you off, unless you are in danger where you are.",
+    unordered:true,
+    steps:[
+      "Say it at once if a leg or an arm is numb or weak, or if you can't feel that you need to pee.",
+      "Helping someone: ask them not to move. Hold the head still, in line with the body.",
+      "Water, fire, traffic, or falling rocks: move them only as far as you must, with the head, neck, and back in one line.",
+      "They throw up or can't breathe freely: roll them onto one side, with the head, neck, and back in one line.",
+      "Keep warm. Put something under you if that works without twisting.",
+      "Don't eat or drink."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Hit the head too", id:"h_root"},
+      {label:"Not responding, or bleeding a lot", id:"out_emergency"}
+    ],
+    strength:"Good for keeping still and calling: standard first aid, and the NHS for back pain after a serious accident. The question about the height of the fall is our own careful rule.",
+    checked:"2026-12-29",
+    source:{title:"Back pain", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/back-pain/"},
+    moreSources:[
+      {title:"2024 American Heart Association and American Red Cross Guidelines for First Aid", host:"American Heart Association", url:"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"}
+    ]
+  },
+  out_back_bone:{
+    severity:'mid',
+    band:"Stop running until a doctor has checked it",
+    title:"Low back or buttock pain that comes back with running: possible stress fracture",
+    symptoms:"Pain low in the back or deep in one buttock. It comes with running or jumping, and gets worse from week to week. It can hurt to stand on that leg, or to lean back. In a teenager, low back pain that comes with sport is enough.",
+    body:"A bone at the bottom of your spine can have a small crack from too much load. In runners it can be the sacrum, the flat bone between the hips. In teenagers it is more often a small part of a bone in the lower spine. Both are often mistaken for a pulled muscle or a disc problem.",
+    action:"Stop running and jumping today. See a doctor within a few days. Ask: \"Could this be a stress fracture of the sacrum or the lower spine?\"",
+    unordered:true,
+    steps:[
+      "It hurts to walk: use crutches, or don't put weight on that leg. Get medical care today.",
+      "Ask about an MRI. An X-ray often looks normal. In one report, even a first MRI missed it, because it didn't show the sacrum from the right side. Say exactly where it hurts.",
+      "Don't hop on it to test it.",
+      "Tell the doctor about a jump in training, missed periods, an earlier stress fracture, or if you had a baby in the last months.",
+      "It usually heals with rest. That takes weeks to months. Go back to running only when a doctor says so."
+    ],
+    go:[
+      {label:"Numb between the legs, a weak leg, or trouble with pee or poop", id:"out_back_danger"},
+      {label:"It hurts in the groin or the front of the hip", id:"out_hip_bone"},
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"}
+    ],
+    prevention:"Add distance slowly, and eat enough for your training.",
+    strength:"Limited. One review of 124 cases, mostly athletes and military or police recruits (2022), read as a summary, and single case reports. Not hopping on it is our own careful rule.",
+    checked:"2026-12-29",
+    source:{title:"Sacral stress fractures in athletes", host:"European Spine Journal (2022), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/34727235/"},
+    moreSources:[
+      {title:"Sacral stress fracture in an amateur rugby player", host:"Journal of Medical Case Reports (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5112619/"},
+      {title:"Postpartum bilateral sacral stress fracture without osteoporosis", host:"Osteoporosis International (2021), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/33439310/"},
+      {title:"Spondylolysis", host:"Nemours KidsHealth (2022)", url:"https://www.nemours.org/kidshealth/parents/articles/spondylolysis.html"}
+    ]
+  },
+  out_back_sore:{
+    severity:'low',
+    band:"Keep moving gently",
+    title:"Sore or stiff back, or pain down one leg, with no danger signs",
+    symptoms:"Your low back is sore or stiff. It may have started after a long run, a heavy pack, or lifting. Or the pain runs from the buttock down one leg, with some tingling. You feel well, and you pee and poop as usual.",
+    body:"Most back pain comes from muscles, joints, or a disc, and gets better by itself. Pain down one leg is often called sciatica: a nerve in the lower back is irritated. It takes longer, often weeks to a few months.",
+    action:"Keep moving, and do your normal day as well as you can. Walk a little, several times a day. Staying in bed makes it slower. Leave out what makes the pain clearly worse, such as running or heavy lifting, for a few days.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: numb between the legs, trouble with pee or poop, both legs hurt or tingle, or a leg gets weak.",
+      "Check for those signs every day while it hurts.",
+      "Get medical care today: a fever, or the pain is severe and grows fast. Also if you have weak bones or take steroids, and it started suddenly. A bone may have cracked.",
+      "You are over 60, and strong pain came suddenly: call 911. The big blood vessel in the belly may be tearing.",
+      "Tingling, or one small numb spot on the leg that stays the same: see a doctor this week. It grows, or the leg gets weak: go now.",
+      "Try heat, or a cold pack wrapped in a cloth. Use what feels better.",
+      "Start running again with short, easy runs, once you can walk fast with no pain, or almost none.",
+      "See a doctor: it isn't better after a few weeks, it wakes you at night, it is between your shoulder blades, or it comes back with each run.",
+      "You are far out: drop weight from your pack, and take the easy way back."
+    ],
+    go:[
+      {label:"Numb, weak, or trouble with pee or poop", id:"out_back_danger"},
+      {label:"It gets worse with each run", id:"out_back_bone"},
+      {label:"I have a fever, or I feel ill", id:"out_back_fever"}
+    ],
+    prevention:"Add distance, hills, and pack weight step by step.",
+    strength:"Moderate for staying active instead of resting: a Cochrane overview of 31 reviews (2025), as reported by family doctors. When to run again is our own rule. The lines about weak bones and about one numb spot are common practice.",
+    checked:"2026-12-29",
+    source:{title:"Nonpharmacologic and Nonsurgical Treatment of Low Back Pain in Adults", host:"American Family Physician (2026)", url:"https://www.aafp.org/pubs/afp/issues/2026/0200/cochrane-low-back-pain.html"},
+    moreSources:[
+      {title:"Back pain", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/back-pain/"},
+      {title:"Sciatica", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sciatica/"}
+    ]
+  },
+  out_aorta:{
+    severity:'high',
+    band:"Call 911 now",
+    title:"Sudden, very bad pain in the back or belly: call 911",
+    symptoms:"The pain came in seconds or minutes, and it is one of the worst you have had. It can feel like ripping or tearing. You may feel faint, look pale, sweat, or have a fast heartbeat. It started with no fall and no wrong move.",
+    body:"The biggest blood vessel in the body may be tearing. It runs in front of the spine, so it can feel like a bad back or a kidney stone. It is rare. It is more likely if you are 65 or older, a man, smoke or used to smoke, or have a parent, brother, or sister who had it. But other causes of pain like this are dangerous too.",
+    action:"Call 911 now. Say: \"Sudden, very bad back pain\" or \"belly pain\", and that you feel faint, if you do. Lie down, and keep still.",
+    unordered:true,
+    steps:[
+      "Don't drive yourself.",
+      "Don't eat or drink. Don't take aspirin or ibuprofen for the pain.",
+      "You could be pregnant: say that first. A pregnancy outside the womb can also bleed inside.",
+      "Tell them if someone in your family had an aneurysm, or died suddenly.",
+      "Numb between the legs, or a leg went weak: say that too.",
+      "With someone who has this pain: stay with them. If they stop responding and don't breathe normally, start CPR."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Not responding, or not breathing normally", id:"out_emergency"},
+      {label:"Pressure in the chest", id:"out_chest_cardiac"}
+    ],
+    strength:"Good. Mayo Clinic (2025) for the signs and for who is at risk. Calling 911, lying still, and not eating are common practice.",
+    checked:"2026-12-29",
+    source:{title:"Abdominal aortic aneurysm", host:"Mayo Clinic (2025)", url:"https://www.mayoclinic.org/diseases-conditions/abdominal-aortic-aneurysm/symptoms-causes/syc-20350688"}
+  },
+  out_belly_bad:{
+    severity:'high',
+    band:"Emergency department now",
+    title:"Strong belly pain that doesn't go away: go now",
+    symptoms:"The pain started suddenly and is severe. Or it has grown for hours. Or it began near the belly button and moved low to the right. It doesn't stop when you stop moving. It may hurt more when you walk or cough. You may feel sick, not want to eat, have a fever, or look pale. Your belly may be hard or swollen.",
+    body:"Many things can cause this. Some need surgery within hours: a swollen appendix, a twisted ovary, a twisted testicle, or a pregnancy in the wrong place. Nobody can tell them apart outdoors. Strong pain that doesn't stop is reason enough to go.",
+    action:"Go to an emergency department now. Call 911 if you can't walk, feel faint, or look pale and sweaty. Outdoors, call for help now. Don't wait for the morning, because it can get worse in the night.",
+    stepsTitle:"What to do, and what to tell them",
+    steps:[
+      {when:"You could be pregnant, even with birth control, or your last period was late, missed, or strange:", do:"call 911, and say that first. A pregnancy outside the womb can bleed inside."},
+      {when:"You have testicles:", do:"check them. The pain can be in the belly although the problem is in a testicle. If one is sore or swollen, it needs surgery within hours."},
+      {when:"Low on one side, sudden, and you have ovaries:", do:"it can be a twisted ovary. It can come and go. Go now, also when it eases."},
+      {when:"You were hit or kicked in the belly in the last weeks:", do:"call 911."},
+      {when:"It came in seconds, like ripping or tearing, or you are over 60 and it came suddenly:", do:"call 911. The big blood vessel in the belly may be tearing."},
+      {when:"You have mono (glandular fever), or had it in the last 2 months:", do:"call 911. The spleen can tear, even with no hit."},
+      {when:"High in the mountains:", do:"strong belly pain isn't altitude sickness. Go down, and get help."},
+      {when:"While you wait:", do:"lie in the way that hurts least. Don't eat. Don't drink, except small sips of water if help is hours away. Don't take ibuprofen, naproxen, or aspirin. Write down when it started and where it is."},
+      {when:"With someone who has this pain:", do:"check them again every 15 minutes. Paler, a faster pulse, or more pain means: call again, and say so."}
+    ],
+    go:[
+      {label:"I'm pregnant, or I could be", id:"preg_root"},
+      {label:"A testicle hurts", id:"out_testicle"},
+      {label:"I was hit, or fell hard, in the last weeks", id:"out_hit_later"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good for when to go (NHS and Cleveland Clinic). In a teaching case from a wilderness medicine school, a river guide had belly pain for 36 hours, and it was a pregnancy outside the womb. Checking every 15 minutes, not eating, and the lines about mono and altitude are common medical knowledge.",
+    checked:"2026-12-29",
+    source:{title:"Stomach ache", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/stomach-ache/"},
+    moreSources:[
+      {title:"Symptoms & Causes of Appendicitis", host:"National Institute of Diabetes and Digestive and Kidney Diseases (2021)", url:"https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/symptoms-causes"},
+      {title:"Abdominal aortic aneurysm", host:"Mayo Clinic (2025)", url:"https://www.mayoclinic.org/diseases-conditions/abdominal-aortic-aneurysm/symptoms-causes/syc-20350688"},
+      {title:"Ovarian Torsion", host:"Cleveland Clinic (2024)", url:"https://my.clevelandclinic.org/health/diseases/ovarian-torsion"},
+      {title:"Ectopic pregnancy: symptoms", host:"NHS (2022)", url:"https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/"},
+      {title:"Abdominal pain on a rafting trip (teaching case)", host:"Wilderness Medical Associates", url:"https://www.wildmed.com/wp-content/uploads/2022/05/38.-ABD-Pain-Rafting.pdf"}
+    ]
+  },
+  out_preg_danger:{
+    severity:'high',
+    band:"Get emergency care now",
+    title:"Pregnant, could be, or gave birth in the last year, with a danger sign",
+    symptoms:"Strong belly pain, or pain under the ribs, mostly on the right. Pain in the tip of the shoulder. Bleeding that soaks a pad, or any bleeding after about week 20. Fainting, or dizziness that doesn't go away. A racing heart, trouble breathing, or chest pain. A bad headache, or you see badly. A very puffy face or hands. A fever. The baby moves less. You fell on your belly, or something hit it.",
+    body:"Some problems in pregnancy, and in the year after, can kill within hours. Early on, a pregnancy outside the womb can bleed inside. It can feel like cramps, like a pulled muscle, or like an upset stomach. Later, and after the birth, it can be very high blood pressure, a blood clot, bleeding, or an infection.",
+    action:"Stop. Call 911 for strong belly pain, shoulder pain, heavy bleeding, fainting, a seizure, chest pain, or trouble breathing. For any other sign on this page, go to an emergency department or a labor and delivery unit now.",
+    stepsTitle:"Say this first: \"I'm pregnant\", \"I could be pregnant\", or \"I gave birth\", and when",
+    steps:[
+      {when:"Belly pain or dizziness, and your period was late, missed, or strange:", do:"treat it like a pregnancy until a test shows that it isn't. This is true with birth control too."},
+      {when:"You got an injection or pills for a pregnancy in the wrong place:", do:"it can still tear and bleed. Strong pain or dizziness isn't just the medicine. Call 911."},
+      {when:"Faint, pale, or sweaty:", do:"lie down. In the second half of pregnancy, lie on your left side. Don't drive. Don't go to sleep and wait."},
+      {when:"Headache that is very bad or won't stop, spots or blurry sight, a very puffy face or hands, or pain under the right ribs:", do:"it can be dangerous blood pressure, also in the weeks after the birth. Don't blame the run or the heat."},
+      {when:"One leg is swollen and sore, or you are suddenly out of breath:", do:"it can be a blood clot."},
+      {when:"A fever of 100.4°F (38°C) or more:", do:"go now, during pregnancy and after the birth."},
+      {when:"You fell on your belly, or something hit it, or you were in a crash:", do:"after about week 20, go to a labor and delivery unit now, even if nothing hurts. They need to watch the baby for some hours. Before week 20, call now."},
+      {when:"Any bleeding after about week 20:", do:"call your labor unit now, and go there."},
+      {when:"The baby moves less, water leaks, or tightenings come again and again before week 37:", do:"call your labor unit while you go there."},
+      {when:"You think about hurting yourself or your baby:", do:"call or text 988 (US) now. You can also call or text 1-833-852-6262, the US line for mothers."}
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Not breathing normally, or not responding", id:"out_emergency"},
+      {label:"Bleeding from a wound", id:"out_bleeding"}
+    ],
+    strength:"Strong agreement among experts. The signs come from the CDC, the NHS, and Mayo Clinic. The advice after a fall comes from family doctors (2014). Lying on the left side is standard first aid in later pregnancy.",
+    checked:"2026-12-29",
+    source:{title:"Urgent Maternal Warning Signs and Symptoms", host:"CDC (2024)", url:"https://www.cdc.gov/hearher/maternal-warning-signs/"},
+    moreSources:[
+      {title:"Ectopic pregnancy: symptoms", host:"NHS (2022)", url:"https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/"},
+      {title:"Vaginal bleeding in pregnancy", host:"NHS (2026)", url:"https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding"},
+      {title:"Preeclampsia", host:"Mayo Clinic (2022)", url:"https://www.mayoclinic.org/diseases-conditions/preeclampsia/symptoms-causes/syc-20355745"},
+      {title:"Trauma in Pregnancy: Assessment, Management, and Prevention", host:"American Family Physician (2014)", url:"https://www.aafp.org/pubs/afp/issues/2014/1115/p717.html"},
+      {title:"National Maternal Mental Health Hotline", host:"US Health Resources and Services Administration", url:"https://mchb.hrsa.gov/national-maternal-mental-health-hotline/faq"}
+    ]
+  },
+  out_preg_call:{
+    severity:'mid',
+    band:"Call today",
+    title:"Pregnant, or could be: light bleeding, mild pain, or something that isn't right",
+    symptoms:"Spots of blood, or light bleeding. Mild cramps or a mild ache. Or something feels different from other days. You have none of the danger signs.",
+    body:"Light bleeding is common early in pregnancy, and often the pregnancy goes on well. It can also be the first sign of a problem that needs care. Only an examination can show which one it is.",
+    action:"Stop running for today. Call your doctor, midwife, or maternity unit today, also if the bleeding stopped. If you can't reach anyone, call a nurse line or an urgent care clinic.",
+    unordered:true,
+    steps:[
+      "Call 911: strong belly pain, pain in the tip of the shoulder, you feel faint, or the bleeding soaks a pad.",
+      "After about week 20, any bleeding, a fall on the belly, or a hit to it: call your labor unit now, and go there.",
+      "Not sure that you are pregnant? Take a test today. The test is positive, and you have pain or bleeding: get examined today. A call isn't enough.",
+      "You don't have a doctor for this pregnancy yet: say \"I'm pregnant and I'm bleeding\" when you call. Then they know that it can't wait.",
+      "Bleeding comes back during or after runs: don't run until you have been examined, even if a blood test was normal. Ask for an ultrasound.",
+      "It burns when you pee: tell them. An infection needs treatment soon in pregnancy.",
+      "Use a pad, not a tampon, so that you can see how much blood there is.",
+      "Before week 20, you fell on your belly or something hit it: call now, even if nothing hurts."
+    ],
+    go:[
+      {label:"Strong pain, a lot of blood, or I feel faint", id:"out_preg_danger"},
+      {label:"How to run while pregnant", id:"out_preg_run"}
+    ],
+    strength:"Good. NHS advice (2026). The lines about running, the tampon, and a fall are common practice. That light bleeding often ends well is common medical knowledge. One runner wrote that she bled during and after runs, and her blood tests were normal. Ultrasounds then found a serious problem.",
+    checked:"2026-12-29",
+    source:{title:"Vaginal bleeding in pregnancy", host:"NHS (2026)", url:"https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding"},
+    moreSources:[
+      {title:"Urinary tract infections (UTIs)", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/urinary-tract-infections-utis/"},
+      {title:"Pregnancy Loss and Ultrarunning", host:"UltraRunning Magazine (a runner's own report)", url:"https://ultrarunning.com/featured/pregnancy-loss-and-ultrarunning/"}
+    ]
+  },
+  out_preg_run:{
+    severity:'low',
+    band:"Ask your doctor or midwife first",
+    title:"Running and training while pregnant",
+    body:"For most healthy pregnancies, exercise is good for you and the baby. If you ran before, you can usually go on. A few health problems in pregnancy make it unsafe, so ask first.",
+    action:"Ask your doctor or midwife: \"Is it safe for me to keep running?\" Then go by how you feel, not by pace or a plan. You should be able to talk while you run.",
+    unordered:true,
+    steps:[
+      "Stop, and get help now: bleeding, water leaking, belly pain or regular tightenings, chest pain, you feel faint, a bad headache, the baby moves less, or a swollen, sore calf. Stop too if you are short of breath before you start.",
+      "Stay cool. Don't run in the heat of the day. Carry more water than you usually do, and turn back early.",
+      "Eat before you go. Running on an empty stomach can make you faint.",
+      "Your balance changes. Choose easy ground. Don't do what can end in a hard fall or a hit to the belly: technical trails, mountain biking, skiing, contact sports.",
+      "No scuba diving.",
+      "You didn't run before: don't start now. Walk, swim, or cycle indoors.",
+      "High in the mountains, or a long race: talk it through with your doctor first. There is little research.",
+      "Run with someone, or tell someone your route. Carry a phone."
+    ],
+    go:[
+      {label:"I have a sign that worries me", id:"preg_root"},
+      {label:"Running after the birth", id:"out_postpartum_run"}
+    ],
+    strength:"Good for exercise in a healthy pregnancy (Canadian guideline, 2019, read as a summary). Weak for long races, heat, and high places: hardly studied. How hard is too hard isn't known.",
+    checked:"2026-12-29",
+    source:{title:"2019 Canadian guideline for physical activity throughout pregnancy", host:"British Journal of Sports Medicine (2018), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/30337460/"},
+    moreSources:[
+      {title:"Exercise in pregnancy", host:"NHS (2026)", url:"https://www.nhs.uk/pregnancy/keeping-well/exercise/"},
+      {title:"Guidelines for Physical Activity during Pregnancy: Comparisons From Around the World (signs to stop)", host:"American Journal of Lifestyle Medicine (2014)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4206837/table/T5"}
+    ]
+  },
+  out_postpartum_run:{
+    severity:'low',
+    band:"Build up slowly. There is no fixed date",
+    title:"Running after a birth",
+    body:"The muscles and tissue that hold up your bladder, womb, and bowel need time to heal. This is true after a birth through the vagina and after a C-section. Running puts much more load on them than walking.",
+    action:"Rest and walk first, for at least 3 weeks. After that, your body decides when. A well-known guideline (2019) says to wait 3 months. A newer group of experts (2024) says to decide person by person. See a pelvic floor physical therapist before your first run if you can. After a C-section, ask your doctor first.",
+    unordered:true,
+    steps:[
+      "Ready to try: you can walk for 30 minutes, jog on the spot for 1 minute, and hop 10 times on each leg, with no pain, no leaking, and no heavy feeling. Don't try the hops if your low back, buttock, or groin hurts.",
+      "Start with short runs and walk breaks. Add a little each week.",
+      "Stop, and see a pelvic floor physical therapist: you leak pee or poop, or something feels heavy, or like it bulges in the vagina.",
+      "Pain low in the back, the buttock, or the groin that gets worse when you run or walk: stop, and get it checked. Bones can crack more easily in the months after a birth.",
+      "Get help now: heavy bleeding, a fever, a bad headache, chest pain, trouble breathing, or a sore, swollen leg. These can come up to a year after the birth.",
+      "You breastfeed: eat and drink more than usual, and feed or pump before you run. It is more comfortable."
+    ],
+    go:[
+      {label:"I have a danger sign", id:"out_preg_danger"},
+      {label:"I leak pee, or something feels heavy", id:"out_leak"},
+      {label:"Low back or buttock pain that gets worse", id:"out_back_bone"}
+    ],
+    strength:"Weak. The 3 months and the tests are the opinion of the physical therapists who wrote the 2019 guideline. The 3 weeks and deciding person by person are the opinion of 118 experts (2024), read as a summary. We found no trial that tested them. The line about breastfeeding is common advice.",
+    checked:"2026-12-29",
+    source:{title:"Returning to running postnatal", host:"Goom, Donnelly and Brockwell (2019)", url:"https://athleticsni.org/download/files/Returning_to_running_postnatal_guideline_for_medical_health_and_fitness_professionals_managing_this_population.05.pdf"},
+    moreSources:[
+      {title:"Clinical and exercise professional opinion of return-to-running readiness after childbirth", host:"British Journal of Sports Medicine (2024), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/38148108/"},
+      {title:"Urgent Maternal Warning Signs and Symptoms", host:"CDC (2024)", url:"https://www.cdc.gov/hearher/maternal-warning-signs/"},
+      {title:"Postpartum bilateral sacral stress fracture without osteoporosis", host:"Osteoporosis International (2021), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/33439310/"}
+    ]
+  },
+  out_preg_back:{
+    severity:'mid',
+    band:"Check a few things first",
+    title:"Back pain while pregnant, or in the year after a birth",
+    symptoms:"Your low back, a buttock, or the back of the pelvis aches. You have none of the danger signs.",
+    body:"Back pain is very common in pregnancy and after a birth, and mostly harmless. But a few things can hide behind it: early labor, a kidney infection, or a small crack in a bone at the bottom of the spine. Very early on, it can be a pregnancy outside the womb.",
+    action:"Pregnant, and the pain is new, comes in waves, or is only on one side: call your doctor or midwife today. If it is an ache you know, or it is just sore after a birth, keep moving gently, and leave out running until it is better.",
+    unordered:true,
+    steps:[
+      "Early in pregnancy, or not sure that you are pregnant, with strong or one-sided pain, shoulder pain, or you feel faint: call 911.",
+      "Go to a labor and delivery unit now: before week 37, the pain comes and goes in a pattern, or your belly gets tight with it.",
+      "Go to an emergency department now: a fever or chills, or numb between the legs, a weak leg, or new trouble with pee or poop.",
+      "Low in the back or a buttock, and worse when you stand on one leg, walk, or run: stop running. Ask about a stress fracture. It can come late in pregnancy and in the months after a birth.",
+      "It burns when you pee: call today."
+    ],
+    go:[
+      {label:"I have a danger sign", id:"out_preg_danger"},
+      {label:"Numb, weak, or trouble with pee or poop", id:"out_back_danger"},
+      {label:"It gets worse when I run or walk", id:"out_back_bone"}
+    ],
+    strength:"Moderate. The CDC for the danger signs, and one review of case reports for the crack in the bone (2021), read as a summary. That back pain is common, and the line about pain in a pattern, are common medical knowledge.",
+    checked:"2026-12-29",
+    source:{title:"Urgent Maternal Warning Signs and Symptoms", host:"CDC (2024)", url:"https://www.cdc.gov/hearher/maternal-warning-signs/"},
+    moreSources:[
+      {title:"Postpartum bilateral sacral stress fracture without osteoporosis", host:"Osteoporosis International (2021), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/33439310/"}
+    ]
+  },
+  out_period_heavy:{
+    severity:'mid',
+    band:"Check how much you bleed",
+    title:"Very heavy period, or bleeding between periods",
+    symptoms:"You soak a pad or a tampon in an hour or less. You need two at once, or pass clots bigger than a quarter. It lasts longer than 7 days. Or you bleed between periods or after menopause.",
+    body:"Losing a lot of blood can make you faint now. Over months it can empty your iron, and that makes you slow, tired, and short of breath on runs. There is often a cause that can be treated.",
+    action:"If you soak a pad or a tampon every hour for more than 2 hours, stop running and get medical care today. Call 911 if you feel faint, look pale and sweaty, or have trouble breathing.",
+    unordered:true,
+    steps:[
+      "You could be pregnant, even with birth control, or you gave birth in the last year: this much bleeding is an emergency. Call 911.",
+      "Out on a trail: sit or lie down when you feel dizzy. Don't go on alone.",
+      "Tell the doctor if you take blood thinners or aspirin. Don't take aspirin for the cramps.",
+      "It is like this every month: see a doctor soon. Ask for a blood count and an iron test (ferritin), and if you could have a bleeding disorder.",
+      "Bleeding after menopause always needs a doctor, even one spot."
+    ],
+    go:[
+      {label:"I'm pregnant, or I could be", id:"preg_root"},
+      {label:"Strong pain that doesn't stop", id:"out_belly_bad"}
+    ],
+    strength:"Good. CDC (2024) and Mayo Clinic (2026). Which blood tests to ask for, and not taking aspirin, are common practice.",
+    checked:"2026-12-29",
+    source:{title:"About Heavy Menstrual Bleeding", host:"CDC (2024)", url:"https://cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html"},
+    moreSources:[
+      {title:"Heavy menstrual bleeding", host:"Mayo Clinic (2026)", url:"https://mayoclinic.org/diseases-conditions/menorrhagia/symptoms-causes/syc-20352829"}
+    ]
+  },
+  out_period_cramps:{
+    severity:'low',
+    title:"Period cramps, and running on your period",
+    symptoms:"Cramps low in the belly, the back, or the thighs, around the start of your period. They feel like the cramps you know.",
+    body:"You can run and race on your period. On average, studies find almost no change in performance. But people differ a lot, so what you feel counts more than the average.",
+    action:"Easy movement and heat often help. Run if you want to. Make it easier or shorter if it feels bad. A day off costs you nothing.",
+    unordered:true,
+    steps:[
+      "Get care now: the pain is sudden and strong, or only on one side, or much worse than your normal cramps.",
+      "Get care today: pain with a fever, or a discharge that smells bad.",
+      "Take care with ibuprofen or naproxen before or during a long run. They can hurt the kidneys and the gut. Ask a pharmacist what you can take.",
+      "Put pads or tampons in your drop bag and your pack, and a small bag for the used ones. Change a tampon after 8 hours at the latest, also in a race. Empty a cup as often as its package says.",
+      "Write down for 3 months when your period comes and how you run. Then you know what is normal for you.",
+      "See a doctor: cramps stop you from doing your normal day, they get worse from month to month, or it hurts to pee, poop, or have sex. This isn't something you have to live with."
+    ],
+    go:[
+      {label:"Sudden, strong, or only on one side", id:"out_belly_bad"},
+      {label:"I bleed a lot", id:"out_period_heavy"},
+      {label:"I'm pregnant, or I could be", id:"preg_root"}
+    ],
+    strength:"Good for cramps (NHS, 2026). For performance: 78 studies (2020), but most of them were weak. The tampon limit comes from the FDA (2026). Writing it down, and the line about a fever, are common advice.",
+    checked:"2026-12-29",
+    source:{title:"Period pain", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/period-pain/"},
+    moreSources:[
+      {title:"The Facts on Tampons, and How to Use Them Safely", host:"US Food and Drug Administration (2026)", url:"https://www.fda.gov/consumers/consumer-updates/facts-tampons-and-how-use-them-safely"},
+      {title:"The Effects of Menstrual Cycle Phase on Exercise Performance in Eumenorrheic Women", host:"Sports Medicine (2020)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/"},
+      {title:"Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial", host:"Emergency Medicine Journal (2017), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/28679502/"}
+    ]
+  },
+  out_period_late:{
+    severity:'mid',
+    band:"Take a test, then see a doctor",
+    title:"My period is late, or has stopped",
+    symptoms:"Your period didn't come when you expected it, or you haven't had one for months. You feel well otherwise.",
+    body:"Pregnancy is a common reason. It can happen with birth control too. In athletes, another common reason is not eating enough for the training. A period that stops is not a sign of being fit. It means that your bones may be losing strength.",
+    action:"Take a pregnancy test today if there is any chance. If it is negative and your period still doesn't come, test again after a week. See a doctor if you miss 3 periods in a row.",
+    unordered:true,
+    steps:[
+      "Call 911: a late period and strong belly pain, pain in the tip of the shoulder, or you feel faint.",
+      "You train a lot, or you eat little: don't wait for 3 months. Eat more now, and see a doctor who knows athletes.",
+      "Pain in one spot on a bone: stop running until it is checked.",
+      "Some birth control stops periods. That is a normal effect. But then your period can't warn you that you eat too little.",
+      "Your first period hasn't come by age 15: see a doctor."
+    ],
+    go:[
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"},
+      {label:"The test is positive, or I feel ill", id:"preg_root"},
+      {label:"Pain in one spot on a bone", id:"stress-fracture"}
+    ],
+    strength:"Good. The NHS (2026) and an expert group of the Olympic Committee (2023). Testing again after a week, and that birth control can hide the warning, are common medical knowledge.",
+    checked:"2026-12-29",
+    source:{title:"Missed or late periods", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/missed-or-late-periods/"},
+    moreSources:[
+      {title:"2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)", host:"British Journal of Sports Medicine (2023)", url:"https://bjsm.bmj.com/content/57/17/1073"}
+    ]
+  },
+  out_tss:{
+    severity:'high',
+    band:"Emergency department now",
+    title:"Suddenly ill with a fever while using a tampon or a cup",
+    symptoms:"A sudden fever or chills, aching muscles, and a rash like sunburn or sandpaper. You may throw up, have diarrhea, or feel dizzy or confused.",
+    body:"This can be toxic shock syndrome. Germs make a poison that gets into the blood. It is rare, but it gets worse within hours. It can also start from a wound, a burn, or a blister, in anyone. In a race it is easy to mistake for heat or a stomach bug.",
+    action:"Take out the tampon or the cup now. Go to an emergency department. Say: \"I had a tampon in, and I suddenly got a fever.\" Call 911 if you are confused, faint, or it is hard to breathe, or if your skin or lips look blue, gray, or blotchy.",
+    unordered:true,
+    steps:[
+      "Don't wait for the rash. It can come late, or be hard to see on brown or black skin.",
+      "Don't put in a new tampon. Use a pad.",
+      "Don't drive yourself."
+    ],
+    go:[
+      {label:"Confused, on a hot day or after hard effort", id:"out_heat_stroke"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    prevention:"Wash your hands first. Change a tampon after 8 hours at the latest, and use the lowest absorbency you need. On a long run, use a pad or period underwear if you can't change it.",
+    strength:"Good. The NHS and the FDA. Not waiting for the rash is our own careful rule.",
+    checked:"2026-12-29",
+    source:{title:"Toxic shock syndrome", host:"NHS (2023)", url:"https://www.nhs.uk/conditions/toxic-shock-syndrome/"},
+    moreSources:[
+      {title:"The Facts on Tampons, and How to Use Them Safely", host:"US Food and Drug Administration (2026)", url:"https://www.fda.gov/consumers/consumer-updates/facts-tampons-and-how-use-them-safely"}
+    ]
+  },
+  out_cant_pee:{
+    severity:'high',
+    band:"Emergency department now",
+    title:"I need to pee, but I can't",
+    symptoms:"Your bladder feels full or hurts, and nothing comes out, or only drops. Your lower belly may be swollen and sore.",
+    body:"Something blocks the way out, or the nerves to the bladder don't work. The bladder can be damaged if it is stretched for too long, and this can become life-threatening. It is different from having nothing to pee because you are dried out.",
+    action:"Go to an emergency department now. Don't wait until morning.",
+    unordered:true,
+    steps:[
+      "Your back hurts, a leg is weak, or you are numb between the legs: say that first. It can be a pressed nerve in the spine, and that is urgent.",
+      "Stop drinking. More water only fills the bladder more.",
+      "Take a list of your medicines. Some for colds and allergies can cause this, and also some strong painkillers.",
+      "It started after a crash or a blow between the legs, such as on a bike: don't press or force it. Tell them."
+    ],
+    go:[
+      {label:"My back hurts, or I'm numb between the legs", id:"out_back_danger"},
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"I don't feel full. I just pee very little after a long effort", id:"rhabdomyolysis"}
+    ],
+    strength:"Good. A US government health institute (2019). Not drinking more is common practice.",
+    checked:"2026-12-29",
+    source:{title:"Symptoms & Causes of Urinary Retention", host:"National Institute of Diabetes and Digestive and Kidney Diseases (2019)", url:"https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"}
+  },
+  out_kidney:{
+    severity:'high',
+    band:"Get medical care today. With a fever: emergency department now",
+    title:"Strong pain in your side or back, or a fever with pee trouble: kidney infection or kidney stone",
+    symptoms:"Infection: pain in your side or in the back, just under the ribs, with a fever or chills. You may throw up. It may burn when you pee. Stone: very strong pain in your side or back that comes in waves, and can run down to the groin. You can't find a way to sit or lie still.",
+    body:"An infection can move from the bladder up to the kidneys, and from there into the blood. A stone can block the way out of a kidney. A stone together with a fever is the most dangerous mix.",
+    action:"Stop running, and get medical care today. Go to an emergency department now if you have both pain and a fever or chills, if you can't keep fluids down, if the pain is very bad, if you haven't peed all day, or if you are pregnant or have only one kidney.",
+    unordered:true,
+    steps:[
+      "Call 911: confused, very sleepy, or it is hard to speak.",
+      "Call 911: you are over 60, and the pain came suddenly, or you feel faint. The big blood vessel in the belly may be tearing. It can feel like a kidney stone.",
+      "You could be pregnant: say that first. A pregnancy outside the womb can feel like this too.",
+      "It started after a long effort, and your pee is brown or like cola: say that too. It can be muscle breakdown.",
+      "Drink when you are thirsty. Don't try to flush it out with a lot of water during or after a long effort.",
+      "Don't take ibuprofen, naproxen, or aspirin for this until a doctor says so. They can harm the kidneys.",
+      "A testicle hurts too: that needs a check within hours. Tap that button.",
+      "Far out: call for help early. This pain can stop you from walking."
+    ],
+    go:[
+      {label:"I'm pregnant, or I could be", id:"preg_root"},
+      {label:"A testicle hurts", id:"out_testicle"},
+      {label:"I can't pee at all", id:"out_cant_pee"},
+      {label:"My pee is brown, or like cola", id:"rhabdomyolysis"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good. NHS advice on kidney infections (2025) and kidney stones (2026). The NHS says to see a doctor urgently for a fever with side pain. Going to an emergency department for it is our own careful rule. For a stone with a fever, or with one kidney, it is common practice.",
+    checked:"2026-12-29",
+    source:{title:"Kidney infection", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/kidney-infection/"},
+    moreSources:[
+      {title:"Kidney stones", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/kidney-stones/"},
+      {title:"Abdominal aortic aneurysm", host:"Mayo Clinic (2025)", url:"https://www.mayoclinic.org/diseases-conditions/abdominal-aortic-aneurysm/symptoms-causes/syc-20350688"},
+      {title:"Ibuprofen versus placebo effect on acute kidney injury in ultramarathons: a randomised controlled trial", host:"Emergency Medicine Journal (2017), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/28679502/"}
+    ]
+  },
+  out_uti:{
+    severity:'mid',
+    band:"See a doctor or a clinic in the next day or two",
+    title:"It burns when I pee, or I need to go all the time",
+    symptoms:"Burning or stinging when you pee. You need to pee often or suddenly, and little comes out. Cloudy pee. A mild ache low in the belly. No fever, and no pain in your side or back.",
+    body:"This is most often an infection in the bladder. After a long run it can also come from skin that is rubbed raw, or from very dark pee. Those should get better within a day.",
+    action:"Call a doctor or a clinic today or tomorrow. You may need antibiotics. Rest until it is better.",
+    unordered:true,
+    steps:[
+      "Get care today: you are pregnant, you have a penis, you have diabetes or a weak immune system, you are over 65, you see blood, or it comes back again and again.",
+      "Go to an emergency department: a fever or chills, or you keep throwing up. The infection may be in the kidneys.",
+      "Drink when you are thirsty. Don't force down a lot of water.",
+      "Leave out coffee, alcohol, and fruit juice until it is better.",
+      "You get antibiotics: take all of them. Tell the doctor that you run. Some antibiotics can hurt the tendons, so ask about that.",
+      "You have a new partner, or a discharge: ask for a test for sexually transmitted infections too.",
+      "It burns only on the skin: wash with water, dry it, and put on petroleum jelly."
+    ],
+    go:[
+      {label:"Fever, or pain in my side or back", id:"out_kidney"},
+      {label:"My pee is red or pink", id:"out_pee_blood"},
+      {label:"The skin is rubbed raw", id:"chafing"},
+      {label:"I'm pregnant, or I could be", id:"preg_root"}
+    ],
+    strength:"Good. NHS advice (2025). The lines about raw skin, dark pee, sexually transmitted infections, and tendons are common medical knowledge. The one day is our own limit.",
+    checked:"2026-12-29",
+    source:{title:"Urinary tract infections (UTIs)", host:"NHS (2025)", url:"https://www.nhs.uk/conditions/urinary-tract-infections-utis/"}
+  },
+  out_pee_blood:{
+    severity:'mid',
+    band:"Get checked, even if it goes away",
+    title:"Red or pink pee, and my muscles feel normal",
+    symptoms:"Your pee is red or pink, or has small clots. Your muscles aren't very sore, swollen, or weak. It may come after runs and clear up within a day or two.",
+    body:"Running can cause a little bleeding in the bladder, and it often stops with rest. But you can't tell this from a stone, an infection, or a tumor. All of them can bleed only after runs. So \"it's just from running\" is what a doctor says after the tests, not before.",
+    action:"Stop running until it is clear again. Call a doctor today, and get your pee tested within a few days, also if it has cleared up.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department today: it looks brown or like cola, your muscles hurt a lot, or it came after an effort that was very long, very hot, or much harder than you are used to. That can be muscle breakdown.",
+      "Go to an emergency department now: you were hit or fell on your side, back, or belly. Or there are big clots, you can't pee, you feel faint, or you have a fever or strong pain.",
+      "Take a photo of the color. Write down how far you ran, and when it started and stopped.",
+      "It has happened more than once, or it burns too: say so. Ask for more than one test. Someone should look at the kidneys and the bladder.",
+      "You have an IUD, or had one that nobody could find: tell the doctor.",
+      "You ate beets, or take a medicine that can color the pee: if you aren't sure, get it tested.",
+      "You take blood thinners: you still need the tests.",
+      "It could be from your period: test again after it ends."
+    ],
+    go:[
+      {label:"Brown or like cola, or my muscles hurt a lot", id:"rhabdomyolysis"},
+      {label:"Fever, or strong pain in my side or back", id:"out_kidney"},
+      {label:"I can't pee", id:"out_cant_pee"},
+      {label:"I'm pregnant, or I could be", id:"preg_root"}
+    ],
+    prevention:"Some doctors suggest not to start a run with a completely empty bladder. This isn't proven.",
+    strength:"Good for getting every case of blood checked (NHS, 2026). In one report (2012), a woman had red pee after 5 to 10 km runs for 4 months. The cause was an IUD that had moved into her bladder. We have no source for the empty bladder advice, and the line about blood thinners is common practice.",
+    checked:"2026-12-29",
+    source:{title:"Blood in urine", host:"NHS (2026)", url:"https://www.nhs.uk/symptoms/blood-in-urine"},
+    moreSources:[
+      {title:"Exercise-Induced Hematuria as the Main Manifestation of Migration of Intrauterine Contraceptive Device into the Bladder", host:"Case Reports in Urology (2012)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC3523576/"}
+    ]
+  },
+  out_testicle:{
+    severity:'high',
+    band:"Emergency department now",
+    title:"Sudden or strong pain in a testicle: go now",
+    symptoms:"Strong pain in one testicle, often sudden, also at night. It may be swollen, or sit higher than usual. You may feel sick or throw up. Sometimes only the lower belly or the groin hurts.",
+    body:"The testicle may have twisted on its cord, so that no blood gets in. Doctors call it testicular torsion. It is most common in teenagers, but it can happen at any age, with or without sport. Within about 6 hours, surgeons can save it in most cases. The chance falls with each hour. Go even if it has been a day or more.",
+    action:"Go to an emergency department now, also at night. Don't wait to see if it gets better. Say: \"Sudden testicle pain\", and the time it started.",
+    unordered:true,
+    steps:[
+      "Go even if the pain stopped by itself. It can twist again.",
+      "Go if new pain has lasted more than an hour, or doesn't stop when you rest.",
+      "Don't eat, because you may need surgery. Don't drink, except small sips of water if help is hours away.",
+      "Far out: call for help now, and give the time it started. A helicopter can save hours.",
+      "A teenager may only say that the belly hurts. Ask directly about the testicles.",
+      "Only a mild ache or a lump, for days: see a doctor this week."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"Numb between the legs, with back pain or trouble peeing", id:"out_back_danger"}
+    ],
+    strength:"Strong. The American Academy of Pediatrics (2025) and the NHS (2025). Not eating, and calling for a helicopter, are common practice.",
+    checked:"2026-12-29",
+    source:{title:"Testicle Pain & Testicular Torsion: Why It's an Emergency", host:"American Academy of Pediatrics (2025)", url:"https://www.healthychildren.org/English/health-issues/conditions/genitourinary-tract/pages/Testicular-Torsion.aspx"},
+    moreSources:[
+      {title:"Testicle pain", host:"NHS (2025)", url:"https://www.nhs.uk/symptoms/testicle-pain"}
+    ]
+  },
+  out_genital_mild:{
+    severity:'mid',
+    band:"See a doctor this week",
+    title:"A mild ache, a lump, or a sore spot around the genitals",
+    symptoms:"A mild ache, a lump, a swelling that came slowly, a sore, or a discharge. The pain isn't strong, and it didn't start suddenly.",
+    body:"Many things can cause this, and most can be treated. A lump in a testicle must always be checked, because it can be a cancer that is easy to cure early.",
+    action:"See a doctor this week. You can say \"I have a problem in the genital area\", and tell the rest in the room.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: sudden or strong pain in a testicle, or new pain in a testicle that hasn't stopped after an hour.",
+      "Go to an emergency department now: a lump in the groin that hurts and can't be pushed back, or you also throw up.",
+      "Get care today: a fever, or skin that is red, hot, and spreading.",
+      "A sore, a discharge, or a new partner: ask for a test for sexually transmitted infections."
+    ],
+    go:[
+      {label:"Strong or sudden pain in a testicle", id:"out_testicle"},
+      {label:"It burns when I pee", id:"out_uti"},
+      {label:"The skin is rubbed raw", id:"chafing"}
+    ],
+    strength:"Good for testicles (NHS, 2025). The rest is common medical knowledge.",
+    checked:"2026-12-29",
+    source:{title:"Testicle pain", host:"NHS (2025)", url:"https://www.nhs.uk/symptoms/testicle-pain"}
+  },
+  out_leak:{
+    severity:'low',
+    band:"Common, and it can be treated",
+    title:"I leak pee when I run, or something feels heavy down there",
+    symptoms:"Some pee comes out when you run, jump, cough, or go downhill. Or you feel something heavy, or like a bulge, in the vagina.",
+    body:"This is very common. In one survey, more than 1 in 3 women who run leaked. It also happens to people who never had a baby, and to men, for example after prostate surgery. The muscles at the bottom of the pelvis can't hold against the impact. It isn't something you have to accept.",
+    action:"Start pelvic floor exercises. They work: in studies, about 3 in 4 women who did them leaked less or not at all. See a pelvic floor physical therapist, because many people do them wrong at first.",
+    unordered:true,
+    steps:[
+      "How: squeeze as if you hold back pee and gas at the same time. Hold for a few seconds, then let go fully. Keep breathing. Do it several times a day, for at least 3 months.",
+      "Don't practice while you pee.",
+      "Until it is better: run on flatter ground, take shorter runs, and wear a pad. You don't have to stop running.",
+      "Don't drink less to stay dry. It makes your pee stronger, and that irritates the bladder.",
+      "See a doctor: you feel a bulge, you leak poop, it burns, or you see blood.",
+      "Go to an emergency department now: the leaking is new, and your back hurts, a leg is weak, or you are numb between the legs."
+    ],
+    go:[
+      {label:"It is new, and I have back pain or numbness", id:"out_back_danger"},
+      {label:"It burns when I pee", id:"out_uti"},
+      {label:"I gave birth in the last year", id:"out_postpartum_run"}
+    ],
+    strength:"Good for women with this kind of leaking: 31 trials (2018), read as a summary. They weren't done with runners. The 3 in 4 comes from 3 of the trials, with 242 women. Without the exercises it was about 1 in 10. The number for runners comes from an online survey (2021), so it may be too high.",
+    checked:"2026-12-29",
+    source:{title:"Pelvic floor muscle training versus no treatment, or inactive control treatments, for urinary incontinence in women", host:"Cochrane Database of Systematic Reviews (2018), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/30288727/"},
+    moreSources:[
+      {title:"Do women runners report more pelvic floor symptoms than women in CrossFit?", host:"International Urogynecology Journal (2021), summary read", url:"https://pubmed.ncbi.nlm.nih.gov/32955598/"}
+    ],
+    learn:[
+      {name:"How to do pelvic floor exercises (3 minutes)", host:"NHS video", url:"https://www.youtube.com/watch?v=JFJtUtKQCuM"}
+    ]
+  },
+  out_saddle_numb:{
+    severity:'low',
+    band:"Get off the saddle",
+    title:"Numb between the legs after a long bike ride",
+    symptoms:"The genitals or the skin between your legs feel numb or tingle, during a ride or after it. Your back doesn't hurt, your legs are strong, and you can pee as usual.",
+    body:"The saddle presses on nerves and blood vessels. Mostly the feeling comes back soon after you stop. If you ride on again and again, it can take longer to come back.",
+    action:"Get off the bike, or stand up on the pedals, until the feeling is normal again. Then change something before the next long ride.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: back pain, a weak leg, or trouble with pee or poop comes with it. That isn't from the saddle.",
+      "Stand up on the pedals about every 10 minutes on long rides.",
+      "Try a saddle without a nose. It is the best tested. The bike can feel less steady with it, so practice first.",
+      "A bike shop can check the height and the tilt of the saddle.",
+      "See a doctor: it is still numb the next day, it comes back on each ride, or you have trouble with erections or sex."
+    ],
+    go:[
+      {label:"I also have back pain, a weak leg, or trouble with pee or poop", id:"out_back_danger"},
+      {label:"A testicle hurts", id:"out_testicle"}
+    ],
+    strength:"Limited. One review of studies (2021), only in men. Saddles without a nose are the best tested. The 10 minutes are a common suggestion, and hardly tested. The bike shop check and the next day are our own advice.",
+    checked:"2026-12-29",
+    source:{title:"Strategies for Reducing the Impact of Cycling on the Perineum in Healthy Males: Systematic Review and Meta-analysis", host:"Sports Medicine (2021)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7846539"}
+  }
+});
+
+Object.assign(NODES, {
+  back_root:{
+    text:"Do you have any of these? Even one, even if it is mild or comes and goes.",
+    list:["Numb or tingling between the legs, or around the genitals or the bottom","Can't pee, don't feel that you need to, or leak pee or poop","Both legs hurt, tingle, or are weak","One leg is getting weaker, or the foot drags"],
+    opts:[
+      {label:"Yes, at least one", next:'out_back_danger'},
+      {label:"No, but I have chest pressure, trouble breathing, or a cold sweat, now or whenever I work hard", next:'out_chest_cardiac'},
+      {label:"No, but the pain came suddenly and is very bad (it may feel like ripping), or I feel faint", next:'out_aorta'},
+      {label:"No, but I fell hard or was hit today", next:'back_fall'},
+      {label:"No, but I fell hard or was hit in the last weeks, and the pain is new or getting worse", next:'late_root'},
+      {label:"None of those", next:'back_kind'}
+    ]
+  },
+  back_fall:{
+    text:"Does it hurt a lot, does it hurt in the middle of the spine when you press on it, or did you fall from higher than you stand?",
+    opts:[
+      {label:"Yes, or I'm not sure", next:'out_back_fall'},
+      {label:"No, it is only sore, and I can walk almost like normal", next:'out_back_sore'}
+    ]
+  },
+  back_kind:{
+    text:"Pick the first line that fits.",
+    opts:[
+      {label:"It hurts more when I breathe in", next:'out_lung_clot'},
+      {label:"I'm pregnant, or could be, or I gave birth in the last year", next:'preg_root'},
+      {label:"A fever, chills, or sweats at night, or I feel ill. Or I had an infected wound or blister in the last weeks", next:'out_back_fever'},
+      {label:"Strong pain on one side, under the ribs, that comes in waves. Or it burns when I pee", next:'out_kidney'},
+      {label:"Brown pee, or muscles that hurt far more than normal soreness, or are swollen or weak, after a hard effort", next:'rhabdomyolysis'},
+      {label:"Low back or buttock, and it has come back or got worse with runs for a week or more. Or I'm a teenager, and it hurts when I do sport", next:'out_back_bone'},
+      {label:"Just sore or stiff, for example after a long run or lifting. Or the pain runs down one leg", next:'out_back_sore'},
+      {label:"Something else, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  belly_root:{
+    text:"Pick the first line that fits.",
+    opts:[
+      {label:"Chest pressure, trouble breathing, or a cold sweat, now or whenever I work hard", next:'out_chest_cardiac'},
+      {label:"The pain came suddenly and is very bad (it may feel like ripping), or I feel faint", next:'belly_sudden'},
+      {label:"I was hit, or fell hard, today or in the last weeks, and the pain is new or getting worse", next:'out_hit_later'},
+      {label:"I'm pregnant, or my last period was late, missed, or strange (also with birth control), or I gave birth in the last year", next:'preg_root'},
+      {label:"A testicle or the groin hurts too", next:'belly_groin'},
+      {label:"I threw up blood, or there is blood in my poop, or it is black", next:'out_gut_bleed'},
+      {label:"I need to pee, but I can't", next:'out_cant_pee'},
+      {label:"A sharp pain under the ribs that comes when I run, and goes when I stop", next:'side-stitch'},
+      {label:"Period cramps", next:'period_pain'},
+      {label:"Strong pain that doesn't stop when I rest, or keeps getting worse", next:'out_belly_bad'},
+      {label:"Fever or diarrhea, days or weeks after I was in a lake, a river, or mud, and the pain is mild", next:'out_swim_ill'},
+      {label:"It moved low to the right, or hurts more when I walk or cough. Or a fever, a hard or swollen belly, or I can't poop or fart", next:'out_belly_bad'},
+      {label:"Strong pain in my side or back that comes in waves", next:'out_kidney'},
+      {label:"It burns when I pee, or I need to go all the time", next:'uti_root'},
+      {label:"I feel sick, throw up, or have diarrhea, and the pain is mild", next:'out_vomiting'},
+      {label:"None of those, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  belly_sudden:{
+    text:"Could you be pregnant? It counts if your last period was late, missed, or strange, and also with birth control.",
+    opts:[
+      {label:"Yes, or I'm not sure", next:'out_preg_danger'},
+      {label:"No", next:'out_aorta'}
+    ]
+  },
+  belly_groin:{
+    text:"Which one fits best?",
+    opts:[
+      {label:"A testicle hurts, or is swollen or sore to touch", next:'out_testicle'},
+      {label:"The groin or the front of the hip hurts when I run or stand on that leg", next:'out_hip_bone'},
+      {label:"Strong pain that doesn't stop when I rest, a fever, it hurts more when I walk or cough, or a lump in the groin that hurts", next:'out_belly_bad'},
+      {label:"None of those", next:'out_uncertain_pain'}
+    ]
+  },
+  preg_root:{
+    text:"Do you have any of these, now or today?",
+    list:["Strong belly pain, belly pain on one side, or pain under the ribs that doesn't go away","Pain in the tip of the shoulder","Bleeding that soaks a pad, any bleeding after about week 20, or water leaking","Fainted, feel faint, or feel dizzy again and again","You fell on your belly, or something hit it","Trouble breathing, pain when you breathe in, chest pain, or a racing heart","A very bad headache, trouble seeing, a seizure, or a very puffy face or hands","A fever of 100.4°F (38°C) or more","One leg or arm is swollen and sore","The baby moves less, or tightenings come again and again before week 37","Can't keep any fluids down","Thoughts of hurting yourself or the baby"],
+    opts:[
+      {label:"Yes, at least one", next:'out_preg_danger'},
+      {label:"No, but I'm hot, weak, or very thirsty", next:'out_heat_exhaustion'},
+      {label:"No, but my low back or buttock hurts", next:'out_preg_back'},
+      {label:"No, but I have light bleeding, mild pain, or something else that isn't right", next:'out_preg_call'},
+      {label:"I feel fine. How do I run while pregnant?", next:'out_preg_run'},
+      {label:"I gave birth. When can I run again?", next:'out_postpartum_run'}
+    ]
+  },
+  period_root:{
+    text:"What is the problem? Pick the first line that fits.",
+    opts:[
+      {label:"Suddenly ill with a fever, while using a tampon or a cup. Maybe a rash or throwing up too", next:'out_tss'},
+      {label:"I bleed or have pain, and I'm pregnant, or could be, or gave birth in the last year", next:'preg_root'},
+      {label:"I bleed a lot, or between periods", next:'out_period_heavy'},
+      {label:"Pain", next:'period_pain'},
+      {label:"My period is late, or has stopped", next:'out_period_late'},
+      {label:"Can I run or race on my period?", next:'out_period_cramps'},
+      {label:"I leak pee, or something feels heavy down there", next:'leak_root'}
+    ]
+  },
+  period_pain:{
+    text:"Does it feel like the cramps you know?",
+    opts:[
+      {label:"No. It is sudden, very strong, or only on one side", next:'out_belly_bad'},
+      {label:"No, and my last period was late, missed, or strange", next:'preg_root'},
+      {label:"Yes, it is like my normal cramps", next:'out_period_cramps'},
+      {label:"Yes, but they are very bad every month", next:'out_period_cramps'}
+    ]
+  },
+  pee_color:{
+    text:"Which one fits best?",
+    opts:[
+      {label:"It looks brown, or like tea or cola", next:'rhabdomyolysis'},
+      {label:"It is red or pink, and I was hit or fell on my side, back, or belly", next:'out_hit_later'},
+      {label:"It is red or pink, and it came after an effort that was very long, very hot, or much harder than I'm used to. Or my muscles hurt a lot", next:'rhabdomyolysis'},
+      {label:"It is red or pink, and none of that. My muscles feel normal", next:'out_pee_blood'}
+    ]
+  },
+  uti_root:{
+    text:"Do you have any of these?",
+    list:["A fever, chills, or you feel ill","Pain in your side or back, under the ribs","Throwing up"],
+    opts:[
+      {label:"Yes, at least one", next:'out_kidney'},
+      {label:"No, only the trouble with peeing", next:'out_uti'}
+    ]
+  }
+});
+
+// People also start from these older questions.
+{
+  const before = (node, target, label, next) => {
+    const at = NODES[node].opts.findIndex(o => o.next === target);
+    NODES[node].opts.splice(at < 0 ? NODES[node].opts.length : at, 0, {label, next});
+  };
+  const lead = (node, label, next) => { NODES[node].opts.find(o => o.label === label).next = next; };
+  lead('loc_root', "Back", 'back_root');
+  lead('loc_root', "Stomach or abdomen", 'belly_root');
+  before('loc_root', 'q_generic', "Genitals", 'genital_root');
+  lead('g_root', "Strong belly pain is the main problem", 'belly_root');
+  // Above the line about altitude: strong belly pain isn't altitude sickness.
+  {
+    const o = NODES.g_root.opts, belly = o.splice(o.findIndex(x => x.next === 'belly_root'), 1)[0];
+    o.splice(o.findIndex(x => x.next === 'alt_root'), 0, belly);
+  }
+  before('g_root', 'belly_root', "Suddenly ill with a fever, while using a tampon or a cup", 'out_tss');
+  before('g_root', 'out_anaphylaxis', "I'm pregnant, or I could be, or I gave birth in the last year", 'preg_root');
+  ['q2', 'q_eac'].forEach(q => {
+    before(q, 'a_root', "I'm pregnant, or I could be, or I gave birth in the last year", 'preg_root');
+    before(q, 'alt_root', "I also have strong belly pain, or sudden back pain", 'belly_root');
+  });
+  before('alt_root', 'out_alt_mild', "No, but I have strong belly pain", 'out_belly_bad');
+  before('p_hip', 'q_generic', "In the buttock or low in the back, and it comes back or gets worse when I run", 'out_back_bone');
+  NODES.p_hip.opts.unshift({label:"A testicle hurts too, or I feel sick, or the pain is in the low belly", next:'belly_groin'});
+  lead('bl_root', "My pee is red, brown, or like cola", 'pee_color');
+  before('bl_root', 'pee_color', "The vagina", 'period_root');
+  NODES.t_root.text = "What is wrong? Pick the first line that fits.";
+  NODES.t_root.opts[0].label = "My pee is, or was, brown, or the color of tea or cola";
+  NODES.t_root.opts.unshift({label:"I need to pee, but I can't", next:'out_cant_pee'});
+  NODES.t_root.opts.splice(2, 0, {label:"My pee is, or was, red or pink", next:'pee_color'});
+  NODES.t_root.opts.find(o => o.label.startsWith("After a long effort")).label = "After a long effort, I haven't peed for 12 hours, or my body is swelling";
+  NODES.t_root.opts.push(
+    {label:"It burns when I pee, or I need to go all the time", next:'uti_root'},
+    {label:"Strong pain in my side or back, or a fever", next:'out_kidney'},
+    {label:"I leak pee or poop", next:'leak_root'},
+    {label:"I can't poop or fart, and my belly hurts or is swollen", next:'out_belly_bad'},
+    {label:"Something else", next:'out_uncertain'}
+  );
+}
+Object.assign(NODES, {
+  genital_root:{
+    text:"What is the problem? Pick the first line that fits.",
+    opts:[
+      {label:"I'm numb there, and my back hurts, a leg is weak, or I have trouble with pee or poop", next:'out_back_danger'},
+      {label:"Sudden or strong pain in a testicle, or it swelled up quickly", next:'out_testicle'},
+      {label:"I need to pee, but I can't", next:'out_cant_pee'},
+      {label:"It burns when I pee", next:'uti_root'},
+      {label:"Bleeding from the vagina, or a period problem", next:'period_root'},
+      {label:"Rubbed raw or sore skin", next:'q_friction'},
+      {label:"Numb after a long bike ride, and nothing else", next:'out_saddle_numb'},
+      {label:"A mild ache or a lump, for days, or something else", next:'out_genital_mild'}
+    ]
+  },
+  leak_root:{
+    text:"Do you also have new back pain, a weak or numb leg, or numbness between the legs?",
+    opts:[
+      {label:"Yes", next:'out_back_danger'},
+      {label:"No", next:'out_leak'}
+    ]
+  }
+});
+OUTCOMES['side-stitch'].go.find(g => g.id === 'out_uncertain_pain').id = 'belly_root';
+OUTCOMES['side-stitch'].go.find(g => g.id === 'out_lung_clot').label = "It hurts more when I breathe in, and it doesn't fade after I stop";
+OUTCOMES.out_vomiting.go.find(g => g.id === 'out_uncertain_pain').id = 'belly_root';
+OUTCOMES.out_uncertain_pain.go.push({label:"Back pain with numbness, a weak leg, or trouble with pee or poop", id:"out_back_danger"}, {label:"Strong belly pain that doesn't stop", id:"out_belly_bad"});
+OUTCOMES.out_alt_mild.steps.unshift("Strong belly pain isn't altitude sickness. Go down, and get help today. Tap that button.");
+OUTCOMES.out_alt_mild.go.push({label:"Strong belly pain", id:"belly_root"});
+OUTCOMES.out_eac.steps.push("You could be pregnant, or you have belly pain or heavy bleeding: don't call this harmless. Tap that button.");
+OUTCOMES.out_hip_bone.steps.push("You have testicles, and the pain came suddenly or doesn't stop when you rest: check them. If one is sore or swollen, go to an emergency department now.");
+OUTCOMES.out_hip_bone.go = [{label:"A testicle hurts", id:"out_testicle"}, {label:"Strong belly pain that doesn't stop", id:"out_belly_bad"}];
+OUTCOMES.out_eac.go = [{label:"I'm pregnant, or I could be", id:"preg_root"}, {label:"I have belly pain", id:"belly_root"}];
+OUTCOMES.out_heat_exhaustion.steps.push("Pregnant: get checked today, even if you feel better. Go now if you bleed, your belly hurts or gets tight, or the baby moves less.");
+OUTCOMES.out_heat_exhaustion.go.push({label:"I'm pregnant, or I could be", id:"preg_root"});
+OUTCOMES.out_vomiting.go.push({label:"A testicle or the groin hurts", id:"out_testicle"}, {label:"I use a tampon or a cup, and I have a fever", id:"out_tss"}, {label:"I'm pregnant, or I could be", id:"preg_root"});
+OUTCOMES.out_dehydration.steps.forEach(x => { if (x.when === "Pee is brown, red, or like cola:") x.when = "Pee is brown or like cola, or it turned red after a very long or hard effort:"; });
+OUTCOMES.rhabdomyolysis.go = [
+  {label:"I need to pee, but I can't", id:"out_cant_pee"},
+  {label:"Red or pink pee after a normal run, and my muscles feel fine", id:"out_pee_blood"}
+];
+DECISION_TREES.splice(DECISION_TREES.findIndex(t => t.id === 'headache'), 0,
+  { id:'back', title:"Back pain", blurb:"Most of it gets better by itself. A few signs mean that you need help today.", root:'back_root' },
+  { id:'belly', title:"Belly, groin, or testicle pain", blurb:"From a side stitch to pain that can't wait.", root:'belly_root' },
+  { id:'pregnant', title:"Pregnant, could be, or gave birth in the last year", blurb:"Danger signs, light bleeding, and running before and after the birth.", root:'preg_root' },
+  { id:'period', title:"Periods and bleeding", blurb:"Heavy, painful, late, or stopped. And racing on your period.", root:'period_root' }
+);
+Object.assign(DECISION_TREES.find(t => t.id === 'toilet'), {title:"Pee or poop problems", blurb:"Dark, red, burning, leaking, or nothing comes. These can matter even if you feel fine."});
+DIRECT_INDEX.push('out_aorta','out_back_danger','out_back_fall','out_back_fever','out_back_bone','out_back_sore','out_belly_bad','out_preg_danger','out_preg_call','out_preg_run','out_preg_back','out_postpartum_run',
+  'out_period_heavy','out_period_cramps','out_period_late','out_tss','out_cant_pee','out_kidney','out_uti','out_pee_blood','out_testicle','out_genital_mild','out_leak','out_saddle_numb');
+
 // Only this file's trees exist at this point, because it loads first. Every other file names its category itself.
 DECISION_TREES.forEach(t => { t.category = 'physical'; });
 

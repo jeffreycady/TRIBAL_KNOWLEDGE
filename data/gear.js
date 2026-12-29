@@ -796,8 +796,8 @@ Object.assign(OUTCOMES, {
     source:{title:"Fractures (broken bones): First aid", host:"Mayo Clinic (2024)", url:"https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641"}
   },
   out_hit_later:{
-    severity:'high', band:'Call 911 now', title:"Hit or fell hard days or weeks ago, and now it gets worse: call 911",
-    symptoms:"Belly pain, pain in the left shoulder, feeling faint, pale and sweaty, a fast heartbeat, a headache that gets worse, confusion, trouble breathing, a weak or numb arm or leg, or trouble holding pee or poop. It starts days or weeks after a crash, a kick, or a hard fall.",
+    severity:'high', band:'Call 911 now', title:"Hit or fell hard, today or weeks ago, and now it gets worse: call 911",
+    symptoms:"Belly pain, pain in the left shoulder, feeling faint, pale and sweaty, a fast heartbeat, a headache that gets worse, confusion, trouble breathing, a weak or numb arm or leg, red pee, or trouble holding pee or poop. It starts hours, days, or weeks after a crash, a kick, or a hard fall.",
     body:"Something inside may be bleeding, or a nerve may be pressed. The spleen, an organ under your left ribs, can tear days or weeks after a blow. This can happen even if a hospital checked you and sent you home.",
     action:"Call 911 now. Say \"I was hit\", the day it happened, and what you feel. Lie down. Don't drive yourself, and don't wait until tomorrow.",
     steps:[

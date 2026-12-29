@@ -194,7 +194,8 @@
     "knew": "New pain in the back and side, worse with a deep breath, days after a long drive. Had a leg clot before.",
     "path": [
       "loc_root",
-      "q_upper",
+      "back_root",
+      "back_kind",
       "out_lung_clot"
     ],
     "before": "missed",
@@ -727,5 +728,238 @@
     ],
     "before": "not-app",
     "now": "not-app"
+  },
+  {
+    "id": "river-guide-belly-pain-36-hours",
+    "source": {
+      "title": "Abdominal pain on a rafting trip (teaching case)",
+      "url": "https://www.wildmed.com/wp-content/uploads/2022/05/38.-ABD-Pain-Rafting.pdf"
+    },
+    "using_the_app": "a companion",
+    "knew": "A young river guide on a trip. Belly pain for 36 hours, slowly growing, first blamed on the gut. Now constant, strong, and in one place low on the right. Pale and cool. Had the appendix out years ago. Missed a period, and blamed it on the hard work. Uses birth control.",
+    "path": [
+      "belly_root",
+      "preg_root",
+      "out_preg_danger"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "lifter-back-strain-then-numb",
+    "source": {
+      "title": "Massive Lumbar Disc Extrusion and Cauda Equina Syndrome in a Female Athlete Following Deadlift Training",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12854390/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Back pain from deadlifts for a year, called a muscle strain. For two weeks: pain, weakness, and numbness in the left leg, and tingling around the vagina and the bottom. No leaking.",
+    "path": [
+      "back_root",
+      "out_back_danger"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "soldier-back-pain-leaking",
+    "source": {
+      "title": "Management of a cauda equina syndrome in a 24 years old military person",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11918788/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Back pain for a year since lifting a heavy weight in training, shooting down the right leg. Worse for a month, hard to stand and walk, numb right leg. Now leaks pee and poop.",
+    "path": [
+      "back_root",
+      "out_back_danger"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "rugby-back-pain-trained-on",
+    "source": {
+      "title": "Sacral stress fracture in an amateur rugby player",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112619/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A healthy teenager with low back pain for three weeks after rugby, with no fall. It grows and limits exercise. Sore beside the spine on the left. Legs feel normal. Scans of the lower back were normal.",
+    "path": [
+      "back_root",
+      "back_kind",
+      "out_back_bone"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "cross-country-runner-buttock-pain",
+    "source": {
+      "title": "Sacral Stress Fracture in a Distance Runner",
+      "url": "https://jom.osteopathic.org/abstract/sacral-stress-fracture-in-a-distance-runner/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A cross-country runner with pain in the low back and the buttocks. An X-ray was normal.",
+    "path": [
+      "back_root",
+      "back_kind",
+      "out_back_bone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "runner-pain-down-one-leg",
+    "source": {
+      "title": "Descent into pain",
+      "url": "https://www.illawarramercury.com.au/story/3291074/descent-into-pain/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Pain began on a beach run, and spread from the low back down the left leg. No numbness between the legs, and no trouble with pee or poop. It lasts.",
+    "path": [
+      "back_root",
+      "back_kind",
+      "out_back_sore"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "rower-back-pain-infected-blister",
+    "source": {
+      "title": "Delayed diagnosis of osteodiscitis in an adolescent athlete",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35197648/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A teenage rower with back pain, with no injury. Had an infected blister on the heel, and a fever for one day that went away.",
+    "path": [
+      "back_root",
+      "back_kind",
+      "out_back_fever"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "rugby-practice-belly-and-groin-pain",
+    "source": {
+      "title": "Young Athlete's Abdominal Pain Indicative of a Bigger Problem",
+      "url": "https://www.jems.com/patient-care/young-athlete-s-abdominal-pain-indicativ-2/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Low belly ache since the end of rugby practice, worse after a shower. Feels sick. It spreads into the groin, and the testicles are sore to touch. Wasn't hit.",
+    "path": [
+      "belly_root",
+      "belly_groin",
+      "out_testicle"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "teen-woke-with-testicle-pain",
+    "source": {
+      "title": "We Need To Talk About Testicular Torsion",
+      "url": "https://huffingtonpost.co.uk/entry/we-need-to-talk-testicular-torsion-heres-what-i-wish-i-knew-before-i-had-it_uk_641b1ae9e4b00c3e60774753"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A teenager woke up with very strong pain in a testicle, doubled over, and threw up.",
+    "path": [
+      "loc_root",
+      "genital_root",
+      "out_testicle"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "runner-red-pee-for-four-months",
+    "source": {
+      "title": "Exercise-Induced Hematuria as the Main Manifestation of Migration of Intrauterine Contraceptive Device into the Bladder",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3523576/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Red pee after runs of 5 to 10 km, for four months. It clears some hours later. Also burning, needing to pee, and pain low in the belly, all getting worse. Had an IUD put in years ago that a scan couldn't find.",
+    "path": [
+      "t_root",
+      "pee_color",
+      "out_pee_blood"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "cola-pee-after-30-miles",
+    "source": {
+      "title": "Blood in urine after ultra marathon",
+      "url": "https://forum.slowtwitch.com/t/blood-in-urine-after-ultra-marathon/558363"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Pee like watery cola 90 minutes after a hilly 30-mile race. No pain. The next times it looked yellow, then clear.",
+    "path": [
+      "t_root",
+      "rhabdomyolysis"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "runner-bleeding-in-early-pregnancy",
+    "source": {
+      "title": "Pregnancy Loss and Ultrarunning",
+      "url": "https://ultrarunning.com/featured/pregnancy-loss-and-ultrarunning/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "In early pregnancy and training for a 50-mile race. Bleeds during and after runs, and sometimes has to walk home. Blood tests were normal.",
+    "path": [
+      "preg_root",
+      "out_preg_call"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "pregnant-hiker-in-the-heat",
+    "source": {
+      "title": "Pregnant woman suffering from heat exhaustion rescued from Florida wilderness",
+      "url": "https://www.foxweather.com/lifestyle/pregnant-woman-suffering-heat-exhaustion-rescued-florida-wilderness"
+    },
+    "using_the_app": "a companion",
+    "knew": "25 weeks pregnant, deep in a hot forest with little water left. Weak from the heat, and thinking clearly.",
+    "path": [
+      "preg_root",
+      "out_heat_exhaustion"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "treated-ectopic-then-dizzy",
+    "source": {
+      "title": "A ruptured tubal ectopic pregnancy",
+      "url": "https://ectopic.org.uk/stories/a-ruptured-tubal-ectopic-pregnancy"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Early pregnancy, with bleeding and a scan that didn't find it in the womb. Got two injections that day, and was told to expect cramps and diarrhea. At night: pain in the right hip and groin, diarrhea, dizzy, nearly blacked out. Thinks that it is the medicine.",
+    "path": [
+      "preg_root",
+      "out_preg_danger"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "hiker-severe-belly-pain-at-10500-feet",
+    "source": {
+      "title": "Hiker With Severe Abdominal Pain Rescued on Capitol Creek Trail",
+      "url": "https://thenextsummit.org/hiker-with-severe-abdominal-pain-rescued-on-capitol-creek-trail/"
+    },
+    "using_the_app": "a companion",
+    "knew": "A hiker five miles up a trail at 10,500 feet, in the evening. Severe pain low in the belly, and very tired and slow. A passerby has a satellite phone.",
+    "path": [
+      "belly_root",
+      "out_belly_bad"
+    ],
+    "before": "partly",
+    "now": "helped"
   }
 ]
