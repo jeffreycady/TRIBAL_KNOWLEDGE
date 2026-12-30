@@ -1308,8 +1308,9 @@ Object.assign(OUTCOMES, {
     stepsTitle:"Find the line that matches",
     steps:[
       {when:"Call 911 now:", do:"confused, stumbling, throwing up, fainted, or very hot. If someone is confused in the heat, call, and start cooling them at once. Read the page called \"Heat stroke\"."},
-      {when:"It is hot, and no water or help is close by:", do:"wait in the shade until late in the day, if you are safe there. Walk when it is cooler, if you have a light and know the way."},
+      {when:"It is hot, and no water or help is close by:", do:"wait in the shade until late in the day, if you are safe there. Walk when it is cooler only if you couldn't reach 911, and you have a light and know the way. If you reached 911, stay where you are unless they tell you to move."},
       {when:"Going down is easier than coming back up:", do:"in a canyon, every step down has to be climbed again. Go down only if you are sure there is water."},
+      {when:"You are pregnant:", do:"don't wait to see if it gets better. Call 911 now if no water or help is close by. Get checked today, also if you feel fine later."},
       {when:"Others pass by:", do:"ask for water, and tell them what is wrong. People share."},
       {when:"You find water, and you can treat it:", do:"treat it, and drink."},
       {when:"You find water, and you can't treat it:", do:"cool yourself with it: wet your shirt, hat, and neck. If help is far and you are in danger from the heat, drink it. Most germs make you sick later, and a doctor can usually treat that. Never drink sea water, water with green scum or a chemical smell, or water near a mine or a warning sign."},
@@ -1325,7 +1326,7 @@ Object.assign(OUTCOMES, {
       {label:"No phone signal: how to get help", id:"out_get_help"}
     ],
     prevention:"Turn back when half of your water is gone. Ask a ranger which springs and taps are running today. Don't count on a spring because it is on the map. In summer, start before dawn, and be done by 10 AM.",
-    strength:"Good for not saving your water and for resting in the shade (National Park Service and Phoenix Fire Department). Drinking untreated water in danger is our own rule, and not everyone agrees: Colorado's wildlife office says never to drink it. We think that heat kills faster than a stomach germ. Saguaro National Park says to drink before you are thirsty. We say to drink when you are thirsty, because drinking far too much is dangerous too. How to choose between waiting and walking is common advice.",
+    strength:"Good for not saving your water and for resting in the shade (National Park Service and Phoenix Fire Department). Drinking untreated water in danger is our own rule, and not everyone agrees: Colorado's wildlife office says never to drink it. We think that heat kills faster than a stomach germ. Saguaro National Park says to drink before you are thirsty. We say to drink when you are thirsty, because drinking far too much is dangerous too. How to choose between waiting and walking is common advice. The line for pregnancy is our own careful rule.",
     checked:"2026-12-28",
     source:{title:"Survive the Sun", host:"Tumacácori National Historical Park, National Park Service", url:"https://www.nps.gov/tuma/planyourvisit/survive-the-sun.htm"},
     moreSources:[

@@ -13,10 +13,17 @@ Object.assign(OUTCOMES, {
       "Look at what changed recently: distance, speed, or how often you run.",
       "Change only one of those at a time.",
       "Keep weekly increases modest.",
-      "If a sore spot lasts more than a few days or gets worse while you run, cut back.",
-      "If it doesn't settle, see a clinician or physiotherapist."
+      "If a sore spot lasts more than a few days, cut back. If it gets worse while you run, stop running until it is checked.",
+      "If it doesn't settle, see a clinician or physiotherapist.",
+      "Don't only cut back, stop and get checked: it gets worse while you run, one spot on a bone hurts, it is in the groin, hip, thigh, or middle of the foot, it hurts to walk, or it hurts at night or at rest.",
+      "Go to an emergency department now: back pain with numbness between the legs, a weak leg, or trouble with pee or poop. Also for a fever with strong back pain, or a hot, swollen joint that you can't move. Any other fever or hot joint: see a doctor today."
     ],
-    action:"Change one thing at a time: distance, speed, or how often you run. Keep weekly increases modest. If a sore spot lasts more than a few days or gets worse while you run, cut back and see a clinician or physiotherapist.",
+    go:[
+      {label:"Where does it hurt?", id:"loc_root"},
+      {label:"Back pain", id:"back_root"},
+      {label:"One small spot on a bone", id:"stress-fracture"}
+    ],
+    action:"Change one thing at a time: distance, speed, or how often you run. Keep weekly increases modest. If a sore spot lasts more than a few days, cut back and see a clinician or physiotherapist. If it gets worse while you run, stop running until it is checked.",
     source:{title:"Is there evidence for an association between changes in training load and running-related injuries? A systematic review", host:"International Journal of Sports Physical Therapy (2018)", url:"https://doi.org/10.26603/ijspt20180931"}
   },
   out_trail_skin:{
@@ -29,12 +36,13 @@ Object.assign(OUTCOMES, {
       "Cover it with a clean bandage.",
       "Change out wet socks.",
       "During long runs, check your feet for blister spots.",
-      "If you see spreading redness, warmth, pus, or fever, see a clinician."
+      "If you see spreading redness, warmth, pus, or fever, see a doctor today."
     ],
-    action:"Rinse cuts and scrapes with clean water, remove any grit, and cover them. Change wet socks, and check your feet during long runs for blister spots. If you see spreading redness, warmth, pus, or fever, see a clinician soon.",
+    action:"Rinse cuts and scrapes with clean water, remove any grit, and cover them. Change wet socks, and check your feet during long runs for blister spots. If you see spreading redness, warmth, pus, or fever, see a doctor today.",
     source:{title:"Epidemiology of Injury and Illness Among Trail Runners: A Systematic Review", host:"Sports Medicine (2021)", url:"https://doi.org/10.1007/s40279-020-01418-1"},
     go:[
       {label:"It keeps bleeding", id:"out_bleeding"},
+      {label:"Hot, red, and swollen, or I have a fever", id:"out_skin_hot"},
       {label:"A blister", id:"blisters"},
       {label:"No phone signal: how to get help", id:"out_get_help"}
     ]

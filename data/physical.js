@@ -1130,7 +1130,7 @@ const OUTCOMES = {
     steps:[
       "It hurts too much to walk: you can let the fluid out. Wash your hands and the blister. Clean a needle with alcohol. Make small holes at the edge. Leave the skin on top, and cover it.",
       "You have diabetes or poor blood flow in your feet: don't open it yourself. Ask a doctor.",
-      "See a doctor: the skin around it is hot, redness spreads, there is pus, the pain grows, you have a fever, or it keeps coming back."
+      "See a doctor today: the skin around it is hot, redness spreads, there is pus, the pain grows, or you have a fever. It keeps coming back: see a doctor when you can."
     ],
     go:[
       {label:"My feet are white, wrinkled, or numb", id:"out_wet_feet"}
@@ -1232,7 +1232,7 @@ const OUTCOMES = {
       "Wear cushioned shoes with good arch support. Don't go barefoot on hard floors. Tape can help for a while.",
       "Add calf raises and foot exercises when they don't hurt.",
       "Get medical care today: you heard a snap or pop, you can't walk or stand on your toes, or the foot has changed shape.",
-      "See a doctor: no better after 2 weeks, tingling or numbness, you have diabetes, or it now hurts at rest. That can be a stress fracture of the heel."
+      "See a doctor: no better after 2 weeks, tingling or numbness, or you have diabetes."
     ],
     go:[
       {label:"It hurts more and more, also at rest", id:"stress-fracture"}
@@ -1327,7 +1327,7 @@ const OUTCOMES = {
     action:"Stop running today. If it hurts to walk, don't put weight on that leg. See a doctor within a few days. Ask about an MRI, because a first X-ray misses most stress fractures.",
     unordered:true,
     steps:[
-      "Get medical care today: pain in the groin or the front of the hip, you can't put weight on the leg, or it hurts at rest.",
+      "Get medical care today: it hurts to walk, you can't put weight on the leg, or it hurts at rest. Pain in the groin or the front of the hip: at the latest in the next day or two.",
       "See a sports or bone doctor quickly, because these places heal badly: the front of the shin, the top middle of the foot, the outer edge of the foot, the inner ankle bone, and the kneecap.",
       "Don't hop on it to test it.",
       "Healing takes 4 to 12 weeks, or longer. Go back to running only when a doctor says so.",
@@ -1523,7 +1523,7 @@ const NODES = {
   q_generic:{
     text:"What does it feel like?",
     opts:[
-      {label:"It started with a sudden sharp pain, and I see one or two small holes, a sting, or a bite", next:'bite_root'},
+      {label:"It started with a sudden sharp pain, and I see one or two small holes, a sting, or a bite. Also if I thought it was a thorn", next:'bite_root'},
       {label:"Suddenly numb or weak, with no injury", next:'out_stroke'},
       {label:"The pain keeps getting worse after I stopped, and it feels tight, hard, or numb", next:'out_compartment'},
       {label:"I can't use it, or I can't put weight on it", next:'out_cant_use'},
@@ -2917,6 +2917,512 @@ DECISION_TREES.splice(DECISION_TREES.findIndex(t => t.id === 'headache'), 0,
 Object.assign(DECISION_TREES.find(t => t.id === 'toilet'), {title:"Pee or poop problems", blurb:"Dark, red, burning, leaking, or nothing comes. These can matter even if you feel fine."});
 DIRECT_INDEX.push('out_aorta','out_back_danger','out_back_fall','out_back_fever','out_back_bone','out_back_sore','out_belly_bad','out_preg_danger','out_preg_call','out_preg_run','out_preg_back','out_postpartum_run',
   'out_period_heavy','out_period_cramps','out_period_late','out_tss','out_cant_pee','out_kidney','out_uti','out_pee_blood','out_testicle','out_genital_mild','out_leak','out_saddle_numb');
+
+// Thigh, and the top, middle, and outer edge of the foot.
+Object.assign(OUTCOMES, {
+  out_thigh_bone:{
+    severity:'mid', band:'Stop running today', title:"Deep thigh pain that comes with running: possible stress fracture",
+    symptoms:"A deep ache in one thigh. It can be in the front, on the inside, or just above the knee. It comes when you run or put weight on that leg, and gets worse from run to run. It is hard to point to one spot. Pressing on the thigh often doesn't hurt. It can ache at night.",
+    body:"The thigh bone can have a small crack from more load than it can repair. It is often taken for a pulled muscle, a hip problem, or IT band pain, and often found months later. If you keep running on it, the bone can break all the way through. That has happened in the middle of a marathon.",
+    action:"Did you feel a crack, or can't you stand on it? Take no more steps, and call 911 or send for help. If not: stop running today, also in the middle of a race. If it hurts to walk, take the weight off that leg and get medical care today. If walking doesn't hurt, see a doctor in the next day or two. Ask: \"Could this be a stress fracture of the thigh bone?\"",
+    unordered:true,
+    steps:[
+      "Don't limp to the finish. Pain that makes you limp is a reason to stop.",
+      "A child or a teenager with thigh, knee, hip, or groin pain and a limp, with or without a fall: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place. Ask for an X-ray of the hip. If they can't stand on it, call 911.",
+      "Ask about an MRI. X-rays of these cracks usually look normal at first. Show where it hurts, from the hip to the knee: one runner's scan of the hip was normal, because the crack was lower down.",
+      "Don't hop on it to test it. Being able to hop doesn't rule it out either.",
+      "Tell the doctor about a jump in training, missed periods, an earlier stress fracture, or not eating enough for your training.",
+      "A crack in the long, straight part of the bone usually heals without surgery if the bone hasn't moved. That takes about 2 to 3 months, sometimes longer. A crack near the hip can need surgery soon. Go back to running only when a doctor says so."
+    ],
+    go:[
+      {label:"I can't stand on it, or the thigh looks bent", id:"out_cant_use"},
+      {label:"It hurts in the groin or the hip", id:"out_hip_bone"},
+      {label:"One leg is swollen, warm, or throbbing", id:"out_leg_clot"},
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"}
+    ],
+    prevention:"Add distance and hills step by step, and eat enough for your training.",
+    strength:"Moderate. A 2015 review of stress fractures in runners, one case report, and one hospital's news story. How fast to see a doctor and not hopping on it are our own careful rules.",
+    checked:"2026-12-30",
+    source:{title:"Diagnosis, treatment, and rehabilitation of stress fractures in the lower extremity in runners", host:"Open Access Journal of Sports Medicine (2015)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4384749"},
+    moreSources:[
+      {title:"Mid-Third Femoral Stress Fracture With Hip Pain", host:"Journal of the American Board of Family Practice (2001)", url:"https://www.jabfm.org/content/14/1/64.full.pdf"},
+      {title:"Getting back in the race after in-marathon femur fracture", host:"University of Alabama at Birmingham (2022)", url:"https://www.residency.peds.uab.edu/news/health-medicine/getting-back-in-the-race-after-in-marathon-femur-fracture"},
+      {title:"Stress Fractures", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/sports-injuries/stress-fractures"},
+      {title:"Slipped Capital Femoral Epiphysis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/slipped-capital-femoral-epiphysis-scfe/"}
+    ]
+  },
+  out_ham_torn:{
+    severity:'mid', band:'See a doctor in the next day or two', title:"Back of the thigh, with a pop, a big bruise, or a weak leg: the hamstring may be torn off the bone",
+    symptoms:"It came in one moment: a sprint, a slip with one leg shooting forward, or a split. You may have felt a pop or a snap high at the back of the thigh, near the bone you sit on. Now it hurts to sit or walk. The leg feels weak when you bend the knee. A bruise may spread down to the knee or the calf over the next days.",
+    body:"This can be more than a pulled muscle. The tendon can tear away from the bone. It can feel like a pulled muscle at first. When surgery is needed, it works better in the first weeks than months later. So being checked early matters, even if it hurts less each day.",
+    action:"Stop, and don't stretch it. See a sports or bone doctor in the next day or two. Say: \"I felt a pop at the back of my thigh. Could the tendon be torn off the bone?\" Ask about an MRI.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: the thigh gets tight and hurts more and more, the foot is numb, you can't pull the foot up toward you, or you can't put weight on the leg.",
+      "Teenagers: a piece of bone can pull off with the tendon. Ask for an X-ray too.",
+      "Until you are seen: rest it, and use crutches if walking hurts. Put a cold pack in a cloth on it for up to 20 minutes, a few times a day.",
+      "First 3 days: no heat, no massage, no alcohol, and no stretching.",
+      "You are far out: take short, flat steps, and don't lengthen your stride. If you can't walk without strong pain, call for help."
+    ],
+    go:[
+      {label:"The thigh is tight, and hurts more and more", id:"out_compartment"},
+      {label:"I can't put weight on it", id:"out_cant_use"},
+      {label:"It only pulled a little, and I can walk", id:"out_thigh_strain"}
+    ],
+    strength:"Moderate. A 2024 review by surgeons, and orthopedic surgeons' patient advice. That early surgery works better comes from comparing groups of patients, not from trials. Smaller tears often heal without surgery. How fast to see a doctor, the emergency signs, the line for teenagers, and how to walk out are common practice or our own rules.",
+    checked:"2026-12-30",
+    source:{title:"Management of Proximal Hamstring Injuries: Non-operative and Operative Treatment", host:"Current Reviews in Musculoskeletal Medicine (2024)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11335994/"},
+    moreSources:[
+      {title:"Hamstring Muscle Injuries", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/hamstring-muscle-injuries/"},
+      {title:"Hamstring injury (muscle strain)", host:"nidirect, Northern Ireland (2024)", url:"https://nidirect.gov.uk/conditions/hamstring-injury-muscle-strain"},
+      {title:"Thigh Injury (Hamstrings)", host:"Northern Care Alliance, NHS (2023)", url:"https://northerncarealliance.nhs.uk/patient-information/patient-leaflets/emergency-and-urgent-care-thigh-injury-hamstrings"}
+    ]
+  },
+  out_front_torn:{
+    severity:'mid', band:'See a doctor in the next day or two', title:"Front or inside of the thigh, with a pop, a big bruise, or a weak leg: a bad muscle tear",
+    symptoms:"It came in one moment: a sprint, a kick, or a slip. You felt a pop or a snap in the front or the inside of the thigh. Now there is a big bruise, a dip in the muscle, or the leg is weak when you lift the knee or straighten it.",
+    body:"Most torn thigh muscles heal without surgery. But a tendon that is torn right through may need it, and that is easier soon after the injury.",
+    action:"Stop running. See a sports or bone doctor in the next day or two, and ask about an ultrasound or an MRI.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: the thigh gets tight or numb and hurts more and more, or you can't put weight on the leg.",
+      "First 3 days: rest, a cold pack in a cloth for up to 20 minutes a few times a day, and a light wrap. No heat, no massage, no alcohol, and no stretching."
+    ],
+    go:[
+      {label:"I can't straighten my knee, or lift the leg", id:"out_quad_torn"},
+      {label:"The thigh is tight, and hurts more and more", id:"out_compartment"},
+      {label:"It hurt for days before, or I felt a crack while running", id:"out_thigh_bone"}
+    ],
+    strength:"Moderate. A 2022 guide written for soccer players, and NHS advice for the first days. How fast to see a doctor is our own rule.",
+    checked:"2026-12-30",
+    source:{title:"Management of anterior thigh injuries in soccer players: practical guide", host:"BMC Sports Science, Medicine and Rehabilitation (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8932115/"},
+    moreSources:[{title:"Thigh Injury (Hamstrings)", host:"Northern Care Alliance, NHS (2023)", url:"https://northerncarealliance.nhs.uk/patient-information/patient-leaflets/emergency-and-urgent-care-thigh-injury-hamstrings"}]
+  },
+  out_quad_torn:{
+    severity:'mid', band:'Get medical care today', title:"You can't straighten your knee: a tendon at the knee may be torn",
+    symptoms:"It came in one moment: a fall, a stumble, a hard landing, or a pop at the front of the knee. Now you can't straighten the knee by yourself, or lift the leg off the ground with the knee straight. The knee gives way. There may be a dip just above or below the kneecap.",
+    body:"The strong tendon that joins your thigh muscle to the kneecap, or the one below the kneecap, may be torn. Most complete tears need surgery. It works better soon after the injury. Waiting more than a month can make the repair harder. The kneecap may also be broken, or something may be stuck in the joint.",
+    action:"Stop. Don't try to run or hike on it: the knee can give way and drop you. Get medical care today. Say: \"I can't straighten my knee.\"",
+    unordered:true,
+    steps:[
+      "Test it once, gently: sit with the leg out in front of you, and try to lift the heel with the knee straight.",
+      "Keep the leg straight on the way. A pack frame, a trekking pole, or a rolled jacket tied along the leg can hold it. Don't tie it tight.",
+      "You are far out, or on steep ground: don't walk down alone. Call for help.",
+      "Go to an emergency department now: the foot is numb, cold, or a strange color, or bone shows.",
+      "Tell the doctor about steroids, some antibiotics (fluoroquinolones), diabetes, or kidney disease. They can weaken tendons."
+    ],
+    go:[
+      {label:"No phone signal: how to get help", id:"out_get_help"},
+      {label:"I can't put weight on it, or it looks bent", id:"out_cant_use"}
+    ],
+    strength:"Good. Orthopedic surgeons' patient advice for the tendon above the kneecap, and a 2022 guide for the one below. The broken kneecap, the emergency signs, and splinting the leg with what you carry are common medical knowledge.",
+    checked:"2026-12-30",
+    source:{title:"Quadriceps Tendon Tear", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/quadriceps-tendon-tear/"},
+    moreSources:[{title:"Management of anterior thigh injuries in soccer players: practical guide", host:"BMC Sports Science, Medicine and Rehabilitation (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8932115/"}]
+  },
+  out_thigh_strain:{
+    severity:'low', band:'Stop running for now', title:"Pulled thigh muscle that you can still walk on",
+    symptoms:"A sudden pull or sharp pain in the back or the front of the thigh, while you ran, slipped, or jumped. It hurts when you stretch or use that muscle. You can walk, and the leg isn't clearly weak.",
+    body:"Some of the muscle fibers are torn. This is called a strain. A mild one takes about 10 days to 3 weeks. A bad one can take months. It comes back easily if you run too early.",
+    action:"Stop running. Walk slowly with short steps if it doesn't get worse. Rest it for 2 to 3 days, and then start moving it gently.",
+    steps:[
+      "First 2 to 3 days: rest. Put a cold pack in a cloth on it for up to 20 minutes, every 2 to 3 hours. Wrap it lightly, and raise the leg.",
+      "First 3 days: no heat, no massage, no alcohol, and no stretching.",
+      "When you can walk with no pain: start gentle stretches and easy strength exercises. They must not hurt.",
+      "When it is as strong as the other leg and nothing hurts: start with short, slow runs. Add speed and downhills last. Many people need up to 8 weeks before they can run hard.",
+      "It comes back each time you run, or it hurts in the groin: stop running, and see a doctor in the next day or two.",
+      "See a doctor: it isn't clearly better after 2 weeks."
+    ],
+    go:[
+      {label:"Back of the thigh: a pop, a big bruise, or a weak leg", id:"out_ham_torn"},
+      {label:"I can't straighten my knee", id:"out_quad_torn"},
+      {label:"It hurt for days before, or comes back with each run", id:"out_thigh_bone"},
+      {label:"The thigh is tight, and hurts more and more", id:"out_compartment"},
+      {label:"It is swollen, warm, or throbbing days later", id:"out_leg_clot"}
+    ],
+    prevention:"Warm up before fast running, and keep the front and back of your thighs strong.",
+    learn:[{name:"Thigh injury (hamstrings): exercises, step by step", host:"Northern Care Alliance, NHS (2023)", url:"https://northerncarealliance.nhs.uk/patient-information/patient-leaflets/emergency-and-urgent-care-thigh-injury-hamstrings"}],
+    strength:"Good for the first days and for the times (orthopedic surgeons and the NHS). The 2 weeks and the order of speed and downhills are our own rules.",
+    checked:"2026-12-30",
+    source:{title:"Muscle Strains in the Thigh", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/muscle-strains-in-the-thigh"},
+    moreSources:[
+      {title:"Hamstring injury (muscle strain)", host:"nidirect, Northern Ireland (2024)", url:"https://nidirect.gov.uk/conditions/hamstring-injury-muscle-strain"},
+      {title:"Sprains and strains", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sprains-and-strains/"}
+    ]
+  },
+  out_thigh_bruise:{
+    severity:'low', band:'Watch it for the next day', title:"Something hit your thigh: deep bruise, or \"dead leg\"",
+    symptoms:"A fall, a rock, a handlebar, or a kick hit the thigh. It is sore, stiff, and swollen, and may turn blue. You can walk, maybe with a limp.",
+    body:"The muscle was crushed against the bone and is bleeding inside. Most heal by themselves in days to weeks. Rarely, the bleeding builds up so much pressure that the muscle loses its blood supply. That can start many hours after the hit, after you walked home.",
+    action:"Stop. Sit with the knee bent as far as it goes without strong pain, and put a cold pack in a cloth on the thigh for up to 20 minutes. Check it again and again until the next day.",
+    steps:[
+      "Go to an emergency department now, day or night: the pain keeps growing, painkillers don't help, the thigh feels hard, it is numb, or you can bend the knee less and less.",
+      "First day: rest with the knee bent, use cold packs several times, and wrap it lightly.",
+      "No massage, no heat, and no hard stretching in the first days. They can make the bleeding or the healing worse. Don't take aspirin, ibuprofen, or naproxen on the first day without asking a doctor or a pharmacist.",
+      "From the second day: bend and straighten the knee gently, as far as it doesn't hurt.",
+      "See a doctor: you can't bend the knee halfway, a big lump doesn't shrink in a few days, or it still hurts after 2 weeks. You take a blood thinner: see a doctor today.",
+      "Run again when you can bend the knee all the way and nothing hurts."
+    ],
+    go:[
+      {label:"The thigh is tight or hard, and hurts more and more", id:"out_compartment"},
+      {label:"I can't put weight on it", id:"out_cant_use"},
+      {label:"A vehicle hit me", id:"out_road_me"},
+      {label:"I hit my head, belly, or back too", id:"h_root"}
+    ],
+    strength:"Good for the first aid and the danger signs (orthopedic surgeons). The slow start of the pressure comes from one case report in a ball sport. The lines on blood thinners and painkillers are common medical advice, and the 2 weeks are our own rule.",
+    checked:"2026-12-30",
+    source:{title:"Muscle Contusion (Bruise)", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/muscle-contusion-bruise/"},
+    moreSources:[
+      {title:"Acute Compartment Syndrome of the Thigh After Contusion in a Football Player", host:"Cureus (2024)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10916738/"},
+      {title:"Management of anterior thigh injuries in soccer players: practical guide", host:"BMC Sports Science, Medicine and Rehabilitation (2022)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8932115/"},
+      {title:"Thigh Injury (Hamstrings)", host:"Northern Care Alliance, NHS (2023)", url:"https://northerncarealliance.nhs.uk/patient-information/patient-leaflets/emergency-and-urgent-care-thigh-injury-hamstrings"}
+    ]
+  },
+  out_sit_bone:{
+    severity:'low', title:"Pain high at the back of the thigh, worse when you sit",
+    symptoms:"A deep ache at the bone you sit on, at the top of the back of the thigh. It is worse when you sit or drive, or after you run. It came slowly. There was no pop.",
+    body:"The tendon that joins the hamstring to the sitting bone is overloaded. This is common in distance runners. It gets better slowly, with less load and then strength work.",
+    action:"Run less, and leave out speed work and hills for now. Don't force stretches. See a physical therapist for strength exercises.",
+    unordered:true,
+    steps:[
+      "Sit on something soft, and stand up often.",
+      "Go to an emergency department now: numb between the legs, trouble with pee or poop, or both legs weak or numb.",
+      "See a doctor: the pain or tingling runs down the leg, it wakes you at night, it hurts to stand or walk on that leg, or it isn't better after a few weeks."
+    ],
+    go:[
+      {label:"It started with a pop, or there is a big bruise", id:"out_ham_torn"},
+      {label:"Deep in the buttock, and worse with each run", id:"out_back_bone"},
+      {label:"It runs down the leg, with tingling or back pain", id:"out_back_sore"},
+      {label:"Numb between the legs, or trouble with pee or poop", id:"out_back_danger"}
+    ],
+    prevention:"Add speed and hills slowly, and keep the back of your thighs strong.",
+    strength:"Moderate. An NHS physiotherapy page, a 2024 review, and a 2023 review (summary read) that found only 13 studies. It supports strength work as part of a mix, but not one best plan. Less speed and hills, the soft seat, and not forcing stretches are common advice.",
+    checked:"2026-12-30",
+    source:{title:"Proximal Hamstring Tendinopathy", host:"Calderdale and Huddersfield NHS Foundation Trust", url:"https://www.cht.nhs.uk/services/clinical-services/physiotherapy-outpatients/hip/proximal-hamstring-tendinopathy"},
+    moreSources:[
+      {title:"Management of Proximal Hamstring Injuries: Non-operative and Operative Treatment", host:"Current Reviews in Musculoskeletal Medicine (2024)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11335994/"},
+      {title:"Comparison of Conservative Interventions for Proximal Hamstring Tendinopathy: A Systematic Review and Recommendations for Rehabilitation", host:"Sports (2023), summary read", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10053564/"},
+      {title:"Sciatica", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sciatica/"}
+    ]
+  },
+  out_foot_middle:{
+    severity:'mid', band:'Stop running until a doctor has checked it', title:"Ache in the middle or top of the foot when you run: possible stress fracture",
+    symptoms:"A vague ache on top of the middle of the foot, in front of the ankle. It can spread along the arch. At first it comes when you run and goes away when you rest. Later it starts sooner, and can also hurt when you walk or at night. There is often no swelling and no bruise. Pressing on the top of the foot, just in front of the ankle, may hurt.",
+    body:"The navicular, a bone in the middle of the foot, can have a small crack. It gets little blood, so it heals badly. Because rest takes the pain away so quickly, people keep running. On average, it is found many months late. A sore tendon can feel the same, so a doctor has to check.",
+    action:"Stop running and jumping today, even if it feels fine after a day of rest. See a sports or foot doctor within a few days. Ask: \"Could this be a stress fracture of the navicular?\"",
+    unordered:true,
+    steps:[
+      "Ask about an MRI or a CT scan. An X-ray misses about 2 out of 3 of these cracks. A normal X-ray doesn't mean that you can run.",
+      "It hurts to walk, or it throbs at night: keep weight off that foot, and get medical care today.",
+      "Don't hop on it to test it.",
+      "It often needs 6 to 8 weeks with no weight on the foot, in a cast or boot. Some people need surgery. Only resting from sport isn't enough.",
+      "Tell the doctor if you changed to carbon-plate shoes, trained much more, or missed periods."
+    ],
+    go:[
+      {label:"I twisted it, or fell", id:"out_foot_twist"},
+      {label:"One sore spot, closer to the toes or on the outer edge", id:"out_foot_long_bone"},
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"}
+    ],
+    prevention:"Add distance and speed slowly. Get used to carbon-plate shoes step by step.",
+    strength:"Good that it is often missed, that X-rays miss it, and that it needs weight off the foot (reviews from 2003, 2021, and 2025, and foot surgeons). The link with carbon-plate shoes is weak: 5 athletes in one report. Going the same day for pain at night, and not hopping, are our own careful rules.",
+    checked:"2026-12-30",
+    source:{title:"Navicular Stress Fractures: A Narrative Review of Pathoanatomy, Diagnostic Pitfalls, and Management", host:"Cureus (2025)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12710796/"},
+    moreSources:[
+      {title:"Navicular Stress Fracture", host:"American Orthopaedic Foot & Ankle Society", url:"https://footcaremd.org/conditions-treatments/midfoot/navicular-stress-fractures"},
+      {title:"Return to sport following navicular stress fracture: a systematic review and meta-analysis of three hundred and fifteen fractures", host:"International Orthopaedics (2021), summary read", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8514373/"},
+      {title:"Tarsal Navicular Stress Fractures", host:"American Family Physician (2003)", url:"https://www.aafp.org/pubs/afp/issues/2003/0101/p85.html"},
+      {title:"Bone Stress Injuries in Runners Using Carbon Fiber Plate Footwear", host:"Sports Medicine (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10356879/"}
+    ]
+  },
+  out_foot_long_bone:{
+    severity:'mid', band:'Stop running until a doctor has checked it', title:"Sore on top of the foot behind the toes, or on the outer edge: possible stress fracture",
+    symptoms:"One spot hurts on top of the foot, behind the toes, or on the outer edge. The top of the foot may be swollen. It gets worse when you run or walk, and better when you rest. It came with more running, a long race, or new shoes.",
+    body:"The long bones between the middle of the foot and the toes can crack from too much load. Most heal well if you stop in time. The outer edge of the foot is different: that bone heals badly, and can need surgery.",
+    action:"Stop running today. On the outer edge of the foot, or if it hurts to walk: take the weight off it, and get medical care today or tomorrow. Otherwise, see a doctor within a few days.",
+    unordered:true,
+    steps:[
+      "Wear a shoe with a stiff sole until you are seen. Use crutches if walking hurts.",
+      "Put a cold pack in a cloth on it for up to 20 minutes, a few times a day.",
+      "A first X-ray can look normal. If it still hurts, ask for an MRI, or for another X-ray in 2 to 3 weeks.",
+      "Many people wear a boot for up to 6 weeks. Healing takes 4 to 12 weeks, or longer.",
+      "Don't hop on it to test it.",
+      "Missed periods, or a second stress fracture: you may not be eating enough. Tell the doctor."
+    ],
+    go:[
+      {label:"I twisted it, fell, or something fell on it", id:"out_foot_twist"},
+      {label:"It hurts in the middle, in front of the ankle", id:"out_foot_middle"},
+      {label:"I may not be eating enough for my training", id:"out_reds_suspected"}
+    ],
+    prevention:"Add distance slowly, and change to new kinds of shoes step by step.",
+    strength:"Good. A family doctors' review (2011), a review on runners (2015), orthopedic surgeons, and a hospital's advice (2024). \"Today or tomorrow\" for the outer edge is our own rule.",
+    checked:"2026-12-30",
+    source:{title:"Stress Fractures: Diagnosis, Treatment, and Prevention", host:"American Family Physician (2011)", url:"https://www.aafp.org/pubs/afp/issues/2011/0101/p39.html"},
+    moreSources:[
+      {title:"Stress Fractures", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/sports-injuries/stress-fractures"},
+      {title:"Metatarsal fractures and stress fractures", host:"Cambridge University Hospitals, NHS (2024)", url:"https://www.cuh.nhs.uk/patient-information/metatarsal-fractures-and-stress-fractures/"},
+      {title:"Diagnosis, treatment, and rehabilitation of stress fractures in the lower extremity in runners", host:"Open Access Journal of Sports Medicine (2015)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4384749"},
+      {title:"First Metatarsal Bilateral Stress Fracture: A Case Report", host:"Journal of Orthopaedic Case Reports (2023)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10152933/"}
+    ]
+  },
+  out_foot_twist:{
+    severity:'mid', band:"Don't walk it off. Get it checked", title:"Twisted or hit the middle of the foot: this may not be a simple sprain",
+    symptoms:"You twisted the foot, tripped, missed a step, or something fell on it. Now the top or the middle of the foot hurts and swells. It hurts to stand, or to push off with the toes. A bruise on the bottom of the foot is an important sign.",
+    body:"The strong bands and small bones in the middle of the foot may be torn or broken. The medical name is a Lisfranc injury. Or the bone on the outer edge of the foot may be broken, which is common when a foot rolls. A Lisfranc injury is often taken for a sprain, and the first X-ray can look normal. If you keep walking on it, the arch can fall and the joints can wear out.",
+    action:"Stop, and take the weight off that foot. Get medical care today if you can't take more than a few steps, the bottom of the foot is bruised, the pain is strong, or it hurts when you press on the bone at the outer edge or on top of the middle. Otherwise, see a doctor if it isn't clearly better in 1 to 2 days. Don't run on it before then.",
+    unordered:true,
+    steps:[
+      "Go to an emergency department now: the foot has changed shape, bone shows, the toes are numb, cold, or a strange color, or the foot gets tight and hurts more and more.",
+      "Look at the bottom of the foot today and tomorrow. A bruise there needs a doctor, even if you can walk.",
+      "Ask: \"Could this be a Lisfranc injury? Can I have an X-ray while I stand on it?\" That is how it shows best.",
+      "The X-ray was normal, but you still can't put weight on it, or the bottom is bruised: go back today. It only still hurts or swells after 5 to 10 days: go back too. Ask for an X-ray while you stand, or a scan.",
+      "Until you are seen: rest, raise the foot, and put a cold pack in a cloth on it for up to 20 minutes at a time.",
+      "You are far out: keep the shoe on, and tie it firmly but not tightly. Use poles or a stick, and lean on others. If each step hurts more, stop and call for help."
+    ],
+    go:[
+      {label:"The foot looks bent, or I can't put weight on it", id:"out_cant_use"},
+      {label:"The foot is tight, and hurts more and more", id:"out_compartment"},
+      {label:"It only hurts at the ankle", id:"out_ankle_sprain"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good. Orthopedic surgeons, foot surgeons, and a family doctors' review (1998): up to 1 in 5 is missed on the first X-rays. Pressing on the bone and how to walk out are common practice.",
+    checked:"2026-12-30",
+    source:{title:"Lisfranc (Midfoot) Injury", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/lisfranc-midfoot-injury"},
+    moreSources:[
+      {title:"Lisfranc Injury", host:"American Orthopaedic Foot & Ankle Society", url:"https://footcaremd.org/conditions-treatments/midfoot/lisfranc-injury"},
+      {title:"Lisfranc Injury of the Foot: A Commonly Missed Diagnosis", host:"American Family Physician (1998)", url:"https://www.aafp.org/pubs/afp/issues/1998/0701/p118.html"},
+      {title:"Sprains and strains", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/sprains-and-strains/"},
+      {title:"Muscle Contusion (Bruise)", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/muscle-contusion-bruise/"}
+    ]
+  },
+  out_foot_laces:{
+    severity:'low', band:'Loosen your laces first', title:"Sore along the top of the foot, under the laces",
+    symptoms:"An ache along the top of the foot or the front of the ankle, not in one small spot. It is worse in tight shoes and when you pull your toes up. The top of the foot may be a little swollen.",
+    body:"The tendons that lift your toes are irritated. Tight laces, shoes that don't fit, or a sudden jump in running can do it.",
+    action:"Loosen the laces over the sore part now. Run less until it settles. If one spot on the bone hurts, or it hurts more with each run, stop running and see a doctor: a stress fracture can feel like this.",
+    unordered:true,
+    steps:[
+      "Skip the lace holes over the sore spot: run the lace straight up the side there, and cross it again above.",
+      "Your foot swells on a long day. Stop and loosen the laces again.",
+      "At home: a cold pack in a cloth for 10 to 20 minutes, a few times a day.",
+      "It should feel better within a few days of rest. All of it can take weeks to a few months, sometimes longer.",
+      "Go to an emergency department now: the pain is extreme, the swelling keeps growing, you can't move the foot, or the foot is tight, numb, or a strange color, and loosening the shoe doesn't help.",
+      "See a doctor: no better after a few days of rest, it hurts to walk or jump, or it came after an antibiotic (some can weaken tendons)."
+    ],
+    go:[
+      {label:"One small spot hurts most", id:"out_foot_long_bone"},
+      {label:"A deep ache in the middle that comes back with each run", id:"out_foot_middle"},
+      {label:"Hot, red, and swollen, or I have a fever", id:"out_skin_hot"},
+      {label:"The foot is tight and numb, and hurts more and more", id:"out_compartment"}
+    ],
+    prevention:"Shoes with enough room over the foot. Lace them firmly, not tightly.",
+    learn:[{name:"Extensor tendinopathy: exercise videos, early to late stage", host:"NHS Lanarkshire (2023)", url:"https://www.nhslanarkshire.scot.nhs.uk/services/physiotherapy-msk/extensor-tendinopathy/"}],
+    strength:"Moderate. Hospital and NHS advice. We found no study on lacing for this (Dec 30, 2026). Skipping holes, the antibiotic line, and \"loosening the shoe doesn't help\" are common medical knowledge.",
+    checked:"2026-12-30",
+    source:{title:"Extensor Tendonitis", host:"Cleveland Clinic (2022)", url:"https://my.clevelandclinic.org/health/diseases/23126-extensor-tendinitis"},
+    moreSources:[{title:"Extensor Tendinopathy", host:"NHS Lanarkshire (2023)", url:"https://www.nhslanarkshire.scot.nhs.uk/services/physiotherapy-msk/extensor-tendinopathy/"}]
+  },
+  out_knee_hurt:{
+    severity:'mid', band:'Get medical care today', title:"Knee that twisted, popped, swelled, locks, or gives way",
+    symptoms:"You twisted the knee, fell on it, or felt a pop. Or it is very swollen, it locks, or it gives way when you stand.",
+    body:"A band in the knee, the cushion inside it, or a bone may be hurt. An app can't tell which. A knee that gives way can drop you on rough ground.",
+    action:"Stop running. Get medical care today. Until then, stay off it as much as you can, and put a cold pack in a cloth on it for up to 20 minutes, every 2 to 3 hours.",
+    unordered:true,
+    steps:[
+      "You can't put weight on it, or it looks bent: don't walk. Call for help.",
+      "Go to an emergency department now: the foot is numb, cold, or a strange color.",
+      "You are far out: walk only if the knee holds you. Use poles, take short steps, and don't go alone. If it gives way, stop and call for help."
+    ],
+    go:[
+      {label:"I can't put weight on it, or it looks bent", id:"out_cant_use"},
+      {label:"I can't straighten it or lift the leg", id:"out_quad_torn"},
+      {label:"It is hot, or I have a fever", id:"out_skin_hot"},
+      {label:"No phone signal: how to get help", id:"out_get_help"}
+    ],
+    strength:"Good for when to get help (NHS). The foot signs and how to walk out are common first aid practice.",
+    checked:"2026-12-30",
+    source:{title:"Knee pain", host:"NHS (2023)", url:"https://www.nhs.uk/symptoms/knee-pain/"}
+  },
+  out_skin_hot:{
+    severity:'mid', band:'See a doctor today', title:"Hot, swollen skin or a hot, swollen joint: possible infection",
+    symptoms:"The skin is hot, painful, and swollen. It looks red, or darker than the skin around it. It may spread. It can start at a blister, a cut, or a bite, or with no wound at all. Or one joint is suddenly hot, swollen, and very painful to move.",
+    body:"Germs can get in through a small break in the skin. The infection can spread quickly. Early antibiotics can stop it from getting serious. A hot, swollen joint, red or not, can be an infection inside the joint. It can also be gout. Only a doctor can tell them apart.",
+    action:"See a doctor today, or go to urgent care. Don't run on it. Call 911 or go to an emergency department now if you see one of the danger signs below.",
+    unordered:true,
+    steps:[
+      {when:"Go now:", do:"you are shivering, have a high fever, or feel very hot or cold."},
+      {when:"Go now:", do:"passed out, confused, faint, or dizzy, or the heart or the breathing is fast."},
+      {when:"Go now:", do:"skin that is pale, cold, and clammy, or has purple patches."},
+      {when:"Go now:", do:"pain that is far worse than the skin looks, or redness that spreads while you watch over a few hours."},
+      {when:"Go now:", do:"one hot, swollen joint that you can't move or stand on."},
+      {when:"Today:", do:"the whole calf or leg is swollen: also ask the doctor about a blood clot."}
+    ],
+    go:[
+      {label:"One leg is swollen or sore, and the skin isn't hot and red", id:"out_leg_clot"},
+      {label:"A bite or a sting", id:"bite_root"},
+      {label:"Only a scrape or a cut", id:"out_trail_skin"}
+    ],
+    prevention:"Clean and cover blisters and cuts, also small ones.",
+    strength:"Good. NHS advice on skin and joint infections. Pain far worse than the skin looks, and redness that spreads within hours, are standard warning signs that aren't on those pages. For a joint that you can't move, we send you faster than the NHS does.",
+    checked:"2026-12-30",
+    source:{title:"Cellulitis", host:"NHS (2024)", url:"https://www.nhs.uk/conditions/cellulitis/"},
+    moreSources:[{title:"Septic arthritis", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/septic-arthritis/"}]
+  }
+});
+Object.assign(NODES, {
+  thigh_root:{
+    text:"Look for the first five before you pick a muscle problem. Pick the first line that fits.",
+    opts:[
+      {label:"It started with a sudden sharp pain, and I see one or two small holes, a sting, or a bite. Also if I thought it was a thorn", next:'bite_root'},
+      {label:"I can't put weight on it, or it looks bent or shorter", next:'out_cant_use'},
+      {label:"It is tight, hard, or numb, and the pain keeps growing for hours. Also after a hit that didn't seem bad", next:'out_compartment'},
+      {label:"One leg is swollen, warm, throbbing, or a different color, with no hit and no pop. Also if I think I pulled a muscle but can't remember when", next:'out_leg_clot'},
+      {label:"Dark pee after a hard effort. Or very bad muscle pain with swelling or real weakness, and no single moment of injury", next:'rhabdomyolysis'},
+      {label:"None of those. It started in one moment: a pull, a pop, a slip, a fall, or a hit", next:'thigh_sudden'},
+      {label:"None of those. It came slowly, or it comes when I run", next:'thigh_slow'},
+      {label:"It is on the skin", next:'sk_root'}
+    ]
+  },
+  thigh_sudden:{
+    text:"What happened? Pick the first line that fits.",
+    opts:[
+      {label:"It has hurt for more than a week, or it hurt there before and is now much worse. Or I felt a crack while running", next:'out_thigh_bone'},
+      {label:"I can't straighten my knee, or lift the leg with the knee straight", next:'out_quad_torn'},
+      {label:"Back of the thigh or the buttock: a pop or a snap, a big bruise, a weak leg, or I can hardly walk", next:'out_ham_torn'},
+      {label:"Something hit it, or I fell on it", next:'out_thigh_bruise'},
+      {label:"It cramped hard, and the cramp lets go", next:'out_eamc'},
+      {label:"Front or inside of the thigh: a pop or a snap, a big bruise, or a weak leg", next:'out_front_torn'},
+      {label:"It pulled. I can walk, and the leg isn't weak", next:'out_thigh_strain'},
+      {label:"I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  thigh_slow:{
+    text:"Which one is closest?",
+    opts:[
+      {label:"Numb, tingling, or burning, or my back hurts too", next:'back_root'},
+      {label:"Both thighs are sore and stiff, a day or two after a hard run. Also if very sore, with normal pee and no swelling", next:'doms'},
+      {label:"High at the back, at the bone I sit on. Worse when I sit", next:'out_sit_bone'},
+      {label:"In the groin or the front of the hip", next:'out_hip_bone'},
+      {label:"One thigh. It aches when I run or put weight on it: in the front, the inside, or just above the knee. Also if I'm not sure of the spot", next:'out_thigh_bone'},
+      {label:"Something else, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  foot_top:{
+    text:"Pick the first line that fits. This is for the top, the middle, the arch, and the outer edge of the foot.",
+    opts:[
+      {label:"It started with a sudden sharp pain, and I see one or two small holes, a sting, or a bite. Also if I thought it was a thorn", next:'bite_root'},
+      {label:"The foot is tight or numb, and hurts more and more, also with the shoe off", next:'out_compartment'},
+      {label:"I twisted it, tripped, missed a step, or something fell on it. Or the bottom of the foot is bruised", next:'foot_hurt'},
+      {label:"It is hot, red or darker, and swollen, or I have a fever", next:'out_skin_hot'},
+      {label:"Sore behind the toes on top, or on the outer edge, in one foot or both. Worse when I walk or run", next:'out_foot_long_bone'},
+      {label:"A deep ache in the middle or the arch, not just under the laces, that comes with running. Later it can also hurt when I walk, or at night", next:'out_foot_middle'},
+      {label:"Sore along the top, under the laces. Worse in tight shoes, and easier when I loosen them", next:'out_foot_laces'},
+      {label:"Something else, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  },
+  foot_hurt:{
+    text:"Which one fits now?",
+    opts:[
+      {label:"It looks bent, bone shows, or the toes are numb, cold, or a strange color", next:'out_cant_use'},
+      {label:"It only hurts at the ankle, and I can stand on it", next:'out_ankle_sprain'},
+      {label:"It hurts in the foot itself: the top, the middle, or the outer edge. Also if I can't stand on it, and also if I can walk", next:'out_foot_twist'}
+    ]
+  },
+  foot_arch:{
+    text:"Which one is closest?",
+    opts:[
+      {label:"The arch or the heel hurts most with the first steps after resting, and eases when I walk", next:'plantar-fasciitis'},
+      {label:"It aches when I run. Or it started with a twist, or there is a bruise", next:'foot_top'},
+      {label:"Something else, or I'm not sure", next:'out_uncertain_pain'}
+    ]
+  }
+});
+// Older questions and pages lead here too.
+{
+  const before = (node, target, label, next) => {
+    const at = NODES[node].opts.findIndex(o => o.next === target);
+    NODES[node].opts.splice(at < 0 ? NODES[node].opts.length : at, 0, {label, next});
+  };
+  const lead = (node, label, next, newLabel) => { const o = NODES[node].opts.find(x => x.label === label); o.next = next; if (newLabel) o.label = newLabel; };
+  lead('loc_root', "Thigh", 'thigh_root');
+  lead('p_foot_top', "Top of the foot", 'foot_top', "Top, middle, or outer edge of the foot");
+  lead('p_foot', "Top of the foot, or the toes", 'p_foot_top', "Top, middle, outer edge, or toes");
+  NODES.p_foot.text = "Which part of the foot?";
+  lead('p_foot_bottom', "Arch", 'foot_arch');
+  before('p_foot_bottom', 'p_foot_heel', "The bottom is bruised after a twist or a fall", 'out_foot_twist');
+  before('p_foot', 'p_foot_bottom', "Hot, red or darker, and swollen, or I have a fever", 'out_skin_hot');
+  before('p_hip', 'q_generic', "The outside of the hip. It comes when I run and gets worse from run to run, or it hurts to stand on that leg", 'out_hip_bone');
+  before('p_hip', 'q_generic', "The bone I sit on hurts, mostly when I sit", 'out_sit_bone');
+  before('p_hip', 'out_back_bone', "A sudden pop or snap in the buttock or the back of the thigh", 'out_ham_torn');
+  lead('p_hip', "The outside of the hip, the buttock, or a muscle I can press on. I can stand on that leg", 'q_generic', "Only sore when I press on it: the outside of the hip, the buttock, or a muscle. I can stand on that leg");
+  NODES.p_knee.text = "Pick the first line that fits.";
+  before('p_knee', 'it-band', "Just above the knee or deep in the thigh bone, and worse when I run or walk", 'thigh_root');
+  before('p_knee', 'it-band', "I can't straighten it, after a fall, a pop, or a stumble", 'out_quad_torn');
+  before('p_knee', 'it-band', "The knee is hot and swollen, red or not, or I have a fever", 'out_skin_hot');
+  before('p_knee', 'it-band', "Behind the knee or the calf: swollen, warm, or sore", 'p_calf');
+  before('p_knee', 'it-band', "It twisted, popped, or is very swollen. Or it locks or gives way", 'out_knee_hurt');
+  before('p_foot_ball', 'bruised-ball-of-foot', "It hurts on top too, it is swollen, or it hurts more with each run", 'out_foot_long_bone');
+  before('p_calf', 'out_eamc', "The skin is hot, red or darker, and swollen, or I have a fever", 'out_skin_hot');
+  before('sk_root', 'q_friction', "Hot, red or darker, painful, and swollen, or it spreads", 'out_skin_hot');
+  // A snake bite can feel like a thorn, so ask first wherever the leg hurts.
+  ['p_calf', 'p_shin', 'q_ankle'].forEach(n => NODES[n].opts.unshift({label:"It started with a sudden sharp pain, and I see one or two small holes, a sting, or a bite. Also if I thought it was a thorn", next:'bite_root'}));
+  // A clot can feel like a cramp or a pulled muscle.
+  const clot = "A cramp in one leg that has lasted more than a day, or comes with swelling or warmth in that leg. Also if I think I pulled a muscle";
+  lead('p_calf', "One calf is swollen, warm, or sore to touch, and I didn't pull a muscle", 'out_leg_clot', "One calf is swollen or warm, or has been sore for days and the other isn't. Also if I think I pulled a muscle but can't remember when");
+  before('p_calf', 'out_eamc', clot, 'out_leg_clot');
+  { const o = NODES.c1.opts; o.unshift(o.splice(o.findIndex(x => x.next === 'c_redirect'), 1)[0]); }
+  before('c1', 'out_eamc', clot, 'out_leg_clot');
+  lead('c1', "One or a few muscles cramp, and the rest of me feels normal", 'out_eamc', "One or a few muscles cramp during or right after a hard effort, and the rest of me feels normal");
+  before('c1', 'zz', "Something else, or I'm not sure", 'out_uncertain_pain');
+  before('numb_root', 'out_uncertain_pain', "No, but my back hurts too, or I'm numb between the legs", 'back_root');
+}
+OUTCOMES.out_compartment.symptoms = "The pain is much worse than normal soreness, and it keeps growing for hours. The leg feels tight, full, or hard. It is mostly the lower leg. It can also be the thigh or the foot, above all after a hit. It hurts a lot when someone moves your foot, toes, or knee. The skin or the foot may tingle, burn, or feel numb. Painkillers don't help.";
+OUTCOMES.out_compartment.moreSources.push({title:"Acute Compartment Syndrome of the Thigh After Contusion in a Football Player", host:"Cureus (2024)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10916738/"}, {title:"Muscle Contusion (Bruise)", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/muscle-contusion-bruise/"});
+OUTCOMES.out_leg_clot.symptoms = "One calf, thigh, or whole leg is swollen, warm, throbbing, or sore to touch. The skin may look red, blue, or darker, and the veins may be swollen. The other leg feels normal. It can also feel like a cramp or a pulled muscle that lasts for days and doesn't get better.";
+OUTCOMES.out_leg_clot.moreSources = [{title:"DVT (deep vein thrombosis)", host:"NHS (2026)", url:"https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"}, {title:"Athletes and Blood Clots", host:"National Blood Clot Alliance (2026)", url:"https://www.stoptheclot.org/news/athletes-and-blood-clots.htm"}];
+OUTCOMES.out_leg_clot.steps.unshift("Go to an emergency department now, or call 911: the leg is pale, blue, cold, or numb, or the pain is severe.");
+OUTCOMES.out_leg_clot.strength += " The line on a pale, blue, cold, or numb leg is standard medical advice.";
+OUTCOMES.out_leg_clot.go.push({label:"The leg is tight or numb, and hurts more and more", id:"out_compartment"}, {label:"It came with a pull, a pop, or a hit to the thigh", id:"thigh_root"}, {label:"One patch of skin is hot and painful, or I have a fever", id:"out_skin_hot"});
+OUTCOMES.out_hip_bone.symptoms = "Pain deep in the groin, the front or the outside of the hip, or the front of the upper thigh. It gets worse when you run or put weight on that leg, and it eases when you rest.";
+OUTCOMES.out_hip_bone.steps.unshift("A child or a teenager with thigh, knee, hip, or groin pain and a limp, with or without a fall: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place. Ask for an X-ray of the hip. If they can't stand on it, call 911.", "You felt a crack or a pop, and now it hurts to walk: don't walk to the finish. Take no more steps, and call 911 or send for help.");
+OUTCOMES.out_hip_bone.strength += " The one week for the outside of the hip, calling 911 when you can't stand on it, and the line on fever are our own careful rules.";
+OUTCOMES.out_hip_bone.moreSources.push({title:"A completed stress fracture in a marathon runner: Case report", host:"HCPLive (undated)", url:"https://hcplive.com/view/completed-stress-fracture-marathon-runner-case-report"}, {title:"Slipped Capital Femoral Epiphysis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/slipped-capital-femoral-epiphysis-scfe/"});
+OUTCOMES.out_hip_bone.steps.push("Being able to hop on it doesn't rule it out. Don't test it.");
+OUTCOMES.out_hip_bone.go.unshift({label:"It is lower, in the thigh", id:"out_thigh_bone"}, {label:"No phone signal: how to get help", id:"out_get_help"});
+OUTCOMES.out_cant_use.title = "Can't use the arm or leg: possible broken bone";
+OUTCOMES.out_cant_use.steps.unshift("It is the thigh or the hip, and you can't stand on it: don't try to walk out. Call 911 or send for help.");
+OUTCOMES.out_hip_bone.action = OUTCOMES.out_hip_bone.action.replace("and see a doctor in the next day or two.", "and see a doctor in the next day or two. If it hurts to walk, or hurts at rest, get medical care today.");
+OUTCOMES.out_hip_bone.title = "Pain in the groin, or the front or outside of the hip: possible stress fracture";
+OUTCOMES.out_hip_bone.action = OUTCOMES.out_hip_bone.action.replace("take no more steps on it. Get help to leave the course, and go to an emergency department today.", "take no more steps on it, and call 911 or send for help.");
+OUTCOMES.out_hip_bone.steps.push("Only the outside of the hip hurts, and you can walk and stand on that leg with no pain: it is more often a sore tendon. Stop running, and see a doctor within a week.", "You also have a fever: go to an emergency department now. The hip joint may be infected.");
+OUTCOMES.out_cant_use.body += " A bone can also break in the middle of a run, with no fall.";
+OUTCOMES.out_uncertain_pain.stepsTitle = "Call 911 or go to an emergency department now for any of these";
+OUTCOMES.out_uncertain_pain.action += " If it comes back when you run, don't run until a doctor has checked it.";
+OUTCOMES.out_uncertain_pain.go.push({label:"It hurts on or near a bone, and comes back when I run", id:"stress-fracture"}, {label:"One leg is swollen or warm, or sore for days", id:"out_leg_clot"});
+OUTCOMES['stress-fracture'].go.push({label:"It is in the thigh", id:"out_thigh_bone"}, {label:"It is in the middle or on top of the foot", id:"foot_top"});
+OUTCOMES['runners-knee'].steps.unshift("A child or a teenager with knee, thigh, hip, or groin pain and a limp: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place, and it can hurt only in the knee.");
+OUTCOMES['runners-knee'].moreSources.push({title:"Slipped Capital Femoral Epiphysis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/slipped-capital-femoral-epiphysis-scfe/"});
+OUTCOMES['it-band'].moreSources.push({title:"Slipped Capital Femoral Epiphysis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/slipped-capital-femoral-epiphysis-scfe/"});
+OUTCOMES.out_thigh_strain.steps.push("A child or a teenager with knee, thigh, hip, or groin pain and a limp: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place, and it can hurt only in the knee.");
+OUTCOMES.out_thigh_bruise.steps.push("A child or a teenager with knee, thigh, hip, or groin pain and a limp: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place, and it can hurt only in the knee.");
+[OUTCOMES.out_thigh_strain, OUTCOMES.out_thigh_bruise].forEach(o => o.moreSources.push({title:"Slipped Capital Femoral Epiphysis", host:"American Academy of Orthopaedic Surgeons", url:"https://www.orthoinfo.org/diseases--conditions/slipped-capital-femoral-epiphysis-scfe/"}));
+OUTCOMES['it-band'].steps.unshift("A child or a teenager with knee, thigh, hip, or groin pain and a limp: take the weight off that leg, and get medical care today. The top of the thigh bone can slip out of place, and it can hurt only in the knee.", "Stop running if it hurts to walk, if a sharp pain came during a run and grows, or if the pain is deep, just above the knee, or on the thigh bone. That can be a stress fracture.");
+OUTCOMES['it-band'].go = [...(OUTCOMES['it-band'].go || []), {label:"Deep pain above the knee, or it hurts to walk", id:"out_thigh_bone"}];
+OUTCOMES.out_ankle_sprain.go = [{label:"The middle, top, or outer edge of the foot hurts too", id:"out_foot_twist"}];
+OUTCOMES.doms.go.push({label:"Only one thigh hurts, and it comes back when I run", id:"out_thigh_bone"});
+OUTCOMES.out_eamc.steps.unshift("A cramp in one leg that lasts more than a day, or that leg is swollen or warm: this can be a blood clot. Don't rub it. See a doctor today.");
+OUTCOMES.out_eamc.steps = OUTCOMES.out_eamc.steps.map(x => x === "When it lets go, rest a little and rub the muscle. Then start again slowly." ? "When it lets go completely, and the leg isn't swollen or warm: rest a little, and rub the muscle gently. Then start again slowly." : x);
+OUTCOMES.out_eamc.moreSources = [{title:"Athletes and Blood Clots", host:"National Blood Clot Alliance (2026)", url:"https://www.stoptheclot.org/news/athletes-and-blood-clots.htm"}];
+OUTCOMES.out_eamc.go = [{label:"It has lasted more than a day, or that leg is swollen or warm", id:"out_leg_clot"}, {label:"One thigh keeps hurting", id:"thigh_root"}];
+OUTCOMES['plantar-fasciitis'].steps.push("It hurts at rest or at night, not only with the first steps: get medical care today. It can be a stress fracture of the heel.");
+OUTCOMES['plantar-fasciitis'].go.push({label:"An ache in the arch or the middle when I run", id:"out_foot_middle"});
+OUTCOMES.blisters.go = [...(OUTCOMES.blisters.go || []), {label:"Hot, red, and swollen around it, or a fever", id:"out_skin_hot"}];
+OUTCOMES.out_gut_bleed.band = "Get medical care today. You threw up blood: call 911";
+DECISION_TREES.splice(DECISION_TREES.findIndex(t => t.id === 'headache'), 0,
+  { id:'thigh', title:"Thigh pain", blurb:"A pull, a bruise, or something that needs a doctor.", root:'thigh_root' },
+  { id:'foot-top', title:"Top, middle, or outer edge of the foot hurts", blurb:"From tight laces to a bone that needs rest now.", root:'foot_top' }
+);
+DIRECT_INDEX.push('out_thigh_bone','out_ham_torn','out_front_torn','out_quad_torn','out_knee_hurt','out_thigh_strain','out_thigh_bruise','out_sit_bone','out_foot_middle','out_foot_long_bone','out_foot_twist','out_foot_laces','out_skin_hot');
 
 // Only this file's trees exist at this point, because it loads first. Every other file names its category itself.
 DECISION_TREES.forEach(t => { t.category = 'physical'; });

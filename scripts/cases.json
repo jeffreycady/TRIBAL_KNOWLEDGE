@@ -961,5 +961,247 @@
     ],
     "before": "partly",
     "now": "helped"
+  },
+  {
+    "id": "thigh-bone-breaks-at-mile-16",
+    "source": {
+      "title": "Getting back in the race after in-marathon femur fracture",
+      "url": "https://www.residency.peds.uab.edu/news/health-medicine/getting-back-in-the-race-after-in-marathon-femur-fracture"
+    },
+    "using_the_app": "the athlete",
+    "knew": "High training weeks before a marathon, with leg pain near the knee that the runner takes for IT band trouble. Sharp pain in one leg at mile 13. Still running, and it gets worse. Has not fallen.",
+    "path": [
+      "loc_root",
+      "thigh_root",
+      "thigh_slow",
+      "out_thigh_bone"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "outer-hip-pain-on-long-runs",
+    "source": {
+      "title": "A completed stress fracture in a marathon runner: Case report",
+      "url": "https://hcplive.com/view/completed-stress-fracture-marathon-runner-case-report"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Pain on the outside of one hip on every run longer than 12 miles, since week 13 of a marathon plan. No pain in daily life. An earlier foot injury in the same plan. At mile 17 of the marathon the pain grows.",
+    "path": [
+      "loc_root",
+      "p_hip",
+      "out_hip_bone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "pop-in-the-hip-on-an-ironman-run",
+    "source": {
+      "title": "\"I heard a crack and pop\"",
+      "url": "https://nm.org/healthbeat/patient-stories/i-heard-a-crack-and-pop"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Hip pain for a while before an Ironman, and an earlier stress fracture. On the run: a pop and a crack. Can't run any more. Can walk, dragging the leg, and thinks of walking to the finish.",
+    "path": [
+      "loc_root",
+      "p_hip",
+      "out_hip_bone"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "thigh-ache-four-weeks-can-still-hop",
+    "source": {
+      "title": "Mid-Third Femoral Stress Fracture With Hip Pain",
+      "url": "https://www.jabfm.org/content/14/1/64.full.pdf"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A teenage cross-country runner. Four weeks of pain that comes and goes, from the front of the hip into the inner thigh. It started as a spasm after a sprint, and gets worse with running, mostly downhill. Walks normally, and can hop without pain.",
+    "path": [
+      "loc_root",
+      "thigh_root",
+      "thigh_slow",
+      "out_thigh_bone"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "thigh-hit-then-pain-all-night",
+    "source": {
+      "title": "Acute Compartment Syndrome of the Thigh After Contusion in a Football Player",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916738/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Hit on the front of the thigh in a ball game. Stopped playing, but walked home. Hours later the pain keeps growing, and the thigh is very swollen and tingles.",
+    "path": [
+      "loc_root",
+      "thigh_root",
+      "out_compartment"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "hamstring-pop-in-a-sprint",
+    "source": {
+      "title": "A physician's hamstring tear (patient story; its address holds a name, so it isn't linked)",
+      "url": "https://www.hss.edu/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Sudden pain at the back of the thigh in a sprint. Now a bruise, and it is hard to move and walk. Thinks that it is only a bad muscle strain.",
+    "path": [
+      "loc_root",
+      "thigh_root",
+      "thigh_sudden",
+      "out_ham_torn"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "snap-at-the-back-of-the-thigh",
+    "source": {
+      "title": "A torn hamstring (patient story; its address holds a name, so it isn't linked)",
+      "url": "https://www.hss.edu/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Landed too hard in a split. A snap and pain at the back of the thigh. Lying on the belly, can't lift the foot.",
+    "path": [
+      "loc_root",
+      "thigh_root",
+      "thigh_sudden",
+      "out_ham_torn"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "cramps-that-spread-up-the-back-of-the-leg",
+    "source": {
+      "title": "To My Amazement, I Finished a 10K Weeks After My DVT Diagnosis (patient story; its address holds a name, so it isn't linked)",
+      "url": "https://www.stoptheclot.org/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A runner with cramps in one calf that never go away, for weeks. They spread up the back of the leg. Now barely able to walk. No injury. Thinks that it is a muscle strain.",
+    "path": [
+      "loc_root",
+      "p_calf",
+      "out_leg_clot"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "midfoot-pain-late-in-a-half-marathon",
+    "source": {
+      "title": "Bone Stress Injuries in Runners Using Carbon Fiber Plate Footwear",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10356879/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "A triathlete in new carbon-plate shoes. Pain in the middle of the foot late in a half marathon. After the finish, can't walk without pain. Hardly any swelling. It throbs at night. An earlier stress fracture in that foot.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "out_foot_middle"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "foot-pain-the-week-after-a-10k",
+    "source": {
+      "title": "Bone Stress Injuries in Runners Using Carbon Fiber Plate Footwear",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10356879/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "First race in carbon-plate shoes. In the week after it, pain toward the front of the foot, a little swelling, and for days no walking without pain. Wants to start running again.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "out_foot_long_bone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "foot-stayed-while-the-body-turned",
+    "source": {
+      "title": "A Lisfranc injury (patient story; its address holds a name, so it isn't linked)",
+      "url": "https://www.upmc.com/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "The body turned and the foot stayed in place. Tried to walk off and couldn't make it all the way. The foot is very swollen. Hopes that it is an ankle sprain.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "foot_hurt",
+      "out_foot_twist"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "ultrarunner-outer-edge-of-the-foot",
+    "source": {
+      "title": "Ultrarunner found a new way forward after injury changed his course",
+      "url": "https://www.adventhealth.com/news/ultrarunner-found-a-new-way-forward-after-injury-changed-his-course"
+    },
+    "using_the_app": "the athlete",
+    "knew": "After an injury under the foot in a 100-mile race, puts more weight on the outside of the foot. A mild sprain in June. Now the outer edge of the foot hurts. Thinks that it is a tendon.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "out_foot_long_bone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "both-feet-swollen-after-a-20k",
+    "source": {
+      "title": "First Metatarsal Bilateral Stress Fracture: A Case Report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10152933/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Runs about 10 km a week. After a 20 km race, pain on top of the front of both feet, for two weeks, with some swelling. Worse with walking and jumping, better with rest. No fall and no twist.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "out_foot_long_bone"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "foot-folded-under-after-a-sled-crash",
+    "source": {
+      "title": "Lisfranc Injury of the Foot: A Commonly Missed Diagnosis",
+      "url": "https://www.aafp.org/pubs/afp/issues/1998/0701/p118.html"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Thrown from a sled, with one foot folded underneath. The first X-ray was normal. Three days later the foot is still swollen, and can't take weight.",
+    "path": [
+      "loc_root",
+      "p_foot",
+      "p_foot_top",
+      "foot_top",
+      "foot_hurt",
+      "out_foot_twist"
+    ],
+    "before": "helped",
+    "now": "helped"
   }
 ]
