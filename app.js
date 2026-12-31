@@ -253,7 +253,7 @@ function renderOutcome(){
   const level = { low:1, mid:2, high:3 }[outcome.severity] || 1;
   const signsPart = outcome.symptoms ? `<h5>What it typically feels like</h5><p>${escapeHtml(outcome.symptoms)}</p>` : '';
   const whyPart = `<h5>What's likely going on</h5><p>${escapeHtml(outcome.body)}</p>`;
-  const actionHtml = `<div class="action-box"><h5>Do this now</h5><p>${escapeHtml(outcome.action)}</p></div>`;
+  const actionHtml = `<div class="action-box"><h5>Do this now</h5><p>${escapeHtml(outcome.action)}</p>${outcome.raceLine ? `<p class="race-line"><strong>In a race:</strong> ${escapeHtml(RACE_LINES[outcome.raceLine])}</p>` : ''}</div>`;
   const stepsPart = outcome.steps ? `<h5>${escapeHtml(outcome.stepsTitle || (outcome.unordered ? 'What to know and do' : 'Step by step'))}</h5>${stepsHtml(outcome.steps, outcome.unordered)}` : '';
   // Buttons to other pages that may fit better, or also fit.
   const goPart = outcome.go ? `<h5>${escapeHtml(outcome.goTitle || 'Does one of these fit? Tap it')}</h5><div class="q-opts go-opts">${outcome.go.map(g => `<button type="button" class="q-opt" data-nav="go" data-id="${escapeHtml(g.id)}">${escapeHtml(g.label)}</button>`).join('')}</div>` : '';

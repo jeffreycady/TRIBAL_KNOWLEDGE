@@ -125,6 +125,7 @@ h1,h2,h3,h4,h5{font-family:var(--tk-display);text-transform:uppercase;letter-spa
 .outcome-body .action-box{background:var(--panel-2);border-left:4px solid var(--accent);border-radius:12px;padding:16px 16px 14px;margin-top:6px;}
 .outcome-body .action-box h5{color:var(--accent-2);margin-top:0;}
 .outcome-body .action-box p{color:var(--text);font-size:17px;}
+.outcome-body .action-box .race-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
 .outcome-body .source-line{font-size:13px;color:var(--dim);margin-top:22px;padding-top:16px;border-top:1px solid var(--line);}
 .outcome-body .source-line a{color:var(--accent-2);}
 .outcome-report{margin-top:26px;}

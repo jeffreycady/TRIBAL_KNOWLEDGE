@@ -230,7 +230,7 @@ Object.assign(OUTCOMES, {
       "Save your battery: screen dark, other apps closed.",
       "In a race: ask every runner who passes to tell the next aid station your number and where you are."
     ],
-    prevention:"Carry a warm layer, a light, a whistle, and a charged phone. Where there is no signal, a satellite device is the most reliable way to call.",
+    prevention:"Carry a warm layer, a light, a whistle, and a charged phone. Where there is no signal, a satellite device is the most reliable way to call. Before a race, look for the emergency number on your bib or in the runner guide, and save it in your phone.",
     strength:"Good. The FCC on calling without your own signal, and rescue groups and the National Park Service on waiting for help. The bleeding line comes from the Red Cross. The lines about moving on when cold, trying a more open spot, races, and the battery are common advice.",
     checked:"2026-12-27",
     source:{title:"Help Search and Rescue Help You", host:"Washington Trails Association (2015)", url:"https://www.wta.org/go-outside/trail-smarts/search-and-rescue/help-search-and-rescue-help-you"},
@@ -246,7 +246,7 @@ Object.assign(OUTCOMES, {
     prerace:true,
     severity:'low', title:"Stopping early: how to leave the course safely",
     body:"In the same 2022 South African marathon, most runners who didn't finish (63% of those surveyed) hiked back to the nearest aid station, and 19% were then taken out by shuttle (Maleka and colleagues, 2026). Knowing your exit points ahead of time makes a stop safer.",
-    action:"Stopping now: go to the nearest aid station or road, and tell race staff that you are out, so that nobody searches for you. Hurt, ill, cold, or can't go on: call 911. For next time: before race day, mark the aid stations and the nearest road or exit on your route. Tell your crew or a friend your exit plan and check-in times. If you want to stop, head to the nearest aid station rather than pushing further along the course.",
+    action:"Stopping now: go to the nearest aid station or road, and tell race staff that you are out, so that nobody searches for you. Hurt, ill, cold, or can't go on: call for help now, at the race's number or 911. For next time: before race day, save the race's emergency number in your phone. It is often on the bib or in the runner guide. Mark the aid stations and the nearest road or exit on your route. Tell your crew or a friend your exit plan and check-in times. If you want to stop, head to the nearest aid station rather than pushing further along the course.",
     source:{title:"Navigating adversity: non-completion and evacuation of trail runners at the 2022 Magoebaskloof Forest Marathon", host:"South African Journal of Sports Medicine (2026), University of Pretoria repository", url:"https://repository.up.ac.za/items/5e82369c-58b4-48a2-879c-2f28fa7e0aa1"},
     go:[
       {label:"I'm hurt, ill, cold, or can't go on", id:"out_get_help"}
@@ -1423,3 +1423,28 @@ const BATCH5_GEAR = ['out_light_dead','out_no_water','out_phone_dead','out_shoe_
 DIRECT_INDEX.push(...BATCH5_WATER);
 GEAR_DIRECT.push(...BATCH5_WATER, ...BATCH5_GEAR);
 [...BATCH5_WATER, ...BATCH5_GEAR, 'water_root', 'water_after', 'sea_root', 'broken_root', 'physical-water', 'gear-water', 'gear-broken'].forEach(id => GEAR_IDS.add(id));
+
+// Some races have their own emergency number, mostly on the bib. One of these two lines shows under "Do this now"
+// on every page where someone in a race may need to call for help, so that the advice is the same everywhere.
+// Collapse, no normal breathing, or someone in the water: 911 stays first. Everything else: the race number replaces 911, if there is one.
+const RACE_LINES = {
+  collapse: "call 911 first here too. If a second person can call, have them call the emergency number on the bib as well. The race team knows the course, and can often reach you faster.",
+  other: "is someone not awake, or not breathing normally? Call 911 first, and have a second person call the race. For anything else, look for an emergency number on the bib, front and back, and call it instead of 911. The race team knows the course, and can often reach you faster. Call 911 if there is no number, nobody answers, the call doesn't connect, or your race says 911 first."
+};
+['out_emergency','out_heat_stroke','out_breath_emergency','out_lightning_strike','out_water_someone','out_drowned'
+].forEach(id => { OUTCOMES[id].raceLine = 'collapse'; });
+['out_heat_exhaustion','out_hyponatremia','out_bleeding','out_chest_cardiac','out_lung_clot','out_faint_effort','out_uncertain',
+ 'out_anaphylaxis','out_stroke','out_headache_danger','out_eye_danger','out_head_danger','out_alt_down','out_hypothermia','out_cold','out_snake_bite',
+ 'out_back_fall','out_aorta','out_belly_bad','out_preg_danger','out_cant_use','out_hip_bone','out_thigh_bone','out_animal_attack','out_road_help','out_road_me',
+ 'out_get_help','out_exit_plan','out_lost','out_light_dead','out_no_water','out_swim_breath'
+].forEach(id => { OUTCOMES[id].raceLine = 'other'; });
+// The pages that people open first also show where the advice comes from. Races don't all say the same.
+['out_emergency','out_get_help','out_exit_plan'].forEach(id => {
+  const o = OUTCOMES[id];
+  o.moreSources = [...(o.moreSources || []),
+    {title:"FAQ: What do I do in a medical emergency on course?", host:"Aravaipa Running", url:"https://www.aravaiparunning.com/faq/"},
+    {title:"An Insider's Guide to the Medical Operation at the TCS New York City Marathon", host:"New York Road Runners (2025)", url:"https://webassets.nyrr.org/nyrrwebsiteassets/AnInsidersGuidetotheMedicalOperationattheTCSNewYorkCityMarathon.pdf"},
+    {title:"Emergency Plan", host:"Lumberjack 100", url:"https://www.lumberjack100.com/emergency-plan"}
+  ];
+  o.strength = (o.strength ? o.strength + ' ' : '') + "The race number comes from the races themselves, and they don't all agree. Aravaipa Running and the New York City Marathon say to call the race and not 911, because it is faster. Lumberjack 100 says 911 first. Calling 911 first when someone isn't awake or breathing normally is our own careful rule. We found no study on it (Dec 30, 2026).";
+});

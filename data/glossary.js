@@ -45,7 +45,7 @@ const GLOSSARY = [
   { term:"Interval training", aliases:["intervals"], kind:"fact", sports:["road-run", "trail-run", "tri", "road-bike", "mtb"], def:"Workouts that alternate hard efforts with rest or easy effort." },
   { term:"Lactate threshold", aliases:["threshold"], kind:"fact", sports:["road-run", "trail-run", "tri", "road-bike", "gravel", "mtb"], def:"The effort level above which lactate builds up faster than your body clears it." },
   { term:"Chip time", aliases:[], kind:"fact", sports:["road-run", "trail-run", "ultra", "tri"], def:"Your time from the moment you cross the start mat to the finish, measured by a chip on your bib or shoe." },
-  { term:"Bib", aliases:["race number"], kind:"fact", sports:["road-run", "trail-run", "ultra", "tri"], def:"The number you wear during a race, used for timing and identification." },
+  { term:"Bib", aliases:["race number"], kind:"fact", sports:["road-run", "trail-run", "ultra", "tri"], def:"The number you wear during a race, used for timing and identification. Some races print their emergency phone number on it, on the front or the back." },
   { term:"T1 and T2", aliases:["transition"], kind:"fact", sports:["tri"], def:"T1 is the change from swim to bike. T2 is the change from bike to run." },
   { term:"Brick workout", aliases:["brick"], kind:"community", sports:["tri"], def:"Two disciplines back to back in training, such as a bike ride followed by a run, to practice the change." },
   { term:"Drafting", aliases:["draft"], kind:"fact", sports:["tri", "road-bike", "gravel"], def:"Riding or running directly behind another athlete to reduce air resistance. Some races limit it." },
