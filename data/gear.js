@@ -1426,10 +1426,11 @@ GEAR_DIRECT.push(...BATCH5_WATER, ...BATCH5_GEAR);
 
 // Some races have their own emergency number, mostly on the bib. One of these two lines shows under "Do this now"
 // on every page where someone in a race may need to call for help, so that the advice is the same everywhere.
-// Collapse, no normal breathing, or someone in the water: 911 stays first. Everything else: the race number replaces 911, if there is one.
+// Collapse, no normal breathing, or someone in the water: 911 stays first. Everything else: the race number comes first, because it reaches the
+// medics on the course, and 911 is the second call (Jeff Cady's decision, January 1, 2027). Outside a race, the page's own advice holds: call 911.
 const RACE_LINES = {
   collapse: "call 911 first here too. If a second person can call, have them call the emergency number on the bib as well. The race team knows the course, and can often reach you faster.",
-  other: "is someone not awake, or not breathing normally? Call 911 first, and have a second person call the race. For anything else, look for an emergency number on the bib, front and back, and call it instead of 911. The race team knows the course, and can often reach you faster. Call 911 if there is no number, nobody answers, the call doesn't connect, or your race says 911 first."
+  other: "if someone isn't awake, or isn't breathing normally, call 911 first, and have a second person call the race. For any other emergency, call the emergency number on your bib first. It reaches the medical team on the course. No number, or no answer right away? Call 911. If someone is with you, have them call 911 while you call the race."
 };
 ['out_emergency','out_heat_stroke','out_breath_emergency','out_lightning_strike','out_water_someone','out_drowned'
 ].forEach(id => { OUTCOMES[id].raceLine = 'collapse'; });
@@ -1438,6 +1439,8 @@ const RACE_LINES = {
  'out_back_fall','out_aorta','out_belly_bad','out_preg_danger','out_cant_use','out_hip_bone','out_thigh_bone','out_animal_attack','out_road_help','out_road_me',
  'out_get_help','out_exit_plan','out_lost','out_light_dead','out_no_water','out_swim_breath'
 ].forEach(id => { OUTCOMES[id].raceLine = 'other'; });
+// So that nobody reads "first" as before the pen.
+OUTCOMES.out_anaphylaxis.raceNote = "use the epinephrine pen before you call anyone. Then, ";
 // The pages that people open first also show where the advice comes from. Races don't all say the same.
 ['out_emergency','out_get_help','out_exit_plan'].forEach(id => {
   const o = OUTCOMES[id];
@@ -1446,5 +1449,5 @@ const RACE_LINES = {
     {title:"An Insider's Guide to the Medical Operation at the TCS New York City Marathon", host:"New York Road Runners (2025)", url:"https://webassets.nyrr.org/nyrrwebsiteassets/AnInsidersGuidetotheMedicalOperationattheTCSNewYorkCityMarathon.pdf"},
     {title:"Emergency Plan", host:"Lumberjack 100", url:"https://www.lumberjack100.com/emergency-plan"}
   ];
-  o.strength = (o.strength ? o.strength + ' ' : '') + "The race number comes from the races themselves, and they don't all agree. Aravaipa Running and the New York City Marathon say to call the race and not 911, because it is faster. Lumberjack 100 says 911 first. Calling 911 first when someone isn't awake or breathing normally is our own careful rule. We found no study on it (Dec 30, 2026).";
+  o.strength = (o.strength ? o.strength + ' ' : '') + "The race number comes from the races themselves, and they don't all agree. Aravaipa Running and the New York City Marathon say to call the race and not 911, because it is faster. Lumberjack 100 says 911 first. Calling 911 when nobody answers, having a second person call, and calling 911 first when someone isn't awake or breathing normally are our own careful rules. We found no study on it (Dec 30, 2026).";
 });

@@ -88,6 +88,10 @@ for (const c of cases) {
   }
   if (!OUTCOMES[c.path[c.path.length - 1]]) fail(`case ${c.id}: the path doesn't end on an answer page`);
 }
+// 6) the race line sends people to the race's own number, so the page itself must still say to call 911 outside a race
+for (const [id, o] of Object.entries(OUTCOMES)) {
+  if (o.raceLine && !/911/.test(o.action + ' ' + (o.steps || []).map(s => typeof s === 'string' ? s : s.when + ' ' + s.do).join(' '))) fail(`outcome ${id}: has a race line, but never says to call 911`);
+}
 const waiting = cases.filter(c => c.missing).length;
 
 if (failures.length) {
