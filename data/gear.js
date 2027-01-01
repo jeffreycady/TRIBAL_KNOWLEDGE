@@ -1424,6 +1424,290 @@ DIRECT_INDEX.push(...BATCH5_WATER);
 GEAR_DIRECT.push(...BATCH5_WATER, ...BATCH5_GEAR);
 [...BATCH5_WATER, ...BATCH5_GEAR, 'water_root', 'water_after', 'sea_root', 'broken_root', 'physical-water', 'gear-water', 'gear-broken'].forEach(id => GEAR_IDS.add(id));
 
+// Cattle, and riding a bike: brakes, falls, and staying safe (batch 8). Kept together here, so this part can be taken out on its own.
+Object.assign(OUTCOMES, {
+  out_cattle:{
+    severity:'high', band:"Don't run. Let your dog go", title:"Cows or a bull come at you: don't run, let go of your dog, and get behind something solid",
+    symptoms:"They walk or run toward you, follow you, or stand around you. One lowers its head and stares at you, scrapes the ground with a foot, or stands sideways to you to look big.",
+    body:"Cows are heavy, and they can knock you down and step on you. They mostly attack to protect a calf, or because of a dog. To a cow, a dog is a danger like a wolf. Running can make the herd run too. Many cattle only come to look, and stop before they reach you.",
+    action:"Don't run. Walk away, quickly and quietly, to the nearest fence, gate, wall, big tree, or car, and get behind it. Keep the animals in sight, and don't turn your back on one that is close. If you have a dog, let go of the leash first, or unclip it from your belt. Don't hold the dog, and don't pick it up.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"A bull:", do:"face it, and back away slowly until you are behind something solid. Don't turn your back, unless it is about to hit you and that solid thing is a few steps away."},
+      {when:"They follow you:", do:"keep walking. Don't run, don't shout, and don't wave things around."},
+      {when:"One is about to hit you:", do:"get behind the solid thing now, as fast as you can, if it is only a few steps away. If nothing is close, turn to face the animal, hold your arms out wide, and shout in a firm voice. Then back away."},
+      {when:"They stand around you:", do:"stay on your feet. Face the closest one. Move slowly, step by step, toward the edge of the field or the biggest gap. Don't go between a cow and a calf."},
+      {when:"It knocks you down:", do:"roll or crawl under a fence or behind a tree if you can reach it. If not, curl up, and protect your head and neck with your arms. Get up and leave when they move away. They can come back."},
+      {when:"Your dog ran off:", do:"don't go back for it. It can usually outrun the cows. Call it when you are behind the fence."},
+      {when:"You are on a bike:", do:"if the road is clear and you are already faster than they are, ride on. If not, get off, keep the bike between you and them, and walk away."},
+      {when:"Someone else is on the ground, and cows are around them:", do:"call 911. Don't run into the herd. Make a lot of noise from behind a fence, or with a car horn, to drive the cows off. Go to the person when the cows have left."},
+      {when:"One touched you, or knocked you down:", do:"tap the first button below, even if you feel OK."}
+    ],
+    prevention:"Go around a herd, not through it. Look for calves before you enter a field. Tap the button below to see how to pass cattle.",
+    strength:"Fair. Letting the dog go is what the British safety authority, farmers, walking groups, and Austria's ministry all say. Farmers and walking groups say not to run, and a livestock scientist says it about bulls. No study has tested what works best, and a 2016 review found that guides differ. Wide arms come from two walking websites in that review, and only one of them says to shout. The lowered head, the scraping, and standing sideways come from livestock experts at three US universities. The last two are about bulls. The lines on moving fast for the last few steps, being knocked down, the bike, and helping someone else are our own rules.",
+    checked:"2027-01-01",
+    source:{title:"Livestock and rights of way: reducing the risk", host:"National Farmers' Union, UK", url:"https://www.nfuonline.com/business/farm-safety/livestock-and-rights-of-way--reducing-the-risk/"},
+    moreSources:[
+      {title:"How to walk through a field of animals", host:"Ramblers, UK", url:"https://www.ramblers.org.uk/advice/safety/walking-near-livestock.aspx"},
+      {title:"Mind the Cows: Ten Rules for a Safe and Enjoyable Holiday Around Cattle", host:"Austrian Federal Ministry of Agriculture and Forestry (2025)", url:"https://www.bmluk.gv.at/dam/jcr:e4a9fb8c-96a8-489c-8b44-ea2d4cf21daf/Folder_Sichere%20Almen_EN_2026_BF.pdf"},
+      {title:"News release on cattle and public access", host:"Health and Safety Executive, UK", url:"https://press.hse.gov.uk/?p=5955"},
+      {title:"Are cattle dangerous to walkers? A scoping review", host:"Injury Prevention (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5256230/"},
+      {title:"Preventing Bull Accidents", host:"Temple Grandin, Colorado State University (2006)", url:"https://grandin.com/behaviour/principles/preventing.bull.accidents.html"},
+      {title:"Handling bulls safely (warning signs)", host:"University of Minnesota Extension (2026)", url:"https://extension.umn.edu/livestock-operations/handling-bulls-safely"},
+      {title:"Cow Handling (warning signs)", host:"University of Wisconsin Extension", url:"https://farms.extension.wisc.edu/forward-farm-safety-toolbox/cow-handling"}
+    ],
+    learn:[{name:"Stay safe around cows, shown in 1 minute", host:"National Farmers' Union video", url:"https://www.youtube.com/watch?v=H16xI3Pbz7o"}],
+    go:[{label:"A cow or a bull hurt me or someone else", id:"out_animal_attack"},{label:"They are calm, and I need to get past", id:"out_cattle_pass"}]
+  },
+  out_cattle_pass:{
+    severity:'low', band:'Stop running, and look first', title:"Cattle on your way: walk around them with a lot of space",
+    symptoms:"Cows, calves, or a bull are on the trail or in the field that you want to cross. They are calm.",
+    body:"Most cattle leave people alone. The danger is higher with calves, and with a dog. In a 2016 review of 54 attacks on walkers in UK news reports, about two out of three involved a dog, and about one in four people died.",
+    action:"Stop running, or get off your bike. Look for calves. Then walk around the whole herd, as far away as you can. If you can't get around them, or there are calves and you have a dog, turn back or take another way.",
+    stepsTitle:"What to know and do",
+    steps:[
+      {when:"They block the trail:", do:"wait well away from them, or leave the trail and go around. If you must go closer, go slowly and talk in a normal voice, so that you don't surprise them. Give them time to walk off. Don't push or chase them."},
+      {when:"A bull:", do:"don't go into the field. Take another way."},
+      {when:"Calves:", do:"never go between a calf and a cow. A calf that lies alone has its mother close by. Don't touch it."},
+      {when:"Your dog:", do:"short leash, close to you. If cattle come at you, let go of the leash at once."},
+      {when:"On a run or in a race:", do:"walk until you are well past them. Lost minutes are better than a hoof. Warn the runners behind you, and tell the next aid station."},
+      {when:"On a bike:", do:"push it past them. Keep it between you and the herd."},
+      {when:"Before you go in:", do:"look where the nearest fence, gate, or tree is. Know where you would go."},
+      {when:"Gates:", do:"close small gates for walkers behind you. Leave big gates for cars the way you found them."},
+      {when:"Signs say that cattle have been aggressive, or you see them chase someone:", do:"don't go in. Tell the park."}
+    ],
+    strength:"Good for space, calves, and dogs: parks, farmers, and walking groups in three countries agree, and attack reports show the same pattern. How many people pass cattle safely isn't known, so nobody can say how big the risk is. Staying out when there is a bull, walking until you are past them, keeping the bike between you, and looking for a fence first are our own rules.",
+    checked:"2027-01-01",
+    source:{title:"What To Do Around Cattle", host:"East Bay Regional Park District, California", url:"https://ebparks.org/natural-resources/grazing/safety"},
+    moreSources:[
+      {title:"What to do if you encounter sheep or cattle on Idaho's public lands", host:"Bureau of Land Management (2021)", url:"https://blm.gov/blog/2021-06-15/what-do-if-you-encounter-sheep-or-cattle-idahos-public-lands"},
+      {title:"Livestock and rights of way: reducing the risk", host:"National Farmers' Union, UK", url:"https://www.nfuonline.com/business/farm-safety/livestock-and-rights-of-way--reducing-the-risk/"},
+      {title:"Mind the Cows: Ten Rules for a Safe and Enjoyable Holiday Around Cattle", host:"Austrian Federal Ministry of Agriculture and Forestry (2025)", url:"https://www.bmluk.gv.at/dam/jcr:e4a9fb8c-96a8-489c-8b44-ea2d4cf21daf/Folder_Sichere%20Almen_EN_2026_BF.pdf"},
+      {title:"Are cattle dangerous to walkers? A scoping review", host:"Injury Prevention (2016)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5256230/"}
+    ],
+    learn:[{name:"Stay safe around cows, shown in 1 minute", host:"National Farmers' Union video", url:"https://www.youtube.com/watch?v=H16xI3Pbz7o"}],
+    go:[{label:"They come toward me or follow me", id:"out_cattle"}]
+  },
+  out_bike_brakes:{
+    severity:'high', band:'Stop now, while you still can', title:"Your bike's brakes are weak or don't work: stop, and don't ride down",
+    symptoms:"You pull the levers, and the bike hardly slows. Or the levers touch the handlebar, feel soft, or the brakes got weaker on this descent.",
+    body:"Brakes that felt weak once can fail on the next steep part, where you need them most. In one accident report (2011), a mechanic adjusted the brakes and said that they were fine. They worked at first, and then failed on the steep descent. Long braking can also make them so hot that they lose power.",
+    action:"You are still slow: stop now, and get off. You are going fast: move your weight back, and squeeze both levers harder and harder. If a lever goes all the way in and nothing happens, pump it fast. Shout to warn people. Steer early to where the bike slows down: uphill, or onto flat, open grass.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"You can't slow down:", do:"sit up tall, so that the wind slows you, and keep both hands on the bar. Don't wait for the next curve. Leave the road while you can still choose a soft, open place, away from cars, walls, trees, and drops. Move your weight back and low just before you leave the road."},
+      {when:"Long braking made them hot, and they came back after a rest:", do:"don't trust them on the steep part. Wait until they are cool. Don't touch the disc or the rim: it can burn you. Then go down slowly, with stops, only if they are strong again. If they aren't, walk."},
+      {when:"They still feel weak, or you don't know why:", do:"walk down, or get a ride. Do this even if someone looks at the bike and says that it is fine. Brakes that work on flat ground can still fail on a steep road."},
+      {when:"Rim brakes in the rain:", do:"they take much longer to stop you. Brake early and lightly to wipe the rims dry, and go slower."},
+      {when:"In a race:", do:"get off the course, and warn the riders behind you. Ask for the bike mechanic."},
+      {when:"You crashed:", do:"tap the first button below."}
+    ],
+    prevention:"Before every ride: squeeze each lever hard. It must not touch the handlebar. Push the bike forward with the brake on: the wheel must not turn. Look at the pads: replace them when they are thin or worn unevenly. A bike you rented or flew with: test it on flat ground first, and try a small hill before a big one.",
+    strength:"Good for the check before a ride (US government). Limited for the heat: a cycling magazine warns that dragging the brakes can make them fade. We found no official advice on what to do when brakes fail at speed (Jan 1, 2027). Sitting up as an air brake comes from the cycling magazine. The other lines on that, and the line on walking down, are our own rules, based on one accident report and common advice.",
+    checked:"2027-01-01",
+    source:{title:"The ABC Quick Check", host:"National Highway Traffic Safety Administration", url:"https://www.nhtsa.gov/sites/nhtsa.gov/files/7505-06-abcquickcheck.pdf"},
+    moreSources:[
+      {title:"Seven Smart Routes to Bicycle Safety (for Adults)", host:"National Highway Traffic Safety Administration (2012)", url:"https://www.nhtsa.gov/sites/nhtsa.gov/files/bikesafetyforadults.pdf"},
+      {title:"Pennsylvania Bicycle Driver's Manual (rim brakes in the rain)", host:"Pennsylvania Department of Transportation (2018)", url:"https://www.bikemap.pitt.edu/sites/default/files/pub_380.pdf"},
+      {title:"How to descend safely on a road bike (hot brakes)", host:"BikeRadar (2016, changed 2019)", url:"https://www.bikeradar.com/advice/fitness-and-training/how-to-descend-safely-on-a-road-bike/"},
+      {title:"Biking to Disaster (accident report)", host:"Divers Alert Network (2011)", url:"https://dan.org/?p=24032"}
+    ],
+    go:[{label:"I crashed", id:"bike_root"},{label:"How to ride downhill", id:"out_bike_downhill"}]
+  },
+  out_bike_broken:{
+    severity:'low', band:'Stop, and look before you fix', title:"Flat tire, broken chain, or another broken bike part: fix it, or walk",
+    symptoms:"You are not hurt. The bike has a flat, the chain broke, a spoke or a wheel is damaged, or the gears don't work.",
+    body:"Most breakdowns can be fixed on the road with a few small tools, or well enough to get home. A few can't, and riding on can throw you off the bike.",
+    action:"Get well off the road or the trail first. Then find the line that matches. If you can't fix it, walk the bike or call someone for a ride, before it gets dark or cold.",
+    stepsTitle:"Find the line that matches",
+    steps:[
+      {when:"The frame, the fork, or the handlebar is cracked or bent:", do:"don't ride it, not even slowly. Call for a ride, or walk."},
+      {when:"A flat:", do:"put in the spare tube. First feel along the inside of the tire, carefully, for the thorn or the glass, and take it out."},
+      {when:"The tire has a cut:", do:"put a tire boot (a strong patch) inside the tire behind the cut. With no boot, try a strong piece of plastic. Ride slowly home, not fast downhill."},
+      {when:"The chain broke:", do:"take out the broken link with a chain tool, and join the chain again. It is shorter now, so don't use the biggest ring in front together with the biggest one at the back. Put on a new chain before the next ride."},
+      {when:"The shifting part at the back is bent or broken:", do:"with a chain tool, you can shorten the chain so that it runs on one gear. If it touches the spokes, stop: it can lock the wheel."},
+      {when:"A spoke broke:", do:"tie or tape it to the next spoke. Check that the wheel turns and doesn't rub on the brake. Ride slowly."},
+      {when:"The wheel is bent and rubs or wobbles badly:", do:"don't ride on it. Walk."},
+      {when:"No tools:", do:"ask other riders. In a race, tell the next aid station or the mechanic."},
+      {when:"Far from help, or it is getting dark, cold, or very hot:", do:"tap the last button below."}
+    ],
+    prevention:"Carry a spare tube, tire levers, a pump, a patch kit, and a small tool with a chain breaker. Practice a flat and a chain at home.",
+    strength:"Good for the repairs, and for not riding a damaged frame or fork: a bike tool maker. A national cycling group adds what to carry and learn. Not riding with a damaged handlebar or a bent wheel, the plastic behind a cut, getting off the road, the gear that touches the spokes, riding slowly after a fix, and when to call for help are common advice or our own rules.",
+    checked:"2027-01-01",
+    source:{title:"Repairing On-The-Ride", host:"Park Tool (2012)", url:"https://www.parktool.com/en-us/blog/calvins-corner/repairing-on-the-ride"},
+    moreSources:[
+      {title:"Basic Bike Malfunctions (And How to Deal With Them)", host:"Adventure Cycling Association (2026)", url:"https://www.adventurecycling.org/blog/basic-bike-malfunctions-and-how-to-deal-with-them/"},
+      {title:"Pennsylvania Bicycle Driver's Manual (what to carry)", host:"Pennsylvania Department of Transportation (2018)", url:"https://www.bikemap.pitt.edu/sites/default/files/pub_380.pdf"}
+    ],
+    learn:[{name:"How to fix a flat tire, shown in 6 minutes", host:"Park Tool video", url:"https://www.youtube.com/watch?v=58STtUM-Wow"}],
+    go:[{label:"The brakes are weak, or don't work", id:"out_bike_brakes"},{label:"I can't go on, or I need help", id:"out_get_help"}]
+  },
+  out_bike_ride_on:{
+    severity:'low', band:'Check yourself, then the bike', title:"You fell off your bike, and you feel OK: check before you ride on",
+    symptoms:"You can stand, walk, and think clearly. Your head, neck, chest, and belly were not hit and don't hurt. You have scrapes or bruises.",
+    body:"Right after a fall you may not feel how badly you are hurt. A bike that looks fine can have a loose wheel, a bent bar, or a broken brake.",
+    action:"Get off the road or the trail. Sit down for 10 minutes before you decide. Then check yourself, and after that the bike. If one thing on either list is wrong, don't ride on.",
+    stepsTitle:"Check these in order",
+    steps:[
+      {when:"Your head:", do:"a dent, a crack, or fresh scratches on the helmet mean that your head was hit. Then don't ride on today. Tap the button below."},
+      {when:"Your neck:", do:"it hurts, or an arm or a leg is numb or weak: keep still, and call 911."},
+      {when:"Your belly and chest:", do:"the end of the handlebar can hurt you inside, with only a small mark on the skin. Pain there means: don't ride, and call 911."},
+      {when:"Your arms and shoulders:", do:"can you lift both arms, and squeeze both hands hard? If not, don't ride. Something may be broken: tap the button below."},
+      {when:"Wheels:", do:"lift and spin each one. It must turn freely and sit tight. Close the quick release."},
+      {when:"Brakes:", do:"squeeze each lever hard. It must not touch the handlebar, and the wheel must stop."},
+      {when:"Handlebar, frame, and fork:", do:"straight and tight, with no crack. Carbon that was hit hard: don't ride it until a shop has looked at it."},
+      {when:"First minutes:", do:"ride slowly on flat ground. Stop if you feel sick, dizzy, or foggy, or if something rubs or rattles."},
+      {when:"Scrapes:", do:"rinse out the dirt with a lot of clean water, and cover them."},
+      {when:"Later today or in the next days:", do:"a headache that gets worse, throwing up, confusion, feeling faint, trouble breathing, or pain in the belly or the left shoulder means 911."}
+    ],
+    prevention:"Replace the helmet after any hit, even if you see no damage. A bike helmet is made for one crash.",
+    strength:"Good for replacing the helmet (US Consumer Product Safety Commission), for the bike check (US traffic safety agency), and for the signs of a head injury (CDC). The handlebar line comes from a 2020 review about children. We found less on adults, and use the same rule for everyone. The 10 minutes, the neck and arm tests, rinsing scrapes, and the line on carbon are common advice or our own rules.",
+    checked:"2027-01-01",
+    source:{title:"Which Helmet for Which Activity?", host:"US Consumer Product Safety Commission (2022)", url:"https://www.cpsc.gov/s3fs-public/349-WhichHelmetBrochure_5-13-22_WEB_508.pdf"},
+    moreSources:[
+      {title:"The ABC Quick Check", host:"National Highway Traffic Safety Administration", url:"https://www.nhtsa.gov/sites/nhtsa.gov/files/7505-06-abcquickcheck.pdf"},
+      {title:"Symptoms of Mild TBI and Concussion", host:"CDC (2025)", url:"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"},
+      {title:"CT Findings of Pediatric Handlebar Injuries (summary read)", host:"RadioGraphics (2020)", url:"https://doi.org/10.1148/rg.2020190126"},
+      {title:"Ruptured spleen (pain in the left shoulder)", host:"Mayo Clinic", url:"https://www.mayoclinic.org/diseases-conditions/ruptured-spleen/symptoms-causes/syc-20352317"}
+    ],
+    go:[{label:"My head was hit, or the helmet is damaged", id:"h_root"},{label:"My belly, chest, neck, or back hurts", id:"out_road_me"},{label:"I can't use an arm or a hand", id:"out_cant_use"},{label:"A cut or a scrape", id:"out_trail_skin"},{label:"It still hurts days later", id:"out_hit_recheck"}]
+  },
+  out_bike_safe:{
+    severity:'low', band:'Before you go', title:"Riding a bike on a road: ride with the traffic, be seen, and stay away from car doors",
+    body:"In 2024, 1,103 cyclists were killed in traffic crashes in the US. The two most common causes named in these crashes were riders who didn't yield and riders who weren't seen. This is the opposite of running: on a bike, you go in the same direction as the cars.",
+    action:"Wear a helmet that fits. Ride in the same direction as traffic, in a straight line. Turn on a white front light and a red back light, by day too. Stay at least 3 feet (1 meter) away from parked cars.",
+    stepsTitle:"What to know and do",
+    steps:[
+      {when:"Parked cars, and trucks that stop in the bike lane:", do:"a door can open in front of you. Look behind you, and pass more than a door's width away. If there is no room, slow down to walking speed or stop. Don't swerve into traffic at the last moment."},
+      {when:"A car or truck next to you near a corner:", do:"it may turn across you. Don't pass on the inside. Stay behind it until it has turned or gone."},
+      {when:"Big trucks and buses:", do:"the driver can't see you beside or close behind them. If you can't see the driver's face or mirrors, the driver can't see you."},
+      {when:"Every crossing and driveway:", do:"look left, right, and left again. Be ready to brake, also when you have the right of way."},
+      {when:"Narrow lanes and corners:", do:"ride in the middle of the lane, where drivers see you, if there is no room to pass you safely."},
+      {when:"Rails in the road:", do:"cross them slowly, as straight across as you can. A wheel can drop into the gap. They are slippery when wet."},
+      {when:"In a group:", do:"leave space to the wheel in front. Call out holes, stops, and cars."},
+      {when:"Your ears:", do:"keep them free, so that you hear cars."},
+      {when:"Alcohol:", do:"don't ride after drinking."}
+    ],
+    prevention:"Check tires, brakes, and chain before each ride. Carry your ID and a phone.",
+    strength:"Good for helmets: in a 2017 review of 40 studies, riders who crashed with a helmet had about half the odds of a head injury, and about a third of the odds of a serious one. Fair for lights and bright clothes by day: in two Danish trials with thousands of riders, those with lights that were always on, or a yellow jacket, reported 47% and 38% fewer crashes with others that hurt them. The riders knew which group they were in. The direction, yielding, doors, trucks, and rails are official advice from the US and the UK. Group calls, slowing to walking speed next to a door, and carrying ID are common advice.",
+    checked:"2027-01-01",
+    source:{title:"Bicycle Safety", host:"National Highway Traffic Safety Administration", url:"https://www.nhtsa.gov/road-safety/bicycle-safety"},
+    moreSources:[
+      {title:"Seven Smart Routes to Bicycle Safety (for Adults)", host:"National Highway Traffic Safety Administration (2012)", url:"https://www.nhtsa.gov/sites/nhtsa.gov/files/bikesafetyforadults.pdf"},
+      {title:"Rules for cyclists (59 to 82)", host:"The Highway Code, UK government", url:"https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82"},
+      {title:"Pennsylvania Bicycle Driver's Manual", host:"Pennsylvania Department of Transportation (2018)", url:"https://www.bikemap.pitt.edu/sites/default/files/pub_380.pdf"},
+      {title:"Bicycle injuries and helmet use: a systematic review and meta-analysis (summary read)", host:"International Journal of Epidemiology (2017)", url:"https://doi.org/10.1093/ije/dyw153"},
+      {title:"Randomized trials and self-reported accidents as a method to study safety-enhancing measures for cyclists: two case studies (summary read)", host:"Accident Analysis & Prevention (2018)", url:"https://doi.org/10.1016/j.aap.2017.07.019"}
+    ],
+    learn:[{name:"How to ride in traffic, turn, brake, and avoid a crash, with drawings", host:"Pennsylvania Bicycle Driver's Manual", url:"https://www.bikemap.pitt.edu/sites/default/files/pub_380.pdf"}],
+    go:[{label:"How to ride downhill, on gravel, or in the wet", id:"out_bike_downhill"}]
+  },
+  out_bike_downhill:{
+    severity:'low', band:'Before the descent', title:"Riding downhill, on gravel, or in the wet: slow down before you have to",
+    body:"On a mountain bike, the most common bad fall is forward over the handlebar. In a study of 534 filmed crashes (2025), 55% were like this, often after a jump. Many of the riders hurt a shoulder or an arm.",
+    action:"Test both brakes at the top. Slow down before each curve, while the bike is upright. Ride only as fast as you can stop within the part of the road or trail that you can see.",
+    stepsTitle:"What to know and do",
+    steps:[
+      {when:"Braking:", do:"use both brakes, and squeeze harder little by little. Move your weight back and low. If you grab the front brake suddenly, you can go over the bar."},
+      {when:"You are too fast in a curve:", do:"steer with the curve, and don't grab the brakes."},
+      {when:"A long descent:", do:"don't drag the brakes all the way down. Brake firmly for a short time, and then let them go. Stop to let them cool if they get weaker."},
+      {when:"Gravel, sand, or wet leaves:", do:"slow down before it. On it, don't brake hard, don't turn sharply, and hold the bar loosely but don't let go."},
+      {when:"Rain:", do:"brake earlier, and leave more space. Painted lines, metal covers, and rails are slippery."},
+      {when:"A jump, a drop, or a steep part that you don't know:", do:"stop and look at it first. Getting off and walking is a good choice."},
+      {when:"Tired, cold, or shaking hands:", do:"stop, warm up, and eat before the descent. Cold hands brake badly."},
+      {when:"The brakes feel weak:", do:"stop now, and tap the button below."}
+    ],
+    prevention:"Wear a helmet. Check brakes, tires, and wheels before the ride. Far from help, ride slower than you would close to home.",
+    strength:"Mixed. The crash study counted videos that people put online, so it can't show how often each fall really happens. Braking advice comes from a US state manual, an outdoor shop, and a cycling magazine, not from trials. Slowing before curves, stopping within what you can see, cold hands, looking first, and riding slower far from help are common advice or our own rules.",
+    checked:"2027-01-01",
+    source:{title:"Injury Mechanisms in Mountain Biking: A Systematic Video Analysis of 534 Cases", host:"European Journal of Sport Science (2025)", url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12177224/"},
+    moreSources:[
+      {title:"Pennsylvania Bicycle Driver's Manual", host:"Pennsylvania Department of Transportation (2018)", url:"https://www.bikemap.pitt.edu/sites/default/files/pub_380.pdf"},
+      {title:"How to Descend Hills on Your Bike", host:"REI", url:"https://www.rei.com/learn/expert-advice/ride-downhill.html"},
+      {title:"How to descend safely on a road bike", host:"BikeRadar (2016, changed 2019)", url:"https://www.bikeradar.com/advice/fitness-and-training/how-to-descend-safely-on-a-road-bike/"}
+    ],
+    go:[{label:"My brakes are weak or don't work", id:"out_bike_brakes"}]
+  }
+});
+
+Object.assign(NODES, {
+  bike_root:{
+    text:"What is happening? Pick the first line that fits.",
+    opts:[
+      {label:"Someone else was hit by a vehicle, fell hard, or is still down", next:'out_road_help'},
+      {label:"I crashed or was hit, just now or earlier today. Or someone else fell, and is standing up again", next:'bike_fall'},
+      {label:"My brakes are weak, or don't work", next:'out_bike_brakes'},
+      {label:"A flat tire, a broken chain, or another broken part", next:'out_bike_broken'},
+      {label:"I crashed days or weeks ago, and now I feel worse or have new pain", next:'late_root'},
+      {label:"Nothing happened. How do I ride safely on a road?", next:'out_bike_safe'},
+      {label:"Nothing happened. How do I ride safely downhill, on gravel, or in the wet?", next:'out_bike_downhill'}
+    ]
+  },
+  bike_fall:{
+    text:"Pick the first line that fits, for you or for the person who fell. Pick it even if you feel OK.",
+    opts:[
+      {label:"Bleeding a lot", next:'out_bleeding'},
+      {label:"A car, a truck, or another vehicle hit me, or I hit it or its door", next:'out_road_me'},
+      {label:"I fell fast or hard, I can't get up, or it is hard to breathe. Or my neck, back, chest, or belly hurts", next:'out_road_me'},
+      {label:"My head was hit, the helmet is damaged, or I don't remember the fall", next:'h_root'},
+      {label:"I can't use an arm or a leg, or I can't put weight on it", next:'out_cant_use'},
+      {label:"Something else hurts", next:'loc_root_after_fall'},
+      {label:"None of those. It was a slow fall, and I can walk. Can I ride on?", next:'out_bike_ride_on'}
+    ]
+  }
+});
+
+addBefore('wild_root', 'out_moose', "Cows or a bull come toward me, follow me, or stand around me", 'out_cattle');
+addBefore('wild_root', 'out_moose', "Cows or a bull are on my way, and they are calm", 'out_cattle_pass');
+addBefore('road_root', 'late_root', "I was on a bike, and it was a fall with no vehicle", 'bike_fall');
+addBefore('broken_root', 'out_gear_fix', "My bike's brakes", 'out_bike_brakes');
+addBefore('broken_root', 'out_gear_fix', "My bike: a flat tire, the chain, a wheel, or another part", 'out_bike_broken');
+NODES.road_root.opts.push({label:"Nothing happened. How do I ride a bike safely?", next:'out_bike_safe'});
+
+// Cattle on the page for someone who was hurt. The moose page says to run, and that is wrong for cattle.
+{
+  const a = OUTCOMES.out_animal_attack;
+  a.symptoms = a.symptoms.replace("moose, bison, elk, or a big dog", "moose, bison, elk, cow, bull, or a big dog");
+  const line = a.steps.find(s => s.when === "It is attacking you now:");
+  line.do = line.do.replace("A moose, bison, or elk: curl up and protect your head.", "A moose, bison, or elk: curl up and protect your head. A cow or a bull: let go of your dog, and get behind a fence, a tree, or a car. If you are down, curl up and protect your head.");
+  a.steps.splice(a.steps.findIndex(s => s.when === "A moose, bison, or elk is still there:") + 1, 0,
+    {when:"Cows or a bull are still there:", do:"don't run into the herd. Make a lot of noise from behind a fence, or with a car horn, to drive them off. Go to the person when they have left."});
+  a.steps.splice(a.steps.findIndex(s => s.when === "Hurt in the belly, chest, or back:"), 0,
+    {when:"Not responding, but breathing:", do:"watch every breath. If they throw up, breathe noisily, or you must leave them, roll them onto their side, with the head, neck, and back in one line."},
+    {when:"It is hard to breathe:", do:"tell 911 now. Stay in the position that makes breathing easiest."});
+  OUTCOMES.out_road_me.steps.unshift({when:"It is hard to breathe:", do:"tell 911 now. Stay in the position that makes breathing easiest."});
+  // The page had no line for someone who isn't breathing.
+  a.steps.splice(1, 0, {when:"The animal has left, and the person isn't responding and isn't breathing normally (gasping doesn't count):", do:"call 911 and start CPR. Push hard and fast in the center of the chest."});
+  a.go = [...(a.go || []), {label:"Cows or a bull come at me now", id:"out_cattle"}];
+  const m = OUTCOMES.out_moose;
+  m.go = [{label:"It is a cow or a bull: don't run", id:"out_cattle"}, ...(m.go || [])];
+  // A rider who reads the dog page needs to know what to do with the bike.
+  const d = OUTCOMES.out_dog;
+  d.steps.unshift({when:"You are on a bike:", do:"slow down and stop, without swerving into traffic. Get off, and keep the bike between you and the dog. Say \"No!\" or \"Go home!\" in a firm voice. Then walk away slowly."});
+  d.moreSources.push({title:"Dealing With Dogs", host:"Bicycle Alliance of Minnesota", url:"https://www.bikemn.org/mn-bicycling-handbook/dealing-with-dogs/"}, {title:"Wildlife Encounters While Biking", host:"REI", url:"https://www.rei.com/learn/expert-advice/wildlife.html"});
+  d.strength += " For riders, an outdoor shop says to stop, use the bike as a barrier, and speak firmly. A state cycling group lists the same among other options, such as dog spray or a whistle. On foot, the city offices say to stay quiet.";
+  // Not remembering the hit is a danger sign, and the list didn't have it.
+  NODES.h_root.list.splice(1, 0, "Can't remember the hit or the fall");
+  const h = OUTCOMES.out_head_danger;
+  h.symptoms = h.symptoms.replace("Passed out, even for a moment.", "Passed out, even for a moment. Can't remember the hit or the fall.");
+  h.strength += " Not remembering the hit comes from the UK's NICE guideline, which sends such people to an emergency department. Calling 911 for this sign alone is our own careful rule.";
+  h.moreSources.push({title:"Head injury: assessment and early management (NG232)", host:"NICE, UK (2023)", url:"https://www.nice.org.uk/guidance/ng232/chapter/recommendations"});
+}
+(OUTCOMES.out_road_safe.go = OUTCOMES.out_road_safe.go || []).push({label:"I ride a bike", id:"out_bike_safe"});
+(OUTCOMES.out_sb_bike.go = OUTCOMES.out_sb_bike.go || []).push({label:"How to ride downhill, on gravel, or in the wet", id:"out_bike_downhill"}, {label:"My brakes are weak, or don't work", id:"out_bike_brakes"}, {label:"I crashed", id:"bike_root"});
+
+DECISION_TREES.forEach(t => {
+  if (t.root === 'wild_root') t.title = "A bear, moose, mountain lion, cow, or loose dog";
+  if (t.root === 'road_root') t.title = "Hit by a vehicle, or running on a road";
+});
+['physical', 'gear'].forEach(category => DECISION_TREES.splice(DECISION_TREES.findIndex(t => t.id === category + '-road') + 1, 0,
+  { id:category + '-bike', category, title:"On a bike: a crash, weak brakes, or riding safely", blurb:"What to do after a fall, when the brakes fail, and how to stay away from the most common crashes.", root:'bike_root' }
+));
+const BATCH8_PAGES = ['out_cattle','out_cattle_pass','out_bike_brakes','out_bike_broken','out_bike_ride_on','out_bike_safe','out_bike_downhill'];
+DIRECT_INDEX.push(...BATCH8_PAGES);
+GEAR_DIRECT.push(...BATCH8_PAGES);
+[...BATCH8_PAGES, 'bike_root', 'bike_fall', 'physical-bike', 'gear-bike'].forEach(id => GEAR_IDS.add(id));
+
 // Some races have their own emergency number, mostly on the bib. One of these two lines shows under "Do this now"
 // on every page where someone in a race may need to call for help, so that the advice is the same everywhere.
 // Collapse, no normal breathing, or someone in the water: 911 stays first. Everything else: the race number comes first, because it reaches the

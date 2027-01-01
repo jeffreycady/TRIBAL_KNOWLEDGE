@@ -1203,5 +1203,126 @@
     ],
     "before": "helped",
     "now": "helped"
+  },
+  {
+    "id": "runner-herd-knocks-down",
+    "source": {
+      "title": "Cows attack, injure joggers on Colorado trail",
+      "url": "https://www.ems1.com/animal-attacks/articles/cows-attack-injure-joggers-on-colo-trail-ot8eDM3iLYZLKMNb/"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Running alone on a trail in the morning, in spring. A sign at the start says that cows can be aggressive. A herd with calves rushes toward the runner.",
+    "path": [
+      "wild_root",
+      "out_cattle"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "runner-down-among-cows-seen-by-a-cyclist",
+    "source": {
+      "title": "Cows attack jogger on Boulder County trail",
+      "url": "https://www.9news.com/article/life/animals/cows-attack-jogger-boulder-county-trail/73-1a9d7442-1453-4367-bed2-4ccfd200571a"
+    },
+    "using_the_app": "a companion",
+    "knew": "Riding downhill, sees cows close around a runner. The runner screams, falls, and is stepped on. Now the runner lies still, and the cows are still there.",
+    "path": [
+      "wild_root",
+      "out_animal_attack"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "walker-with-dog-trapped-at-a-hedge",
+    "source": {
+      "title": "Yorkshire woman left with life-changing injuries after being trampled by cows",
+      "url": "https://itv.com/news/calendar/2022-01-14/yorkshire-woman-left-with-life-changing-injuries-after-being-trampled-by-cows"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Walking a dog on a leash with a partner, past a herd, with a wide space. One cow runs at the dog. More cows come and press both people against a hedge. They stand still and hope that the cows will leave. The cows go for the dog again and again.",
+    "path": [
+      "wild_root",
+      "out_cattle"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "two-hikers-dog-cows-with-calves",
+    "source": {
+      "title": "Hiker dies after cow herd tramples couple walking dog in Austrian Alps",
+      "url": "https://www.aol.com/hiker-dies-cow-herd-tramples-175616783.html"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Two older hikers with a dog on a forest path. Ahead on the path stands a herd of cows with three calves. The cows are calm so far.",
+    "path": [
+      "wild_root",
+      "out_cattle_pass"
+    ],
+    "before": "partly",
+    "now": "helped"
+  },
+  {
+    "id": "brakes-weak-once-then-a-steep-descent",
+    "source": {
+      "title": "Biking to Disaster",
+      "url": "https://dan.org/?p=24032"
+    },
+    "using_the_app": "the athlete",
+    "knew": "On a training ride on a borrowed bike. On a first short descent the brakes don't work well. At the top of the pass a mechanic adjusts them and says that they are fine. The steep descent comes next.",
+    "path": [
+      "broken_root",
+      "out_bike_brakes"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "truck-stopped-in-the-bike-lane",
+    "source": {
+      "title": "Cyclist hit by the door of a truck parked in a bike lane",
+      "url": "https://www.cbc.ca/1.3745558"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Riding to work in a bike lane. A truck is stopped in the lane ahead. Has a feeling that something may happen, rings the bell, and wants to ride past it.",
+    "path": [
+      "bike_root",
+      "out_bike_safe"
+    ],
+    "before": "missed",
+    "now": "helped"
+  },
+  {
+    "id": "swerved-from-a-door-hit-by-a-truck",
+    "source": {
+      "title": "Cyclist doored and struck on 29th Street",
+      "url": "https://nyc.streetsblog.org/2018/02/06/crosstown-bikeways-cant-come-soon-enough-cyclist-doored-and-struck-on-29th-street"
+    },
+    "using_the_app": "a companion",
+    "knew": "Sees a rider swerve away from an opening car door, and a truck hit them. The rider lies on the street, awake and very scared, and thinks that a leg and an arm are broken.",
+    "path": [
+      "bike_root",
+      "out_road_help"
+    ],
+    "before": "helped",
+    "now": "helped"
+  },
+  {
+    "id": "hit-from-behind-says-im-ok",
+    "source": {
+      "title": "Surviving a hit-and-run bike crash",
+      "url": "https://nyc.streetsblog.org/2020/09/27/opinion-surviving-a-hit-and-run-bike-crash-in-a-city-choked-by-cars"
+    },
+    "using_the_app": "the athlete",
+    "knew": "Hit from behind by a car in a bike lane. Landed on the back, and couldn't breathe for a moment. Shaking, with a sore neck and shoulders. Keeps saying \"I'm OK\", and doesn't want the ambulance because of the cost.",
+    "path": [
+      "bike_root",
+      "bike_fall",
+      "out_road_me"
+    ],
+    "before": "helped",
+    "now": "helped"
   }
 ]
