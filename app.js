@@ -25,7 +25,7 @@ const CATEGORIES = [
     direct: TRAIN_DIRECT }
 ];
 
-// screen: hub, glossary, category, tree-question or tree-outcome. nodeId holds a question id or an outcome id.
+// screen: hub, glossary, tested, category, tree-question or tree-outcome. nodeId holds a question id or an outcome id.
 // The chosen sport is kept in state.sport, set at the bottom of this file.
 let state = { screen:'hub', categoryId:null, treeId:null, nodeId:null, step:1 };
 
@@ -74,7 +74,7 @@ async function checkOffline(){
 }
 
 function footer(){
-  return `<div class="tk-footer">Tribal Knowledge · © 2026 <a href="https://jcady.org" target="_blank" rel="noopener">JCady LLC</a> · works offline, nothing you enter is stored or sent anywhere · <a href="contribute.html">Suggest an update</a></div>`;
+  return `<div class="tk-footer">Tribal Knowledge · © 2026 <a href="https://jcady.org" target="_blank" rel="noopener">JCady LLC</a> · works offline, nothing you enter is stored or sent anywhere · <button type="button" class="foot-link" data-nav="tested">How it's tested</button> · <a href="contribute.html">Suggest an update</a></div>`;
 }
 
 function glossaryList(q){
@@ -144,8 +144,54 @@ function renderHub(){
         </div>
       </div>
       ${offlineHelp()}
+      <div class="tk-section-sub">We try these answers on real accident reports. <button type="button" class="foot-link" data-nav="tested">How it's tested &rarr;</button></div>
       <div class="tk-section-sub">Know something that should be here? <a href="contribute.html">Suggest an update &rarr;</a></div>
       </div>
+    </div>
+  </div>
+  ${footer()}`;
+}
+
+// The short, plain version of docs/METHODOLOGY.md. After each new test, change the date and the numbers in both places.
+const TEST_RESULTS = { date:'January 1, 2027', sealed:{ all:20, helped:12, partly:6, missed:2 }, known:{ all:77, helped:65, partly:7, missed:0, none:5 } };
+
+function renderTested(){
+  const { date, sealed, known } = TEST_RESULTS;
+  return `
+  <div class="tk-hero" style="padding:32px 0 28px;">
+    <div class="wrap">
+      <button class="back-link" data-nav="hub" style="color:var(--dim);">&larr; All categories</button>
+      <div class="tk-eyebrow">ABOUT</div>
+      <h1 style="font-size:clamp(26px,4.5vw,38px);">How it's tested</h1>
+      <p style="font-size:14.5px;max-width:58ch;margin-top:10px;">We take reports of real accidents and illnesses, and check where this app would have sent the person.</p>
+    </div>
+  </div>
+  <div class="tk-body">
+    <div class="wrap tested">
+      <h3>What we do</h3>
+      <ol>
+        <li>We pick published reports: medical case reports, rescue reports, and news. We leave out names, home towns, and exact ages.</li>
+        <li>We write down only what the people there could see, feel, or know at that moment. We leave out what it turned out to be.</li>
+        <li>A reader starts at the list of topics with only those facts, and taps the answers that fit best.</li>
+        <li>The page at the end is compared with the full report. Would it have led to the right step in time? It is marked helped, partly, missed, or nothing an app says could have helped.</li>
+        <li>When a page doesn't help, we rework it or add what is missing. Then we walk the earlier reports again.</li>
+      </ol>
+      <h3>The reports we keep hidden</h3>
+      <p>A page does better on a report that it was written from. So one set of reports is kept away from whoever writes the pages. When a page is changed because of a hidden report, that report is taken out and a new one goes in.</p>
+      <h3>Results on ${date}</h3>
+      <ul>
+        <li><strong>${sealed.all} hidden reports:</strong> helped in ${sealed.helped}, partly in ${sealed.partly}, missed ${sealed.missed}.</li>
+        <li><strong>${known.all} reports that the writers knew:</strong> helped in ${known.helped}, partly in ${known.partly}, missed ${known.missed}. In ${known.none}, nothing an app says could have helped.</li>
+      </ul>
+      <p>The hidden reports say more about how the app does on something new.</p>
+      <h3>What this doesn't show</h3>
+      <ul>
+        <li>It shows how the app did on these reports only. Yours can be different.</li>
+        <li>No doctor has checked these pages yet. The readers are AI, not medical staff.</li>
+        <li>Nobody was followed in real life. A reader at a desk isn't a tired person on a trail.</li>
+      </ul>
+      <p>If something feels wrong or gets worse, get medical help, whatever a page here says.</p>
+      <p>With a signal: <a href="${REPO_URL}/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">read the full method</a>.</p>
     </div>
   </div>
   ${footer()}`;
@@ -354,6 +400,9 @@ function attachEvents(){
       else if(nav === 'glossary'){
         state = { screen:'glossary', categoryId:null, treeId:null, nodeId:null, step:1 };
       }
+      else if(nav === 'tested'){
+        state = { screen:'tested', categoryId:null, treeId:null, nodeId:null, step:1 };
+      }
       else if(nav === 'tree-start'){
         const tree = DECISION_TREES.find(t => t.id === el.dataset.id);
         state = { screen:'tree-question', categoryId:tree.category, treeId:tree.id, nodeId:tree.root, step:1 };
@@ -394,7 +443,7 @@ function remember(replace){
 
 function render(){
   const app = document.getElementById('app');
-  const views = { hub:renderHub, glossary:renderGlossary, category:renderCategory, 'tree-question':renderTreeQuestion, 'tree-outcome':renderOutcome };
+  const views = { hub:renderHub, glossary:renderGlossary, tested:renderTested, category:renderCategory, 'tree-question':renderTreeQuestion, 'tree-outcome':renderOutcome };
   // Everything is redrawn, so listeners are never left over from the last screen.
   app.innerHTML = views[state.screen]();
   window.scrollTo(0, 0);

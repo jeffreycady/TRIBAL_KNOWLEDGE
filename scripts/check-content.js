@@ -17,7 +17,7 @@ const ctx = { document: stub, window: { scrollTo() {}, addEventListener() {} }, 
 vm.createContext(ctx);
 vm.runInContext(src + `
   globalThis.D = { OUTCOMES, NODES, DECISION_TREES, CATEGORIES, DIRECT_INDEX, MENTAL_DIRECT,
-    renderHub, renderCategory, renderTreeQuestion, renderOutcome, setState(v){ state = v; } };`, ctx);
+    renderHub, renderTested, renderCategory, renderTreeQuestion, renderOutcome, setState(v){ state = v; } };`, ctx);
 const { OUTCOMES, NODES, DECISION_TREES, CATEGORIES, DIRECT_INDEX, MENTAL_DIRECT } = ctx.D;
 const D = ctx.D;
 
@@ -63,6 +63,7 @@ DECISION_TREES.forEach(t => {
 
 // 3) hub and category screens render; direct lists resolve
 D.setState({ screen: 'hub' }); D.renderHub(); screens++;
+D.setState({ screen: 'tested' }); D.renderTested(); screens++;
 CATEGORIES.filter(c => c.ready).forEach(c => {
   D.setState({ screen: 'category', categoryId: c.id }); D.renderCategory(); screens++;
   (c.direct || []).forEach(id => { if (!OUTCOMES[id]) fail(`direct list ${c.id}: unknown outcome ${id}`); });

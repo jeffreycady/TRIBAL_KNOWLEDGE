@@ -14,7 +14,7 @@ How Tribal Knowledge (tk.jcady.org) is put together, as of December 25, 2026. Di
 
 - **Static site.** No server code and no database. HTML, CSS, and JavaScript served as files. The only build step is `build-site.mjs`, which copies the public files and writes the security headers.
 - **Data is code.** `data/*.js` defines `OUTCOMES`, `NODES`, and `DECISION_TREES`. The app renders them directly. Any tree can route into any node or outcome, so one question can be reached from several starting points without duplication.
-- **One engine.** `app.js` renders the hub, category, question, outcome, and glossary screens from the data.
+- **One engine.** `app.js` renders the hub, category, question, outcome, glossary, and "How it's tested" screens from the data.
 - **Back.** Each tap adds a step to the browser's history (`remember` in `app.js`), so the phone's Back button goes one screen back and doesn't close the app. Nothing is stored after the app is closed.
 - **Sport picker.** Visitors choose a sport on the hub. Ultra, road, and trail running are live; the other sports in `data/sports.js` are listed as coming. A tree, outcome, or glossary term with a `sports` list shows only for those sports, and one without it shows for all.
 - **Contribution page.** `contribute.js` reads the same data files, so the public logic view can't drift from what the app shows.
