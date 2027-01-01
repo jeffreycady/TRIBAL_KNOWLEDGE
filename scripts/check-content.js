@@ -88,6 +88,11 @@ for (const c of cases) {
   }
   if (!OUTCOMES[c.path[c.path.length - 1]]) fail(`case ${c.id}: the path doesn't end on an answer page`);
 }
+// 6) a page whose label says to get emergency help must not tell a racer to call the race instead of 911.
+//    out_cant_use (a broken bone) is the exception: its race line still names bleeding as 911 first.
+for (const [id, o] of Object.entries(OUTCOMES)) {
+  if (o.raceLine === 'other' && /call 911|emergency|medical help now$|go down now/i.test(o.band || '') && id !== 'out_cant_use') fail(`outcome ${id}: an emergency page needs the race line that puts 911 first`);
+}
 const waiting = cases.filter(c => c.missing).length;
 
 if (failures.length) {
