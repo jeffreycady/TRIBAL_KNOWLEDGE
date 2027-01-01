@@ -60,13 +60,58 @@ Rules that every outcome follows:
 
 ## Tested on real accidents
 
-`scripts/cases.json` holds published accident reports. Each one lists only what people could see or feel at the time (`knew`), the path that such a person would take, and a verdict: `helped`, `partly`, `missed`, or `not-app` (nothing an app says could have changed it). `before` is the verdict on the version that was live on December 27, 2026, before this work. `missing` names a branch that isn't built yet.
+The question behind the test: with only what people knew at that moment, would the app have led them to the right step in time? The app shows a short version of this under "How it's tested" (`renderTested` in `app.js`).
 
-- A reader who didn't write the answers walks each case, without using the diagnosis, and gives the verdict.
-- Leave out names, home towns, and exact ages.
-- When a case isn't helped, rework the page or add the branch, then walk every case again.
-- A second set of cases is kept out of this repository and out of sight of whoever writes the answers, because answers written with a case in mind will always pass it.
-- This shows how the app does on these cases. It isn't medical validation, and no clinician has reviewed the content yet.
+### Picking reports
+
+- Published reports of real events: medical case reports, rescue and park reports, accident reports from clubs, race reports, and news.
+- New reports are looked for where the app is new or weak, so the set isn't a fair sample of all accidents.
+- A report is used once. Names, home towns, and exact ages are left out, also from titles and web addresses. If an address holds a name, the case gives the publisher's front page and says so.
+
+### Walking a case
+
+1. Write down only what the people there could see, feel, or know at the time (`knew`). Leave out the diagnosis and the outcome.
+2. A reader who didn't write the pages starts at the topic list with only those facts, and picks the answers that fit best, as a tired and worried person would.
+3. The page at the end, with its buttons, is judged against the full report:
+   - `helped`: it leads to the right step in time.
+   - `partly`: the right direction, but something important is missing, or comes too late.
+   - `missed`: the wrong page, or a vague one.
+   - `not-app`: nothing an app says could have changed it.
+4. The reader also looks for lines that could delay help or make that person worse, and for lines that contradict each other. These are fixed first.
+5. When a case isn't helped, the page is reworked or the branch is added, with sources. Then the earlier cases are walked again.
+
+### Known cases and sealed cases
+
+- **Known cases** are in `scripts/cases.json`, with the path and two verdicts: `before` (the version of December 27, 2026, for the first cases, or the live version when the case was added) and `now` (the last walk). `missing` names a branch that isn't built yet. `scripts/check-content.js` fails if a path stops working.
+- **Sealed cases** are kept out of this repository, and out of sight of whoever writes the pages, because pages do better on cases that they were written from. A separate keeper walks them and gives back counts, unsafe lines, and general gaps, without the case.
+- When a page is reworked because of a sealed case, that case is taken out of the set, and the keeper adds a new report that the writers haven't seen. So the set changes over time, and its results on two dates can't be compared exactly.
+
+### Results
+
+Sealed cases:
+
+| Date | Version | Cases | Helped | Partly | Missed |
+|---|---|---|---|---|---|
+| Dec 27, 2026 | before this work | 10 | 0 | 7 | 3 |
+| Dec 27, 2026 | batch 1 | 15 | 4 | 7 | 4 |
+| Dec 27, 2026 | batch 2 | 15 | 6 | 7 | 2 |
+| Dec 27, 2026 | batch 3 | 20 | 9 | 9 | 2 |
+| Jan 1, 2027 | tk-v53 | 20 | 12 | 6 | 2 |
+
+On January 1 the same reader also scored batch 3 again on the same 20 cases: helped 10, partly 8, missed 2. So two cases moved up, and none moved down.
+
+Known cases on January 1, 2027 (tk-v53): 77 cases, helped 65, partly 7, missed 0, `not-app` 5.
+
+The same walk found a line that could delay help. The advice to call a race's own number "instead of 911" stood right under "Call 911 now" on emergency pages. tk-v54 puts 911 first on those pages.
+
+### What the test doesn't show
+
+- It shows how the app does on these cases, and nothing more. It isn't medical validation, and no clinician has reviewed the content yet.
+- The readers are AI agents, not medical staff, and their verdicts are judgments. Another reader can score a case differently.
+- On January 1, one reader walked and judged the sealed cases alone, and knew which version was newer. Small differences mean little.
+- A reader at a desk isn't a tired, cold, or scared person with a phone. Nobody has been followed in real use.
+
+After each new test, update the numbers here and in `TEST_RESULTS` in `app.js`, misses included.
 
 ## Known limits (as of this version)
 

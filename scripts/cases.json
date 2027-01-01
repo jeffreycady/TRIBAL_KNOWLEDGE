@@ -105,7 +105,7 @@
       "out_chest_cardiac"
     ],
     "before": "helped",
-    "now": "not-app"
+    "now": "helped"
   },
   {
     "id": "hypothermia-gansu-100k",
@@ -364,7 +364,7 @@
       "out_emergency"
     ],
     "before": "missed",
-    "now": "helped"
+    "now": "partly"
   },
   {
     "id": "river-third-attempt-swept-away",
@@ -500,7 +500,7 @@
       "out_road_help"
     ],
     "before": "partly",
-    "now": "partly"
+    "now": "helped"
   },
   {
     "id": "swim-breathless-then-bike-pink-spit",
@@ -532,7 +532,7 @@
       "out_swim_breath"
     ],
     "before": "partly",
-    "now": "helped"
+    "now": "partly"
   },
   {
     "id": "rip-current-helper-went-in",
@@ -682,7 +682,7 @@
       "out_phone_dead"
     ],
     "before": "helped",
-    "now": "helped"
+    "now": "not-app"
   },
   {
     "id": "no-water-below-the-summit-extreme-heat",
@@ -869,7 +869,7 @@
       "out_testicle"
     ],
     "before": "partly",
-    "now": "helped"
+    "now": "partly"
   },
   {
     "id": "runner-red-pee-for-four-months",
@@ -930,7 +930,7 @@
       "out_heat_exhaustion"
     ],
     "before": "partly",
-    "now": "helped"
+    "now": "partly"
   },
   {
     "id": "treated-ectopic-then-dizzy",
